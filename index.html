@@ -6,38 +6,39 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
-<meta name="theme-color" content="#E4251E">
+<meta name="theme-color" content="#141414">
 <title>Aras Grill</title>
-<meta name="description" content="Aras Grill – Döner, Steinofen-Pizza, Lahmacun und Pide. Halal und handgemacht. Speisekarte mit allen Preisen.">
+<meta name="description" content="Aras Grill in Lünen – Döner, Steinofen-Pizza, Lahmacun und Pide. Halal und handgemacht. Speisekarte mit allen Preisen, Vorbestellung per Telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap">
 <style>
-/* Layout: eine Seite, zwei Ansichten (Start / Speisekarte). Die Speisekarte ist das Herzstück, gesetzt wie die Menütafel im Laden: Nummer, Name, Preis. */
+/* Aras Grill v2: dunkle Bühne, Aras-Rot als Akzent, große Typo. Speisekarte wie die Tafel im Laden. */
 :root {
   --rot: #E4251E;
   --rot-tief: #B81912;
-  --bg: #FAF8F6;
+  --dunkel: #141414;
+  --dunkel-2: #1F1E1D;
+  --dunkel-3: #2A2826;
+  --auf-dunkel: #F6F2EE;
+  --auf-dunkel-leise: #B3ACA6;
+  --bg: #F6F2EE;
   --flaeche: #FFFFFF;
   --text: #141414;
-  --leise: #5E5853;
-  --linie: #E7E1DC;
+  --leise: #635C56;
+  --linie: #E4DDD6;
   --rot-text: #C81E17;
-  --rot-hauch: #FCEBEA;
-  --platzhalter: #8A5A00;
-  --platzhalter-bg: #FFF5DC;
+  --gruen: #3FBF5F;
   --font: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141414; --flaeche: #1D1C1B; --text: #F4F1EE; --leise: #A8A19B; --linie: #2E2C2A;
-    --rot-text: #FF5A4F; --rot-hauch: #2A1615; --platzhalter: #F2C15B; --platzhalter-bg: #2B2414;
+    --bg: #100F0F; --flaeche: #1B1A19; --text: #F4F1EE; --leise: #A8A19B; --linie: #2E2C2A; --rot-text: #FF5A4F;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141414; --flaeche: #1D1C1B; --text: #F4F1EE; --leise: #A8A19B; --linie: #2E2C2A;
-  --rot-text: #FF5A4F; --rot-hauch: #2A1615; --platzhalter: #F2C15B; --platzhalter-bg: #2B2414;
+  --bg: #100F0F; --flaeche: #1B1A19; --text: #F4F1EE; --leise: #A8A19B; --linie: #2E2C2A; --rot-text: #FF5A4F;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -45,107 +46,200 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--rot); outline-offset: 2px; border-radius: 4px; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+:focus-visible { outline: 3px solid var(--rot); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.dunkel { background: var(--dunkel); color: var(--auf-dunkel); }
 
 /* Kopfzeile */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-header.kopf { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linie); }
-.kopf .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
-.kopf .logo { display: block; color: var(--text); }
-.kopf .logo svg { display: block; height: 40px; width: auto; }
-.kopf nav { display: flex; gap: 4px; }
-.kopf nav a { text-decoration: none; font-weight: 500; padding: 8px 14px; border-radius: 999px; font-size: 16px; }
-.kopf nav a[aria-current="page"] { background: var(--rot); color: #fff; }
-.kopf nav a:not([aria-current="page"]):hover { background: var(--rot-hauch); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--dunkel); }
+header.kopf { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19; background: color-mix(in srgb, var(--dunkel) 94%, transparent); backdrop-filter: blur(10px); color: var(--auf-dunkel); border-bottom: 1px solid #ffffff14; }
+.kopf .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.kopf .logo svg { display: block; height: 38px; width: auto; }
+.kopf nav { display: flex; align-items: center; gap: 4px; }
+.kopf nav a { text-decoration: none; font-weight: 500; padding: 8px 14px; border-radius: 999px; font-size: 16px; color: var(--auf-dunkel-leise); }
+.kopf nav a:hover { color: #fff; }
+.kopf nav a[aria-current="page"] { color: #fff; background: #ffffff14; }
+.kopf nav a.anruf { background: var(--rot); color: #fff; font-weight: 600; margin-left: 8px; }
+.kopf nav a.anruf:hover { background: var(--rot-tief); }
 
-/* Start */
-.held { padding-block: 56px 40px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
-.held > * { min-width: 0; }
-.held h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 18px; text-wrap: balance; }
-.held h1 em { font-style: normal; color: var(--rot-text); }
-.held p.lead { font-size: 20px; color: var(--leise); margin: 0 0 28px; max-width: 34ch; }
+/* Bühne */
+.buehne { position: relative; overflow: hidden; isolation: isolate; }
+.buehne::before { content: ""; position: absolute; z-index: -1; width: 900px; height: 900px; right: -260px; top: -240px; border-radius: 50%; background: radial-gradient(closest-side, #E4251E40, #E4251E00); }
+.buehne .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-block: 72px 80px; }
+.buehne .wrap > * { min-width: 0; }
+.status { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; padding: 7px 14px 7px 12px; border-radius: 999px; background: #ffffff10; border: 1px solid #ffffff1f; margin-bottom: 26px; color: var(--auf-dunkel); }
+.status i { width: 9px; height: 9px; border-radius: 50%; background: var(--auf-dunkel-leise); }
+.status.offen i { background: var(--gruen); box-shadow: 0 0 0 4px #3FBF5F33; }
+.buehne h1 { font-size: clamp(42px, 5.4vw, 72px); line-height: 0.98; font-weight: 900; letter-spacing: -0.03em; margin: 0 0 22px; text-wrap: balance; }
+.buehne h1 em { font-style: normal; color: var(--rot); }
+.buehne p.lead { font-size: clamp(18px, 2vw, 21px); color: var(--auf-dunkel-leise); margin: 0 0 34px; max-width: 36ch; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
-.knopf { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 22px; border-radius: 12px; border: 2px solid var(--rot); }
+.knopf { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 14px; transition: background .15s, transform .15s; }
+.knopf svg { width: 20px; height: 20px; flex: none; }
 .knopf.voll { background: var(--rot); color: #fff; }
-.knopf.voll:hover { background: var(--rot-tief); border-color: var(--rot-tief); }
-.knopf.rand { color: var(--rot-text); }
-.knopf.rand:hover { background: var(--rot-hauch); }
-.zeichen { justify-self: center; width: min(100%, 300px); }
-.zeichen svg { width: 100%; height: auto; display: block; }
+.knopf.voll:hover { background: var(--rot-tief); }
+.knopf.hell { background: #fff; color: var(--dunkel); }
+.knopf.hell:hover { background: #ECE6E0; }
+.knopf:active { transform: scale(.98); }
+.held-foto { margin: 0; position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3.4; box-shadow: 0 40px 80px #00000099; }
+.held-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.held-foto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1a; }
 
-.siegel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-block: 8px 48px; padding-inline: 0; margin: 0; list-style: none; }
-.siegel li { border-top: 3px solid var(--rot); padding-top: 12px; }
-.siegel b { display: block; font-size: 18px; font-weight: 600; }
-.siegel span { color: var(--leise); font-size: 15px; }
+/* Laufband */
+.band { background: var(--rot); color: #fff; overflow: hidden; }
+.band ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; list-style: none; margin: 0; padding: 16px; font-weight: 700; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; }
+.band li + li::before { content: "•"; margin: 0 16px; opacity: .65; }
 
-.abschnitt { scroll-margin-top: 64px; padding-block: 40px; border-top: 1px solid var(--linie); }
-.abschnitt h2 { font-size: 30px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.01em; }
-.lieblinge { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.liebling { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+/* Abschnitte */
+.abschnitt { scroll-margin-top: 72px; padding-block: 72px; }
+.abschnitt-kopf { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+.oberzeile { display: block; color: var(--rot-text); font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+.abschnitt h2 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05; font-weight: 800; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.mehr { color: var(--rot-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.mehr:hover { text-decoration: underline; }
+
+/* Kategorie-Kacheln */
+.kacheln { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kachel { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 168px; padding: 22px; border-radius: 20px; background: var(--flaeche); border: 1px solid var(--linie); text-decoration: none; transition: border-color .15s, transform .15s; overflow: hidden; }
+.kachel:hover { border-color: var(--rot); transform: translateY(-2px); }
+.kachel .anzahl { font-size: 14px; color: var(--leise); font-weight: 500; }
+.kachel b { display: block; font-size: 23px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.kachel .ab { font-size: 16px; color: var(--leise); }
+.kachel .ab strong { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.kachel .pfeil { position: absolute; right: 20px; top: 20px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--rot); color: #fff; }
+.kachel .pfeil svg { width: 16px; height: 16px; }
+.kachel.gross { grid-column: span 2; background: var(--dunkel); color: var(--auf-dunkel); border-color: var(--dunkel); }
+.kachel.gross .anzahl, .kachel.gross .ab { color: var(--auf-dunkel-leise); }
+.kachel.gross .ab strong { color: #fff; }
+.kachel.gross b { font-size: 30px; }
+.kachel.foto { color: #fff; border-color: transparent; background: var(--dunkel); }
+.kachel.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform .4s; }
+.kachel.foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #141414a0 0%, #14141400 32%, #14141400 45%, #141414e6 100%); }
+.kachel.foto > :not(img) { position: relative; z-index: 2; }
+.kachel.foto .pfeil { position: absolute; }
+.kachel.foto .anzahl, .kachel.foto .ab { color: #ffffffcc; }
+.kachel.foto .ab strong { color: #fff; }
+.kachel.foto:hover img { transform: scale(1.05); }
+.kachel.foto { min-height: 200px; }
+
+/* Lieblinge */
+.lieblinge { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.liebling .bild { margin: -28px -28px 10px; aspect-ratio: 4 / 3; overflow: hidden; }
+.liebling .bild img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.liebling:hover .bild img { transform: scale(1.05); }
+.liebling { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 22px; background: var(--dunkel-2); color: var(--auf-dunkel); text-decoration: none; border: 1px solid #ffffff10; transition: border-color .15s; }
 .liebling:hover { border-color: var(--rot); }
-.liebling .nr { color: var(--rot-text); font-weight: 600; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
-.liebling .name { font-size: 22px; font-weight: 600; }
-.liebling .info { color: var(--leise); font-size: 15px; flex: 1; }
-.liebling .preis { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.liebling .nr { align-self: flex-start; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 10px; border-radius: 8px; background: #ffffff12; }
+.liebling .nr.haus { background: var(--rot); }
+.liebling .name { font-size: 25px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; margin-top: 4px; }
+.liebling .info { color: var(--auf-dunkel-leise); font-size: 16px; flex: 1; }
+.liebling .preis { font-size: 30px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; margin-top: 10px; }
+.liebling .preis small { font-size: 16px; font-weight: 500; color: var(--auf-dunkel-leise); margin-right: 4px; letter-spacing: 0; }
 
-.infos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.infos > div { min-width: 0; }
-.infos h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--leise); margin: 0 0 8px; font-weight: 600; }
-.ph { display: inline-block; background: var(--platzhalter-bg); color: var(--platzhalter); border: 1.5px dashed currentColor; border-radius: 8px; padding: 6px 10px; font-size: 16px; line-height: 1.4; }
-.adr { font-style: normal; font-size: 18px; }
-.karte-link, .tel { display: inline-block; margin-top: 6px; color: var(--rot-text); font-weight: 600; text-decoration: none; }
-.tel { font-size: 22px; margin-top: 0; font-variant-numeric: tabular-nums; }
-.karte-link:hover, .tel:hover { text-decoration: underline; }
-.impressum { margin: 0 0 12px; color: var(--leise); }
-.ph::before { content: "Platzhalter · "; font-weight: 600; }
-table.zeiten { border-collapse: collapse; font-variant-numeric: tabular-nums; }
-table.zeiten td { padding: 2px 16px 2px 0; font-size: 18px; }
+/* Versprechen */
+.versprechen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #ffffff1a; margin-top: 56px; padding: 0; list-style: none; }
+.versprechen li { padding: 28px 24px 0 0; }
+.versprechen b { display: block; font-size: 20px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+.versprechen span { color: var(--auf-dunkel-leise); font-size: 16px; }
+.versprechen .num { display: block; color: var(--rot); font-weight: 800; font-size: 15px; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+
+/* Besuch */
+.besuch { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
+.karte-box { border-radius: 22px; background: var(--flaeche); border: 1px solid var(--linie); padding: 28px; display: flex; flex-direction: column; gap: 24px; }
+.box-titel { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--leise); margin: 0 0 10px; font-weight: 600; }
+.adr { font-style: normal; font-size: 24px; font-weight: 700; line-height: 1.25; }
+.zeilen-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--rot-text); font-weight: 600; text-decoration: none; }
+.zeilen-link:hover { text-decoration: underline; }
+.zeilen-link svg { width: 18px; height: 18px; }
+table.zeiten { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.zeiten td { padding: 9px 0; border-bottom: 1px solid var(--linie); font-size: 17px; }
+table.zeiten td:last-child { text-align: right; }
+table.zeiten tr:last-child td { border-bottom: 0; }
+table.zeiten tr.heute td { font-weight: 700; color: var(--rot-text); }
+.anruf-box { border-radius: 22px; background: var(--rot); color: #fff; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.anruf-box .box-titel { color: #ffffffcc; }
+.anruf-box p { margin: 0; font-size: 18px; color: #ffffffe6; max-width: 30ch; }
+.anruf-box .tel { display: block; font-size: clamp(34px, 4.2vw, 46px); font-weight: 800; letter-spacing: -0.02em; text-decoration: none; font-variant-numeric: tabular-nums; line-height: 1.05; margin-top: 6px; }
+.anruf-box .knopf { background: #fff; color: var(--rot-tief); align-self: flex-start; }
+.anruf-box .knopf:hover { background: #FFECEA; }
 
 /* Speisekarte */
-.karte-kopf { padding-block: 40px 8px; }
-.karte-kopf h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em; }
-.karte-kopf p { margin: 0; color: var(--leise); }
-.kategorien { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 61px); z-index: 8; background: var(--bg); border-bottom: 1px solid var(--linie); }
-.kategorien .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.karte-kopf { padding-block: 56px 40px; }
+.karte-kopf h1 { font-size: clamp(44px, 7vw, 80px); font-weight: 900; margin: 0 0 10px; letter-spacing: -0.03em; line-height: 1; }
+.karte-kopf p { margin: 0; color: var(--auf-dunkel-leise); font-size: 18px; max-width: 52ch; }
+.karte-kopf p a { color: #fff; font-weight: 600; }
+.kategorien { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); z-index: 18; background: var(--bg); border-bottom: 1px solid var(--linie); }
+.kategorien .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; }
 .kategorien .wrap::-webkit-scrollbar { display: none; }
-.kategorien a { flex: none; text-decoration: none; font-weight: 500; font-size: 15px; padding: 7px 14px; border: 1px solid var(--linie); border-radius: 999px; background: var(--flaeche); }
-.kategorien a:hover { border-color: var(--rot); color: var(--rot-text); }
-.spalten { columns: 2; column-gap: 48px; padding-block: 24px 48px; }
-.kat { break-inside: avoid; margin-bottom: 36px; scroll-margin-top: 140px; }
-.kat-titel { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 3px solid var(--rot); padding-bottom: 6px; margin-bottom: 4px; }
-.kat-titel h2 { font-size: 26px; font-weight: 800; margin: 0; }
-.kat-titel .koepfe { display: flex; gap: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--leise); font-weight: 600; }
+.kategorien a { flex: none; text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: var(--flaeche); border: 1px solid var(--linie); }
+.kategorien a:hover, .kategorien a.aktiv { background: var(--dunkel); color: #fff; border-color: var(--dunkel); }
+.spalten { columns: 2; column-gap: 20px; padding-block: 32px 24px; }
+.kat { break-inside: avoid; margin-bottom: 20px; scroll-margin-top: 150px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 22px; overflow: hidden; display: inline-block; width: 100%; }
+.kat-titel { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--dunkel); color: #fff; padding: 16px 22px; }
+.kat-titel h2 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+.kat-titel .koepfe { display: flex; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--auf-dunkel-leise); font-weight: 600; }
 .koepfe span, .preise span { width: 64px; text-align: right; }
-.hinweis { color: var(--leise); font-size: 15px; margin: 8px 0 0; }
-ul.gerichte { list-style: none; margin: 0; padding: 0; }
-.gericht { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 8px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--linie); }
-.gericht .nr { color: var(--rot-text); font-weight: 600; font-variant-numeric: tabular-nums; font-size: 15px; }
-.gericht .name { font-weight: 500; font-size: 18px; min-width: 0; }
-.gericht .info { grid-column: 2 / 4; color: var(--leise); font-size: 15px; margin-top: -2px; }
-.preise { display: flex; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; }
+.hinweis { color: var(--leise); font-size: 15px; margin: 0; padding: 12px 22px 16px; background: color-mix(in srgb, var(--linie) 35%, transparent); }
+ul.gerichte { list-style: none; margin: 0; padding: 4px 22px; }
+.gericht { display: grid; grid-template-columns: 38px 1fr auto; gap: 2px 8px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--linie); }
+.gericht:last-child { border-bottom: 0; }
+.gericht .nr { color: var(--rot-text); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 15px; }
+.gericht .name { font-weight: 600; font-size: 18px; min-width: 0; }
+.gericht .info { grid-column: 2 / 4; color: var(--leise); font-size: 15px; }
+.preise { display: flex; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 18px; }
 .preise span:has(small) { width: auto; margin-left: 14px; }
-.preise small { font-weight: 400; color: var(--leise); font-size: 13px; margin-right: 4px; }
-.marke { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
+.preise small { font-weight: 500; color: var(--leise); font-size: 13px; margin-right: 4px; }
+.marke { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; margin-left: 8px; vertical-align: 3px; }
 .marke.haus { background: var(--rot); color: #fff; }
-.marke.veg { background: color-mix(in srgb, #2E8B3E 15%, transparent); color: #2E8B3E; }
-.karte-fuss { border-top: 1px solid var(--linie); padding-block: 24px 40px; color: var(--leise); font-size: 15px; display: grid; gap: 6px; }
+.marke.veg { background: color-mix(in srgb, #2E8B3E 16%, transparent); color: #2E8B3E; }
+.karte-fuss { padding-block: 8px 64px; color: var(--leise); font-size: 15px; display: grid; gap: 6px; }
 
-footer.fuss { border-top: 1px solid var(--linie); background: var(--flaeche); }
-footer.fuss .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; color: var(--leise); font-size: 15px; }
-footer.fuss svg { height: 32px; width: auto; color: var(--text); display: block; }
+/* Fuß */
+footer.fuss { background: var(--dunkel); color: var(--auf-dunkel-leise); }
+footer.fuss .wrap { padding-block: 56px 40px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; font-size: 16px; }
+footer.fuss .logo-fuss svg { height: 44px; width: auto; display: block; margin-bottom: 14px; }
+footer.fuss h3 { color: #fff; font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+footer.fuss p { margin: 0; }
+footer.fuss a { color: var(--auf-dunkel); }
+footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; padding-top: 20px; font-size: 14px; }
 
+/* Leiste unten am Handy */
+.leiste { display: none; }
+
+@media (max-width: 900px) {
+  .kacheln { grid-template-columns: repeat(2, 1fr); }
+  .lieblinge { grid-template-columns: repeat(2, 1fr); }
+  .versprechen { grid-template-columns: repeat(2, 1fr); }
+  .besuch { grid-template-columns: 1fr; }
+  footer.fuss .wrap { grid-template-columns: 1fr; gap: 24px; }
+}
 @media (max-width: 820px) {
-  .held { grid-template-columns: 1fr; padding-block: 32px 24px; gap: 24px; }
-  .zeichen { display: none; }
-  .siegel { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
-  .lieblinge, .infos { grid-template-columns: 1fr; }
+  .buehne .wrap { grid-template-columns: 1fr; padding-block: 40px 48px; gap: 0; }
+  .held-foto { order: -1; margin-bottom: 28px; aspect-ratio: 16 / 11; border-radius: 22px; }
+  .kopf nav a.text { display: none; }
+  .kopf nav a.anruf { margin-left: 0; }
   .spalten { columns: 1; }
+  .abschnitt { padding-block: 52px; }
+  .knoepfe .knopf { flex: 1 1 100%; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .leiste { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 10px max(12px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--dunkel) 94%, transparent); backdrop-filter: blur(10px); border-top: 1px solid #ffffff14; }
+  .leiste .knopf { padding: 14px 10px; font-size: 16px; }
+  .band ul { font-size: 14px; padding: 13px 12px; }
+  .band li + li::before { margin: 0 10px; }
+}
+@media (max-width: 560px) {
+  .lieblinge { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
   .kopf .logo svg { height: 32px; }
-  .kopf nav a { padding: 7px 11px; font-size: 15px; }
+  .kachel { min-height: 150px; padding: 18px; }
+  .kachel b { font-size: 20px; }
+  .kachel.gross b { font-size: 24px; }
   .koepfe span, .preise span { width: 56px; }
+  ul.gerichte { padding-inline: 16px; }
+  .kat-titel { padding-inline: 16px; }
+  .versprechen { grid-template-columns: 1fr; }
+  .versprechen li { padding-top: 22px; }
 }
 </style>
 </head>
@@ -155,77 +249,109 @@ footer.fuss svg { height: 32px; width: auto; color: var(--text); display: block;
 <header class="kopf">
   <div class="wrap">
     <a class="logo" href="#start" aria-label="Aras Grill – Startseite"><svg role="img" aria-label="Aras Grill – Döner & Pizza" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435.58 126"><g transform="translate(37.84130768022532 63) scale(0.6429596637321838)"><path d="M1.75 -97.984A98 98 0 0 1 1.75 97.984L1.75 90.983A91 91 0 0 0 1.75 -90.983ZM1.75 -4.225L1.75 -87.482A87.5 87.5 0 0 1 60.622 -63.097ZM4.225 -1.75L63.097 -60.622A87.5 87.5 0 0 1 87.482 -1.75ZM4.225 1.75L87.482 1.75A87.5 87.5 0 0 1 63.097 60.622ZM1.75 4.225L60.622 63.097A87.5 87.5 0 0 1 1.75 87.482ZM-1.75 -97.984A98 98 0 0 0 -55.198 -80.976Q-59.455 -77.905 -58.559 -72.732L-49.407 -19.885L-1.75 -31.767ZM-1.75 -28.16L-48.808 -16.427L-40.127 33.701L-1.75 24.133ZM-1.75 27.74L-39.528 37.159L-30.691 88.188Q-29.795 93.361 -24.753 94.822A98 98 0 0 0 -1.75 97.984Z" fill="#E4251E"/></g>
-    <path d="M135.29 70L125.35 70L140.28 31.5L149.68 31.5L164.45 70L154.29 70L151.96 63.27L137.68 63.27L135.29 70M140.39 55.56L149.35 55.56L144.9 42.69L140.39 55.56M177.75 70L168.03 70L168.03 31.5L184.43 31.5Q188.34 31.5 191.3 32.97Q194.26 34.43 195.94 36.98Q197.63 39.54 197.63 42.96Q197.63 46.38 195.92 48.96Q194.21 51.54 191.17 52.95L191.17 52.95Q189.86 53.6 188.34 53.93L188.34 53.93L200.12 70L188.88 70L178.35 54.42L177.75 54.42L177.75 70M183.07 38.72L177.75 38.72L177.75 47.46L183.07 47.46Q185.46 47.46 186.74 46.3Q188.02 45.13 188.02 43.12L188.02 43.12Q188.02 41.17 186.74 39.94Q185.46 38.72 183.07 38.72L183.07 38.72M209.19 70L199.26 70L214.19 31.5L223.58 31.5L238.35 70L228.2 70L225.86 63.27L211.58 63.27L209.19 70M214.3 55.56L223.26 55.56L218.8 42.69L214.3 55.56M253.4 70.6L253.4 70.6Q248.56 70.6 245.01 69.13Q241.45 67.67 238.52 64.52L238.52 64.52L244.65 58.33Q246.66 60.44 248.94 61.56Q251.22 62.67 254.1 62.67L254.1 62.67Q256.54 62.67 257.87 61.83Q259.21 60.99 259.21 59.52L259.21 59.52Q259.21 58.16 258.23 57.27Q257.25 56.37 255.65 55.69Q254.05 55.01 252.12 54.39Q250.19 53.76 248.26 52.87Q246.34 51.97 244.73 50.67Q243.13 49.37 242.15 47.41Q241.18 45.46 241.18 42.58L241.18 42.58Q241.18 38.89 242.94 36.28Q244.71 33.67 247.86 32.26Q251.01 30.85 255.19 30.85L255.19 30.85Q259.37 30.85 262.9 32.26Q266.43 33.67 268.71 36.17L268.71 36.17L262.52 42.31Q260.78 40.57 258.99 39.7Q257.2 38.83 255.08 38.83L255.08 38.83Q253.07 38.83 251.93 39.54Q250.79 40.24 250.79 41.55L250.79 41.55Q250.79 42.85 251.77 43.66Q252.74 44.48 254.35 45.1Q255.95 45.73 257.87 46.38Q259.8 47.03 261.7 47.9Q263.6 48.77 265.21 50.13Q266.81 51.48 267.79 53.55Q268.76 55.61 268.76 58.54L268.76 58.54Q268.76 64.3 264.72 67.45Q260.67 70.6 253.4 70.6M302.38 70.6L302.38 70.6Q297.98 70.6 294.26 69.1Q290.54 67.61 287.74 64.9Q284.94 62.18 283.4 58.57Q281.85 54.96 281.85 50.72L281.85 50.72Q281.85 46.43 283.45 42.82Q285.05 39.21 287.93 36.52Q290.81 33.83 294.64 32.34Q298.47 30.85 302.81 30.85L302.81 30.85Q307.97 30.85 312.15 32.67Q316.33 34.49 318.94 37.69L318.94 37.69L312.42 44.21Q310.47 41.87 308.13 40.7Q305.8 39.54 302.7 39.54L302.7 39.54Q299.55 39.54 297.08 40.92Q294.61 42.31 293.14 44.8Q291.68 47.3 291.68 50.67Q291.68 54.04 293.06 56.59Q294.45 59.14 296.86 60.55Q299.28 61.96 302.43 61.96Q305.58 61.96 307.78 60.77Q309.98 59.57 311.17 57.29L311.17 57.29Q311.5 56.64 311.72 55.94L311.72 55.94L301.34 55.66L301.34 47.74L322.09 47.74L322.09 49.2Q322.09 56.1 319.59 60.88Q317.09 65.66 312.67 68.13Q308.24 70.6 302.38 70.6M336.42 70L326.7 70L326.7 31.5L343.1 31.5Q347.01 31.5 349.97 32.97Q352.93 34.43 354.61 36.98Q356.3 39.54 356.3 42.96Q356.3 46.38 354.59 48.96Q352.88 51.54 349.84 52.95L349.84 52.95Q348.53 53.6 347.01 53.93L347.01 53.93L358.79 70L347.55 70L337.02 54.42L336.42 54.42L336.42 70M341.74 38.72L336.42 38.72L336.42 47.46L341.74 47.46Q344.13 47.46 345.41 46.3Q346.69 45.13 346.69 43.12L346.69 43.12Q346.69 41.17 345.41 39.94Q344.13 38.72 341.74 38.72L341.74 38.72M371.66 70L361.94 70L361.94 31.5L371.66 31.5L371.66 70M404.79 70L378.51 70L378.51 31.5L388.23 31.5L388.23 61.64L404.79 61.64L404.79 70M435.58 70L409.3 70L409.3 31.5L419.02 31.5L419.02 61.64L435.58 61.64L435.58 70" fill="currentColor"/><path d="M130.71 94.5L125.35 94.5L125.35 80.5L130.67 80.5Q132.19 80.5 133.49 81.03Q134.79 81.56 135.76 82.51Q136.73 83.46 137.27 84.73Q137.81 86 137.81 87.5L137.81 87.5Q137.81 88.98 137.27 90.26Q136.73 91.54 135.77 92.49Q134.81 93.44 133.51 93.97Q132.21 94.5 130.71 94.5L130.71 94.5M130.61 82.6L127.65 82.6L127.65 92.4L130.61 92.4Q132.05 92.4 133.14 91.78Q134.23 91.16 134.84 90.05Q135.45 88.94 135.45 87.48L135.45 87.48Q135.45 86.04 134.83 84.94Q134.21 83.84 133.12 83.22Q132.03 82.6 130.61 82.6L130.61 82.6M160.63 94.7L160.63 94.7Q159.13 94.7 157.83 94.14Q156.53 93.58 155.55 92.59Q154.57 91.6 154.02 90.29Q153.47 88.98 153.47 87.48L153.47 87.48Q153.47 85.98 154.02 84.68Q154.57 83.38 155.54 82.39Q156.51 81.4 157.8 80.85Q159.09 80.3 160.59 80.3L160.59 80.3Q162.09 80.3 163.38 80.85Q164.67 81.4 165.65 82.39Q166.63 83.38 167.18 84.69Q167.73 86 167.73 87.5L167.73 87.5Q167.73 89 167.18 90.31Q166.63 91.62 165.66 92.6Q164.69 93.58 163.4 94.14Q162.11 94.7 160.63 94.7M160.59 92.5L160.59 92.5Q162.01 92.5 163.08 91.86Q164.15 91.22 164.76 90.09Q165.37 88.96 165.37 87.48L165.37 87.48Q165.37 86.38 165.02 85.47Q164.67 84.56 164.03 83.89Q163.39 83.22 162.52 82.86Q161.65 82.5 160.59 82.5L160.59 82.5Q159.19 82.5 158.12 83.13Q157.05 83.76 156.44 84.88Q155.83 86 155.83 87.48L155.83 87.48Q155.83 88.58 156.18 89.51Q156.53 90.44 157.16 91.1Q157.79 91.76 158.67 92.13Q159.55 92.5 160.59 92.5M158.51 78.94L158.51 78.94Q157.95 78.94 157.58 78.56Q157.21 78.18 157.21 77.62L157.21 77.62Q157.21 77.06 157.58 76.68Q157.95 76.3 158.51 76.3L158.51 76.3Q159.09 76.3 159.45 76.68Q159.81 77.06 159.81 77.62L159.81 77.62Q159.81 78.18 159.45 78.56Q159.09 78.94 158.51 78.94M162.71 78.94L162.71 78.94Q162.15 78.94 161.78 78.56Q161.41 78.18 161.41 77.62L161.41 77.62Q161.41 77.06 161.78 76.68Q162.15 76.3 162.71 76.3L162.71 76.3Q163.29 76.3 163.65 76.68Q164.01 77.06 164.01 77.62L164.01 77.62Q164.01 78.18 163.65 78.56Q163.29 78.94 162.71 78.94M186.41 94.5L184.11 94.5L184.11 80.5L185.71 80.5L193.11 90.16L193.11 80.5L195.41 80.5L195.41 94.5L193.81 94.5L186.41 84.84L186.41 94.5M221.91 94.5L212.49 94.5L212.49 80.5L221.81 80.5L221.81 82.6L214.79 82.6L214.79 86.34L221.23 86.34L221.23 88.36L214.79 88.36L214.79 92.4L221.91 92.4L221.91 94.5M240.63 94.5L238.33 94.5L238.33 80.5L243.57 80.5Q244.89 80.5 245.89 81.03Q246.89 81.56 247.44 82.47Q247.99 83.38 247.99 84.54L247.99 84.54Q247.99 85.76 247.44 86.66Q246.89 87.56 245.89 88.06L245.89 88.06Q245.05 88.48 243.99 88.54L243.99 88.54L248.91 94.5L246.01 94.5L241.23 88.56L240.63 88.56L240.63 94.5M243.47 82.5L240.63 82.5L240.63 86.66L243.45 86.66Q244.51 86.66 245.1 86.11Q245.69 85.56 245.69 84.58L245.69 84.58Q245.69 83.7 245.11 83.1Q244.53 82.5 243.47 82.5L243.47 82.5M294.63 94.5L291.99 94.5L290.95 93.36Q290.69 93.6 290.35 93.8L290.35 93.8Q289.69 94.22 288.89 94.46Q288.09 94.7 287.21 94.7L287.21 94.7Q285.77 94.7 284.7 94.15Q283.63 93.6 283.04 92.63Q282.45 91.66 282.45 90.42L282.45 90.42Q282.45 89.16 283.15 88.16L283.15 88.16Q283.75 87.28 284.89 86.68L284.89 86.68Q284.49 86.16 284.25 85.68L284.25 85.68Q283.87 84.94 283.87 84.04L283.87 84.04Q283.87 82.98 284.39 82.13Q284.91 81.28 285.81 80.78Q286.71 80.28 287.87 80.28L287.87 80.28Q288.75 80.28 289.47 80.57Q290.19 80.86 290.74 81.33Q291.29 81.8 291.65 82.36L291.65 82.36L290.07 83.76Q289.63 83.16 289.12 82.78Q288.61 82.4 287.87 82.4L287.87 82.4Q287.11 82.4 286.59 82.85Q286.07 83.3 286.07 83.98Q286.07 84.66 286.35 85.1Q286.63 85.54 287.13 86.12L287.13 86.12L294.63 94.5M289.51 91.8L286.03 87.98Q285.41 88.34 285.05 88.86L285.05 88.86Q284.65 89.46 284.65 90.36L284.65 90.36Q284.65 91.08 284.98 91.58Q285.31 92.08 285.91 92.35Q286.51 92.62 287.29 92.62L287.29 92.62Q288.31 92.62 288.99 92.2L288.99 92.2Q289.27 92.02 289.51 91.8L289.51 91.8M329.98 94.5L327.68 94.5L327.68 80.5L332.88 80.5Q334.2 80.5 335.25 81.04Q336.3 81.58 336.91 82.56Q337.52 83.54 337.52 84.86Q337.52 86.18 336.91 87.16Q336.3 88.14 335.25 88.68Q334.2 89.22 332.88 89.22L332.88 89.22L329.98 89.22L329.98 94.5M332.76 82.5L329.98 82.5L329.98 87.22L332.76 87.22Q333.48 87.22 334.03 86.93Q334.58 86.64 334.9 86.11Q335.22 85.58 335.22 84.86Q335.22 84.14 334.9 83.61Q334.58 83.08 334.03 82.79Q333.48 82.5 332.76 82.5L332.76 82.5M355.94 94.5L353.64 94.5L353.64 80.5L355.94 80.5L355.94 94.5M382.36 94.5L372.18 94.5L372.18 92.9L379.46 82.6L372.64 82.6L372.64 80.5L382.52 80.5L382.52 82.1L375.24 92.4L382.36 92.4L382.36 94.5M407.62 94.5L397.44 94.5L397.44 92.9L404.72 82.6L397.9 82.6L397.9 80.5L407.78 80.5L407.78 82.1L400.5 92.4L407.62 92.4L407.62 94.5M424.94 94.5L422.5 94.5L428.26 80.5L429.86 80.5L435.58 94.5L433.1 94.5L432.04 91.8L426.02 91.8L424.94 94.5M426.82 89.8L431.24 89.8L429.04 84.22L426.82 89.8" fill="currentColor"/></svg>
+    <path d="M135.29 70L125.35 70L140.28 31.5L149.68 31.5L164.45 70L154.29 70L151.96 63.27L137.68 63.27L135.29 70M140.39 55.56L149.35 55.56L144.9 42.69L140.39 55.56M177.75 70L168.03 70L168.03 31.5L184.43 31.5Q188.34 31.5 191.3 32.97Q194.26 34.43 195.94 36.98Q197.63 39.54 197.63 42.96Q197.63 46.38 195.92 48.96Q194.21 51.54 191.17 52.95L191.17 52.95Q189.86 53.6 188.34 53.93L188.34 53.93L200.12 70L188.88 70L178.35 54.42L177.75 54.42L177.75 70M183.07 38.72L177.75 38.72L177.75 47.46L183.07 47.46Q185.46 47.46 186.74 46.3Q188.02 45.13 188.02 43.12L188.02 43.12Q188.02 41.17 186.74 39.94Q185.46 38.72 183.07 38.72L183.07 38.72M209.19 70L199.26 70L214.19 31.5L223.58 31.5L238.35 70L228.2 70L225.86 63.27L211.58 63.27L209.19 70M214.3 55.56L223.26 55.56L218.8 42.69L214.3 55.56M253.4 70.6L253.4 70.6Q248.56 70.6 245.01 69.13Q241.45 67.67 238.52 64.52L238.52 64.52L244.65 58.33Q246.66 60.44 248.94 61.56Q251.22 62.67 254.1 62.67L254.1 62.67Q256.54 62.67 257.87 61.83Q259.21 60.99 259.21 59.52L259.21 59.52Q259.21 58.16 258.23 57.27Q257.25 56.37 255.65 55.69Q254.05 55.01 252.12 54.39Q250.19 53.76 248.26 52.87Q246.34 51.97 244.73 50.67Q243.13 49.37 242.15 47.41Q241.18 45.46 241.18 42.58L241.18 42.58Q241.18 38.89 242.94 36.28Q244.71 33.67 247.86 32.26Q251.01 30.85 255.19 30.85L255.19 30.85Q259.37 30.85 262.9 32.26Q266.43 33.67 268.71 36.17L268.71 36.17L262.52 42.31Q260.78 40.57 258.99 39.7Q257.2 38.83 255.08 38.83L255.08 38.83Q253.07 38.83 251.93 39.54Q250.79 40.24 250.79 41.55L250.79 41.55Q250.79 42.85 251.77 43.66Q252.74 44.48 254.35 45.1Q255.95 45.73 257.87 46.38Q259.8 47.03 261.7 47.9Q263.6 48.77 265.21 50.13Q266.81 51.48 267.79 53.55Q268.76 55.61 268.76 58.54L268.76 58.54Q268.76 64.3 264.72 67.45Q260.67 70.6 253.4 70.6M302.38 70.6L302.38 70.6Q297.98 70.6 294.26 69.1Q290.54 67.61 287.74 64.9Q284.94 62.18 283.4 58.57Q281.85 54.96 281.85 50.72L281.85 50.72Q281.85 46.43 283.45 42.82Q285.05 39.21 287.93 36.52Q290.81 33.83 294.64 32.34Q298.47 30.85 302.81 30.85L302.81 30.85Q307.97 30.85 312.15 32.67Q316.33 34.49 318.94 37.69L318.94 37.69L312.42 44.21Q310.47 41.87 308.13 40.7Q305.8 39.54 302.7 39.54L302.7 39.54Q299.55 39.54 297.08 40.92Q294.61 42.31 293.14 44.8Q291.68 47.3 291.68 50.67Q291.68 54.04 293.06 56.59Q294.45 59.14 296.86 60.55Q299.28 61.96 302.43 61.96Q305.58 61.96 307.78 60.77Q309.98 59.57 311.17 57.29L311.17 57.29Q311.5 56.64 311.72 55.94L311.72 55.94L301.34 55.66L301.34 47.74L322.09 47.74L322.09 49.2Q322.09 56.1 319.59 60.88Q317.09 65.66 312.67 68.13Q308.24 70.6 302.38 70.6M336.42 70L326.7 70L326.7 31.5L343.1 31.5Q347.01 31.5 349.97 32.97Q352.93 34.43 354.61 36.98Q356.3 39.54 356.3 42.96Q356.3 46.38 354.59 48.96Q352.88 51.54 349.84 52.95L349.84 52.95Q348.53 53.6 347.01 53.93L347.01 53.93L358.79 70L347.55 70L337.02 54.42L336.42 54.42L336.42 70M341.74 38.72L336.42 38.72L336.42 47.46L341.74 47.46Q344.13 47.46 345.41 46.3Q346.69 45.13 346.69 43.12L346.69 43.12Q346.69 41.17 345.41 39.94Q344.13 38.72 341.74 38.72L341.74 38.72M371.66 70L361.94 70L361.94 31.5L371.66 31.5L371.66 70M404.79 70L378.51 70L378.51 31.5L388.23 31.5L388.23 61.64L404.79 61.64L404.79 70M435.58 70L409.3 70L409.3 31.5L419.02 31.5L419.02 61.64L435.58 61.64L435.58 70" fill="#FFFFFF"/><path d="M130.71 94.5L125.35 94.5L125.35 80.5L130.67 80.5Q132.19 80.5 133.49 81.03Q134.79 81.56 135.76 82.51Q136.73 83.46 137.27 84.73Q137.81 86 137.81 87.5L137.81 87.5Q137.81 88.98 137.27 90.26Q136.73 91.54 135.77 92.49Q134.81 93.44 133.51 93.97Q132.21 94.5 130.71 94.5L130.71 94.5M130.61 82.6L127.65 82.6L127.65 92.4L130.61 92.4Q132.05 92.4 133.14 91.78Q134.23 91.16 134.84 90.05Q135.45 88.94 135.45 87.48L135.45 87.48Q135.45 86.04 134.83 84.94Q134.21 83.84 133.12 83.22Q132.03 82.6 130.61 82.6L130.61 82.6M160.63 94.7L160.63 94.7Q159.13 94.7 157.83 94.14Q156.53 93.58 155.55 92.59Q154.57 91.6 154.02 90.29Q153.47 88.98 153.47 87.48L153.47 87.48Q153.47 85.98 154.02 84.68Q154.57 83.38 155.54 82.39Q156.51 81.4 157.8 80.85Q159.09 80.3 160.59 80.3L160.59 80.3Q162.09 80.3 163.38 80.85Q164.67 81.4 165.65 82.39Q166.63 83.38 167.18 84.69Q167.73 86 167.73 87.5L167.73 87.5Q167.73 89 167.18 90.31Q166.63 91.62 165.66 92.6Q164.69 93.58 163.4 94.14Q162.11 94.7 160.63 94.7M160.59 92.5L160.59 92.5Q162.01 92.5 163.08 91.86Q164.15 91.22 164.76 90.09Q165.37 88.96 165.37 87.48L165.37 87.48Q165.37 86.38 165.02 85.47Q164.67 84.56 164.03 83.89Q163.39 83.22 162.52 82.86Q161.65 82.5 160.59 82.5L160.59 82.5Q159.19 82.5 158.12 83.13Q157.05 83.76 156.44 84.88Q155.83 86 155.83 87.48L155.83 87.48Q155.83 88.58 156.18 89.51Q156.53 90.44 157.16 91.1Q157.79 91.76 158.67 92.13Q159.55 92.5 160.59 92.5M158.51 78.94L158.51 78.94Q157.95 78.94 157.58 78.56Q157.21 78.18 157.21 77.62L157.21 77.62Q157.21 77.06 157.58 76.68Q157.95 76.3 158.51 76.3L158.51 76.3Q159.09 76.3 159.45 76.68Q159.81 77.06 159.81 77.62L159.81 77.62Q159.81 78.18 159.45 78.56Q159.09 78.94 158.51 78.94M162.71 78.94L162.71 78.94Q162.15 78.94 161.78 78.56Q161.41 78.18 161.41 77.62L161.41 77.62Q161.41 77.06 161.78 76.68Q162.15 76.3 162.71 76.3L162.71 76.3Q163.29 76.3 163.65 76.68Q164.01 77.06 164.01 77.62L164.01 77.62Q164.01 78.18 163.65 78.56Q163.29 78.94 162.71 78.94M186.41 94.5L184.11 94.5L184.11 80.5L185.71 80.5L193.11 90.16L193.11 80.5L195.41 80.5L195.41 94.5L193.81 94.5L186.41 84.84L186.41 94.5M221.91 94.5L212.49 94.5L212.49 80.5L221.81 80.5L221.81 82.6L214.79 82.6L214.79 86.34L221.23 86.34L221.23 88.36L214.79 88.36L214.79 92.4L221.91 92.4L221.91 94.5M240.63 94.5L238.33 94.5L238.33 80.5L243.57 80.5Q244.89 80.5 245.89 81.03Q246.89 81.56 247.44 82.47Q247.99 83.38 247.99 84.54L247.99 84.54Q247.99 85.76 247.44 86.66Q246.89 87.56 245.89 88.06L245.89 88.06Q245.05 88.48 243.99 88.54L243.99 88.54L248.91 94.5L246.01 94.5L241.23 88.56L240.63 88.56L240.63 94.5M243.47 82.5L240.63 82.5L240.63 86.66L243.45 86.66Q244.51 86.66 245.1 86.11Q245.69 85.56 245.69 84.58L245.69 84.58Q245.69 83.7 245.11 83.1Q244.53 82.5 243.47 82.5L243.47 82.5M294.63 94.5L291.99 94.5L290.95 93.36Q290.69 93.6 290.35 93.8L290.35 93.8Q289.69 94.22 288.89 94.46Q288.09 94.7 287.21 94.7L287.21 94.7Q285.77 94.7 284.7 94.15Q283.63 93.6 283.04 92.63Q282.45 91.66 282.45 90.42L282.45 90.42Q282.45 89.16 283.15 88.16L283.15 88.16Q283.75 87.28 284.89 86.68L284.89 86.68Q284.49 86.16 284.25 85.68L284.25 85.68Q283.87 84.94 283.87 84.04L283.87 84.04Q283.87 82.98 284.39 82.13Q284.91 81.28 285.81 80.78Q286.71 80.28 287.87 80.28L287.87 80.28Q288.75 80.28 289.47 80.57Q290.19 80.86 290.74 81.33Q291.29 81.8 291.65 82.36L291.65 82.36L290.07 83.76Q289.63 83.16 289.12 82.78Q288.61 82.4 287.87 82.4L287.87 82.4Q287.11 82.4 286.59 82.85Q286.07 83.3 286.07 83.98Q286.07 84.66 286.35 85.1Q286.63 85.54 287.13 86.12L287.13 86.12L294.63 94.5M289.51 91.8L286.03 87.98Q285.41 88.34 285.05 88.86L285.05 88.86Q284.65 89.46 284.65 90.36L284.65 90.36Q284.65 91.08 284.98 91.58Q285.31 92.08 285.91 92.35Q286.51 92.62 287.29 92.62L287.29 92.62Q288.31 92.62 288.99 92.2L288.99 92.2Q289.27 92.02 289.51 91.8L289.51 91.8M329.98 94.5L327.68 94.5L327.68 80.5L332.88 80.5Q334.2 80.5 335.25 81.04Q336.3 81.58 336.91 82.56Q337.52 83.54 337.52 84.86Q337.52 86.18 336.91 87.16Q336.3 88.14 335.25 88.68Q334.2 89.22 332.88 89.22L332.88 89.22L329.98 89.22L329.98 94.5M332.76 82.5L329.98 82.5L329.98 87.22L332.76 87.22Q333.48 87.22 334.03 86.93Q334.58 86.64 334.9 86.11Q335.22 85.58 335.22 84.86Q335.22 84.14 334.9 83.61Q334.58 83.08 334.03 82.79Q333.48 82.5 332.76 82.5L332.76 82.5M355.94 94.5L353.64 94.5L353.64 80.5L355.94 80.5L355.94 94.5M382.36 94.5L372.18 94.5L372.18 92.9L379.46 82.6L372.64 82.6L372.64 80.5L382.52 80.5L382.52 82.1L375.24 92.4L382.36 92.4L382.36 94.5M407.62 94.5L397.44 94.5L397.44 92.9L404.72 82.6L397.9 82.6L397.9 80.5L407.78 80.5L407.78 82.1L400.5 92.4L407.62 92.4L407.62 94.5M424.94 94.5L422.5 94.5L428.26 80.5L429.86 80.5L435.58 94.5L433.1 94.5L432.04 91.8L426.02 91.8L424.94 94.5M426.82 89.8L431.24 89.8L429.04 84.22L426.82 89.8" fill="#FFFFFF"/></svg>
 </a>
     <nav aria-label="Hauptmenü">
-      <a href="#start" data-view="start">Start</a>
-      <a href="#speisekarte" data-view="speisekarte">Speisekarte</a>
+      <a class="text" href="#start" data-view="start">Start</a>
+      <a class="text" href="#speisekarte" data-view="speisekarte">Speisekarte</a>
+      <a class="text" href="#kontakt" data-view="kontakt">Kontakt</a>
+      <a class="anruf" href="tel:+492306965404">Anrufen</a>
     </nav>
   </div>
 </header>
 
 <main>
 <section id="view-start" data-view-panel="start">
-  <div class="wrap">
-    <div class="held">
+  <div class="buehne dunkel">
+    <div class="wrap">
       <div>
-        <h1>Döner &amp; <em>Steinofen-Pizza</em>, frisch gemacht.</h1>
-        <p class="lead">Dein Imbiss für Döner, Pizza, Lahmacun und Pide. Halal, handgemacht und seit 25 Jahren mit Liebe zubereitet.</p>
+        <span class="status" data-status><i></i><span>Mo – Sa 12:00 – 21:00 Uhr</span></span>
+        <h1>Döner und <em>Steinofen-Pizza</em> aus Lünen.</h1>
+        <p class="lead">Frisch vom Spieß und heiß aus dem Ofen. Halal, handgemacht und seit 25 Jahren für unsere Gäste da.</p>
         <div class="knoepfe">
-          <a class="knopf voll" href="#speisekarte">Zur Speisekarte</a>
-          <a class="knopf rand" href="tel:+492306965404">Vorbestellen: 02306 96 54 04</a>
+          <a class="knopf voll" href="#speisekarte">Speisekarte ansehen</a>
+          <a class="knopf hell" href="tel:+492306965404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>02306 96 54 04</a>
         </div>
       </div>
-      <div class="zeichen" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-58.85 -97.98 156.85 195.97"><path d="M1.75 -97.984A98 98 0 0 1 1.75 97.984L1.75 90.983A91 91 0 0 0 1.75 -90.983ZM1.75 -4.225L1.75 -87.482A87.5 87.5 0 0 1 60.622 -63.097ZM4.225 -1.75L63.097 -60.622A87.5 87.5 0 0 1 87.482 -1.75ZM4.225 1.75L87.482 1.75A87.5 87.5 0 0 1 63.097 60.622ZM1.75 4.225L60.622 63.097A87.5 87.5 0 0 1 1.75 87.482ZM-1.75 -97.984A98 98 0 0 0 -55.198 -80.976Q-59.455 -77.905 -58.559 -72.732L-49.407 -19.885L-1.75 -31.767ZM-1.75 -28.16L-48.808 -16.427L-40.127 33.701L-1.75 24.133ZM-1.75 27.74L-39.528 37.159L-30.691 88.188Q-29.795 93.361 -24.753 94.822A98 98 0 0 0 -1.75 97.984Z" fill="#E4251E"/></svg>
-</div>
+      <figure class="held-foto"><img src="img/doener-tasche.webp" alt="Döner Tasche mit Salat und Soße" width="1400" height="1050" fetchpriority="high"></figure>
     </div>
-    <ul class="siegel">
-      <li><b>Halal</b><span>Alle Fleischgerichte sind halal</span></li>
-      <li><b>Handgemacht</b><span>Frisch für dich zubereitet</span></li>
-      <li><b>Steinofen</b><span>Pizza und Pide knusprig gebacken</span></li>
-      <li><b>Seit 25 Jahren</b><span>Für unsere Stammgäste da</span></li>
-    </ul>
+  </div>
+
+  <div class="band" aria-hidden="true">
+    <ul><li>Döner</li><li>Pizza</li><li>Lahmacun</li><li>Pide</li><li>Köfte</li><li>100 % Halal</li></ul>
   </div>
 
   <div class="wrap abschnitt">
-    <h2>Beliebt bei unseren Gästen</h2>
-    <div class="lieblinge">
-      <a class="liebling" href="#doener"><span class="nr">Nr. 13</span><span class="name">Döner Tasche</span><span class="info">Der Klassiker im Brot, mit Salat und Soße.</span><span class="preis">6,00 €</span></a>
-      <a class="liebling" href="#pizza"><span class="nr">Nr. 12 · Hausrezept</span><span class="name">Pizza Aras</span><span class="info">Mit Paprika, Champignons und Döner.</span><span class="preis">ab 9,00 €</span></a>
-      <a class="liebling" href="#lahmacun"><span class="nr">Nr. 22</span><span class="name">Lahmacun</span><span class="info">Dünn, knusprig, mit würzigem Hackfleisch.</span><span class="preis">4,50 €</span></a>
+    <div class="abschnitt-kopf">
+      <div><span class="oberzeile">Unsere Karte</span><h2>Worauf hast du Hunger?</h2></div>
+      <a class="mehr" href="#speisekarte">Ganze Speisekarte →</a>
+    </div>
+    <div class="kacheln"><a class="kachel gross" href="#pizza"><span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="anzahl">12 Gerichte</span><span><b>Pizza</b><span class="ab">ab <strong>6,50 €</strong></span></span></a><a class="kachel gross foto" href="#doener"><img src="img/doener-teller-klein.webp" alt="" loading="lazy"><span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="anzahl">9 Gerichte</span><span><b>Döner &amp; Co.</b><span class="ab">ab <strong>4,00 €</strong></span></span></a><a class="kachel foto" href="#lahmacun"><img src="img/lahmacun-klein.webp" alt="" loading="lazy"><span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="anzahl">4 Gerichte</span><span><b>Lahmacun</b><span class="ab">ab <strong>4,50 €</strong></span></span></a><a class="kachel" href="#salate"><span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="anzahl">4 Gerichte</span><span><b>Salate</b><span class="ab">ab <strong>4,00 €</strong></span></span></a><a class="kachel foto" href="#pide"><img src="img/pide-sucuk-klein.webp" alt="" loading="lazy"><span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="anzahl">5 Gerichte</span><span><b>Pide</b><span class="ab">ab <strong>6,50 €</strong></span></span></a><a class="kachel" href="#baguette"><span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="anzahl">3 Gerichte</span><span><b>Baguette</b><span class="ab">ab <strong>7,00 €</strong></span></span></a><a class="kachel" href="#beilagen"><span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="anzahl">5 Gerichte</span><span><b>Beilagen</b><span class="ab">ab <strong>1,00 €</strong></span></span></a><a class="kachel foto" href="#koefte"><img src="img/koefte-teller-klein.webp" alt="" loading="lazy"><span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="anzahl">2 Gerichte</span><span><b>Köfte</b><span class="ab">ab <strong>7,00 €</strong></span></span></a><a class="kachel" href="#getraenke"><span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="anzahl">10 Gerichte</span><span><b>Getränke</b><span class="ab">ab <strong>1,50 €</strong></span></span></a></div>
+  </div>
+
+  <div class="dunkel">
+    <div class="wrap abschnitt">
+      <div class="abschnitt-kopf">
+        <div><span class="oberzeile" style="color:var(--rot)">Beliebt</span><h2>Das bestellen unsere Gäste am liebsten</h2></div>
+      </div>
+      <div class="lieblinge">
+        <a class="liebling" href="#doener"><span class="bild"><img src="img/doener-tasche-klein.webp" alt="" loading="lazy" width="720" height="540"></span><span class="nr">Nr. 13</span><span class="name">Döner Tasche</span><span class="info">Der Klassiker im Brot, mit frischem Salat und Soße.</span><span class="preis">6,00 €</span></a>
+        <a class="liebling" href="#doener"><span class="bild"><img src="img/duerum-klein.webp" alt="" loading="lazy" width="720" height="540"></span><span class="nr">Nr. 16</span><span class="name">Dürüm Döner</span><span class="info">Im dünnen Fladen gerollt, mit Salat und Soße.</span><span class="preis">7,00 €</span></a>
+        <a class="liebling" href="#doener"><span class="bild"><img src="img/doener-box-klein.webp" alt="" loading="lazy" width="720" height="480"></span><span class="nr">Nr. 18</span><span class="name">Döner Box</span><span class="info">Dönerfleisch auf Pommes, mit Soße.</span><span class="preis">7,00 €</span></a>
+        <a class="liebling" href="#doener"><span class="bild"><img src="img/doener-ueberbacken-klein.webp" alt="" loading="lazy" width="720" height="480"></span><span class="nr">Nr. 19</span><span class="name">Döner überbacken</span><span class="info">Mit Käse im Ofen überbacken.</span><span class="preis">9,00 €</span></a>
+      </div>
+      <ul class="versprechen">
+        <li><span class="num">01</span><b>Halal</b><span>Alle Fleischgerichte sind halal.</span></li>
+        <li><span class="num">02</span><b>Handgemacht</b><span>Frisch zubereitet, wenn du bestellst.</span></li>
+        <li><span class="num">03</span><b>Steinofen</b><span>Pizza und Pide knusprig gebacken.</span></li>
+        <li><span class="num">04</span><b>Seit 25 Jahren</b><span>Für unsere Stammgäste in Lünen da.</span></li>
+      </ul>
     </div>
   </div>
 
   <div class="wrap abschnitt" id="kontakt">
-    <h2>So findest du uns</h2>
-    <div class="infos">
-      <div>
-        <h3>Adresse</h3>
-        <address class="adr">Münsterstraße 60<br>44534 Lünen</address><a class="karte-link" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BCnsterstra%C3%9Fe+60+44534+L%C3%BCnen">In Google Maps öffnen</a>
+    <div class="abschnitt-kopf">
+      <div><span class="oberzeile">Besuch &amp; Vorbestellung</span><h2>Komm vorbei oder ruf an</h2></div>
+    </div>
+    <div class="besuch">
+      <div class="karte-box">
+        <div>
+          <p class="box-titel">Adresse</p>
+          <address class="adr">Münsterstraße 60<br>44534 Lünen</address>
+          <a class="zeilen-link" href="https://www.google.com/maps/search/?api=1&amp;query=Aras+Grill+M%C3%BCnsterstra%C3%9Fe+60+44534+L%C3%BCnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Route in Google Maps</a>
+        </div>
+        <div>
+          <p class="box-titel">Öffnungszeiten</p>
+          <table class="zeiten">
+            <tr data-tag="1"><td>Montag</td><td>12:00 – 21:00</td></tr>
+            <tr data-tag="2"><td>Dienstag</td><td>12:00 – 21:00</td></tr>
+            <tr data-tag="3"><td>Mittwoch</td><td>12:00 – 21:00</td></tr>
+            <tr data-tag="4"><td>Donnerstag</td><td>12:00 – 21:00</td></tr>
+            <tr data-tag="5"><td>Freitag</td><td>12:00 – 21:00</td></tr>
+            <tr data-tag="6"><td>Samstag</td><td>12:00 – 21:00</td></tr>
+            <tr data-tag="0"><td>Sonntag</td><td>Ruhetag</td></tr>
+          </table>
+        </div>
       </div>
-      <div>
-        <h3>Öffnungszeiten</h3>
-        <table class="zeiten"><tr><td>Montag – Samstag</td><td>12:00 – 21:00 Uhr</td></tr><tr><td>Sonntag</td><td>geschlossen</td></tr></table>
-      </div>
-      <div>
-        <h3>Vorbestellen per Telefon</h3>
-        <a class="tel" href="tel:+492306965404">02306 96 54 04</a>
-        <p class="impressum" style="margin-top:6px">Vorbestellungen nehmen wir nur telefonisch an.</p>
+      <div class="anruf-box">
+        <div>
+          <p class="box-titel">Vorbestellen per Telefon</p>
+          <a class="tel" href="tel:+492306965404">02306 96 54 04</a>
+        </div>
+        <p>Ruf einfach an und nenn uns die Nummer deines Gerichts. Wir sagen dir, wann es fertig ist.</p>
+        <a class="knopf" href="tel:+492306965404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Jetzt anrufen</a>
       </div>
     </div>
-  </div>
-
-  <div class="wrap abschnitt" id="impressum">
-    <h2>Impressum</h2>
-    <p class="impressum">Aras Grill<br>Inhaberin: Mafire Balci<br>Münsterstraße 60<br>44534 Lünen</p>
-    <p class="impressum">Telefon: 02306 96 54 04<br>E-Mail: <a href="mailto:ibrahimbalci@gmx.de">ibrahimbalci@gmx.de</a></p>
   </div>
 </section>
 
 <section id="view-speisekarte" data-view-panel="speisekarte" hidden>
-  <div class="wrap karte-kopf">
-    <h1>Speisekarte</h1>
-    <p>Alle Preise in Euro, inkl. MwSt. Vorbestellen per Telefon unter <a href="tel:+492306965404">02306 96 54 04</a>, einfach mit der Nummer des Gerichts.</p>
+  <div class="dunkel">
+    <div class="wrap karte-kopf">
+      <span class="oberzeile" style="color:var(--rot)">Aras Grill · Lünen</span>
+      <h1>Speisekarte</h1>
+      <p>Alle Preise in Euro, inkl. MwSt. Vorbestellen unter <a href="tel:+492306965404">02306 96 54 04</a>, einfach mit der Nummer des Gerichts.</p>
+    </div>
   </div>
   <nav class="kategorien" aria-label="Kategorien">
     <div class="wrap"><a href="#pizza">Steinofen-Pizzen</a><a href="#doener">Döner Kebab &amp; Co.</a><a href="#lahmacun">Lahmacun</a><a href="#salate">Salate</a><a href="#pide">Pide</a><a href="#baguette">Baguette</a><a href="#beilagen">Beilagen</a><a href="#koefte">Köfte</a><a href="#getraenke">Getränke</a><a href="#extras">Extras</a></div>
@@ -241,26 +367,43 @@ footer.fuss svg { height: 32px; width: auto; color: var(--text); display: block;
 </section>
 </main>
 
-<footer class="fuss">
+<footer class="fuss" id="impressum">
   <div class="wrap">
-    <svg role="img" aria-label="Aras Grill – Döner & Pizza" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435.58 126"><g transform="translate(37.84130768022532 63) scale(0.6429596637321838)"><path d="M1.75 -97.984A98 98 0 0 1 1.75 97.984L1.75 90.983A91 91 0 0 0 1.75 -90.983ZM1.75 -4.225L1.75 -87.482A87.5 87.5 0 0 1 60.622 -63.097ZM4.225 -1.75L63.097 -60.622A87.5 87.5 0 0 1 87.482 -1.75ZM4.225 1.75L87.482 1.75A87.5 87.5 0 0 1 63.097 60.622ZM1.75 4.225L60.622 63.097A87.5 87.5 0 0 1 1.75 87.482ZM-1.75 -97.984A98 98 0 0 0 -55.198 -80.976Q-59.455 -77.905 -58.559 -72.732L-49.407 -19.885L-1.75 -31.767ZM-1.75 -28.16L-48.808 -16.427L-40.127 33.701L-1.75 24.133ZM-1.75 27.74L-39.528 37.159L-30.691 88.188Q-29.795 93.361 -24.753 94.822A98 98 0 0 0 -1.75 97.984Z" fill="#E4251E"/></g>
-    <path d="M135.29 70L125.35 70L140.28 31.5L149.68 31.5L164.45 70L154.29 70L151.96 63.27L137.68 63.27L135.29 70M140.39 55.56L149.35 55.56L144.9 42.69L140.39 55.56M177.75 70L168.03 70L168.03 31.5L184.43 31.5Q188.34 31.5 191.3 32.97Q194.26 34.43 195.94 36.98Q197.63 39.54 197.63 42.96Q197.63 46.38 195.92 48.96Q194.21 51.54 191.17 52.95L191.17 52.95Q189.86 53.6 188.34 53.93L188.34 53.93L200.12 70L188.88 70L178.35 54.42L177.75 54.42L177.75 70M183.07 38.72L177.75 38.72L177.75 47.46L183.07 47.46Q185.46 47.46 186.74 46.3Q188.02 45.13 188.02 43.12L188.02 43.12Q188.02 41.17 186.74 39.94Q185.46 38.72 183.07 38.72L183.07 38.72M209.19 70L199.26 70L214.19 31.5L223.58 31.5L238.35 70L228.2 70L225.86 63.27L211.58 63.27L209.19 70M214.3 55.56L223.26 55.56L218.8 42.69L214.3 55.56M253.4 70.6L253.4 70.6Q248.56 70.6 245.01 69.13Q241.45 67.67 238.52 64.52L238.52 64.52L244.65 58.33Q246.66 60.44 248.94 61.56Q251.22 62.67 254.1 62.67L254.1 62.67Q256.54 62.67 257.87 61.83Q259.21 60.99 259.21 59.52L259.21 59.52Q259.21 58.16 258.23 57.27Q257.25 56.37 255.65 55.69Q254.05 55.01 252.12 54.39Q250.19 53.76 248.26 52.87Q246.34 51.97 244.73 50.67Q243.13 49.37 242.15 47.41Q241.18 45.46 241.18 42.58L241.18 42.58Q241.18 38.89 242.94 36.28Q244.71 33.67 247.86 32.26Q251.01 30.85 255.19 30.85L255.19 30.85Q259.37 30.85 262.9 32.26Q266.43 33.67 268.71 36.17L268.71 36.17L262.52 42.31Q260.78 40.57 258.99 39.7Q257.2 38.83 255.08 38.83L255.08 38.83Q253.07 38.83 251.93 39.54Q250.79 40.24 250.79 41.55L250.79 41.55Q250.79 42.85 251.77 43.66Q252.74 44.48 254.35 45.1Q255.95 45.73 257.87 46.38Q259.8 47.03 261.7 47.9Q263.6 48.77 265.21 50.13Q266.81 51.48 267.79 53.55Q268.76 55.61 268.76 58.54L268.76 58.54Q268.76 64.3 264.72 67.45Q260.67 70.6 253.4 70.6M302.38 70.6L302.38 70.6Q297.98 70.6 294.26 69.1Q290.54 67.61 287.74 64.9Q284.94 62.18 283.4 58.57Q281.85 54.96 281.85 50.72L281.85 50.72Q281.85 46.43 283.45 42.82Q285.05 39.21 287.93 36.52Q290.81 33.83 294.64 32.34Q298.47 30.85 302.81 30.85L302.81 30.85Q307.97 30.85 312.15 32.67Q316.33 34.49 318.94 37.69L318.94 37.69L312.42 44.21Q310.47 41.87 308.13 40.7Q305.8 39.54 302.7 39.54L302.7 39.54Q299.55 39.54 297.08 40.92Q294.61 42.31 293.14 44.8Q291.68 47.3 291.68 50.67Q291.68 54.04 293.06 56.59Q294.45 59.14 296.86 60.55Q299.28 61.96 302.43 61.96Q305.58 61.96 307.78 60.77Q309.98 59.57 311.17 57.29L311.17 57.29Q311.5 56.64 311.72 55.94L311.72 55.94L301.34 55.66L301.34 47.74L322.09 47.74L322.09 49.2Q322.09 56.1 319.59 60.88Q317.09 65.66 312.67 68.13Q308.24 70.6 302.38 70.6M336.42 70L326.7 70L326.7 31.5L343.1 31.5Q347.01 31.5 349.97 32.97Q352.93 34.43 354.61 36.98Q356.3 39.54 356.3 42.96Q356.3 46.38 354.59 48.96Q352.88 51.54 349.84 52.95L349.84 52.95Q348.53 53.6 347.01 53.93L347.01 53.93L358.79 70L347.55 70L337.02 54.42L336.42 54.42L336.42 70M341.74 38.72L336.42 38.72L336.42 47.46L341.74 47.46Q344.13 47.46 345.41 46.3Q346.69 45.13 346.69 43.12L346.69 43.12Q346.69 41.17 345.41 39.94Q344.13 38.72 341.74 38.72L341.74 38.72M371.66 70L361.94 70L361.94 31.5L371.66 31.5L371.66 70M404.79 70L378.51 70L378.51 31.5L388.23 31.5L388.23 61.64L404.79 61.64L404.79 70M435.58 70L409.3 70L409.3 31.5L419.02 31.5L419.02 61.64L435.58 61.64L435.58 70" fill="currentColor"/><path d="M130.71 94.5L125.35 94.5L125.35 80.5L130.67 80.5Q132.19 80.5 133.49 81.03Q134.79 81.56 135.76 82.51Q136.73 83.46 137.27 84.73Q137.81 86 137.81 87.5L137.81 87.5Q137.81 88.98 137.27 90.26Q136.73 91.54 135.77 92.49Q134.81 93.44 133.51 93.97Q132.21 94.5 130.71 94.5L130.71 94.5M130.61 82.6L127.65 82.6L127.65 92.4L130.61 92.4Q132.05 92.4 133.14 91.78Q134.23 91.16 134.84 90.05Q135.45 88.94 135.45 87.48L135.45 87.48Q135.45 86.04 134.83 84.94Q134.21 83.84 133.12 83.22Q132.03 82.6 130.61 82.6L130.61 82.6M160.63 94.7L160.63 94.7Q159.13 94.7 157.83 94.14Q156.53 93.58 155.55 92.59Q154.57 91.6 154.02 90.29Q153.47 88.98 153.47 87.48L153.47 87.48Q153.47 85.98 154.02 84.68Q154.57 83.38 155.54 82.39Q156.51 81.4 157.8 80.85Q159.09 80.3 160.59 80.3L160.59 80.3Q162.09 80.3 163.38 80.85Q164.67 81.4 165.65 82.39Q166.63 83.38 167.18 84.69Q167.73 86 167.73 87.5L167.73 87.5Q167.73 89 167.18 90.31Q166.63 91.62 165.66 92.6Q164.69 93.58 163.4 94.14Q162.11 94.7 160.63 94.7M160.59 92.5L160.59 92.5Q162.01 92.5 163.08 91.86Q164.15 91.22 164.76 90.09Q165.37 88.96 165.37 87.48L165.37 87.48Q165.37 86.38 165.02 85.47Q164.67 84.56 164.03 83.89Q163.39 83.22 162.52 82.86Q161.65 82.5 160.59 82.5L160.59 82.5Q159.19 82.5 158.12 83.13Q157.05 83.76 156.44 84.88Q155.83 86 155.83 87.48L155.83 87.48Q155.83 88.58 156.18 89.51Q156.53 90.44 157.16 91.1Q157.79 91.76 158.67 92.13Q159.55 92.5 160.59 92.5M158.51 78.94L158.51 78.94Q157.95 78.94 157.58 78.56Q157.21 78.18 157.21 77.62L157.21 77.62Q157.21 77.06 157.58 76.68Q157.95 76.3 158.51 76.3L158.51 76.3Q159.09 76.3 159.45 76.68Q159.81 77.06 159.81 77.62L159.81 77.62Q159.81 78.18 159.45 78.56Q159.09 78.94 158.51 78.94M162.71 78.94L162.71 78.94Q162.15 78.94 161.78 78.56Q161.41 78.18 161.41 77.62L161.41 77.62Q161.41 77.06 161.78 76.68Q162.15 76.3 162.71 76.3L162.71 76.3Q163.29 76.3 163.65 76.68Q164.01 77.06 164.01 77.62L164.01 77.62Q164.01 78.18 163.65 78.56Q163.29 78.94 162.71 78.94M186.41 94.5L184.11 94.5L184.11 80.5L185.71 80.5L193.11 90.16L193.11 80.5L195.41 80.5L195.41 94.5L193.81 94.5L186.41 84.84L186.41 94.5M221.91 94.5L212.49 94.5L212.49 80.5L221.81 80.5L221.81 82.6L214.79 82.6L214.79 86.34L221.23 86.34L221.23 88.36L214.79 88.36L214.79 92.4L221.91 92.4L221.91 94.5M240.63 94.5L238.33 94.5L238.33 80.5L243.57 80.5Q244.89 80.5 245.89 81.03Q246.89 81.56 247.44 82.47Q247.99 83.38 247.99 84.54L247.99 84.54Q247.99 85.76 247.44 86.66Q246.89 87.56 245.89 88.06L245.89 88.06Q245.05 88.48 243.99 88.54L243.99 88.54L248.91 94.5L246.01 94.5L241.23 88.56L240.63 88.56L240.63 94.5M243.47 82.5L240.63 82.5L240.63 86.66L243.45 86.66Q244.51 86.66 245.1 86.11Q245.69 85.56 245.69 84.58L245.69 84.58Q245.69 83.7 245.11 83.1Q244.53 82.5 243.47 82.5L243.47 82.5M294.63 94.5L291.99 94.5L290.95 93.36Q290.69 93.6 290.35 93.8L290.35 93.8Q289.69 94.22 288.89 94.46Q288.09 94.7 287.21 94.7L287.21 94.7Q285.77 94.7 284.7 94.15Q283.63 93.6 283.04 92.63Q282.45 91.66 282.45 90.42L282.45 90.42Q282.45 89.16 283.15 88.16L283.15 88.16Q283.75 87.28 284.89 86.68L284.89 86.68Q284.49 86.16 284.25 85.68L284.25 85.68Q283.87 84.94 283.87 84.04L283.87 84.04Q283.87 82.98 284.39 82.13Q284.91 81.28 285.81 80.78Q286.71 80.28 287.87 80.28L287.87 80.28Q288.75 80.28 289.47 80.57Q290.19 80.86 290.74 81.33Q291.29 81.8 291.65 82.36L291.65 82.36L290.07 83.76Q289.63 83.16 289.12 82.78Q288.61 82.4 287.87 82.4L287.87 82.4Q287.11 82.4 286.59 82.85Q286.07 83.3 286.07 83.98Q286.07 84.66 286.35 85.1Q286.63 85.54 287.13 86.12L287.13 86.12L294.63 94.5M289.51 91.8L286.03 87.98Q285.41 88.34 285.05 88.86L285.05 88.86Q284.65 89.46 284.65 90.36L284.65 90.36Q284.65 91.08 284.98 91.58Q285.31 92.08 285.91 92.35Q286.51 92.62 287.29 92.62L287.29 92.62Q288.31 92.62 288.99 92.2L288.99 92.2Q289.27 92.02 289.51 91.8L289.51 91.8M329.98 94.5L327.68 94.5L327.68 80.5L332.88 80.5Q334.2 80.5 335.25 81.04Q336.3 81.58 336.91 82.56Q337.52 83.54 337.52 84.86Q337.52 86.18 336.91 87.16Q336.3 88.14 335.25 88.68Q334.2 89.22 332.88 89.22L332.88 89.22L329.98 89.22L329.98 94.5M332.76 82.5L329.98 82.5L329.98 87.22L332.76 87.22Q333.48 87.22 334.03 86.93Q334.58 86.64 334.9 86.11Q335.22 85.58 335.22 84.86Q335.22 84.14 334.9 83.61Q334.58 83.08 334.03 82.79Q333.48 82.5 332.76 82.5L332.76 82.5M355.94 94.5L353.64 94.5L353.64 80.5L355.94 80.5L355.94 94.5M382.36 94.5L372.18 94.5L372.18 92.9L379.46 82.6L372.64 82.6L372.64 80.5L382.52 80.5L382.52 82.1L375.24 92.4L382.36 92.4L382.36 94.5M407.62 94.5L397.44 94.5L397.44 92.9L404.72 82.6L397.9 82.6L397.9 80.5L407.78 80.5L407.78 82.1L400.5 92.4L407.62 92.4L407.62 94.5M424.94 94.5L422.5 94.5L428.26 80.5L429.86 80.5L435.58 94.5L433.1 94.5L432.04 91.8L426.02 91.8L424.94 94.5M426.82 89.8L431.24 89.8L429.04 84.22L426.82 89.8" fill="currentColor"/></svg>
-
-    <span>Münsterstraße 60, 44534 Lünen · 02306 96 54 04 · <a href="#impressum">Impressum</a></span>
+    <div>
+      <div class="logo-fuss"><svg role="img" aria-label="Aras Grill – Döner & Pizza" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435.58 126"><g transform="translate(37.84130768022532 63) scale(0.6429596637321838)"><path d="M1.75 -97.984A98 98 0 0 1 1.75 97.984L1.75 90.983A91 91 0 0 0 1.75 -90.983ZM1.75 -4.225L1.75 -87.482A87.5 87.5 0 0 1 60.622 -63.097ZM4.225 -1.75L63.097 -60.622A87.5 87.5 0 0 1 87.482 -1.75ZM4.225 1.75L87.482 1.75A87.5 87.5 0 0 1 63.097 60.622ZM1.75 4.225L60.622 63.097A87.5 87.5 0 0 1 1.75 87.482ZM-1.75 -97.984A98 98 0 0 0 -55.198 -80.976Q-59.455 -77.905 -58.559 -72.732L-49.407 -19.885L-1.75 -31.767ZM-1.75 -28.16L-48.808 -16.427L-40.127 33.701L-1.75 24.133ZM-1.75 27.74L-39.528 37.159L-30.691 88.188Q-29.795 93.361 -24.753 94.822A98 98 0 0 0 -1.75 97.984Z" fill="#E4251E"/></g>
+    <path d="M135.29 70L125.35 70L140.28 31.5L149.68 31.5L164.45 70L154.29 70L151.96 63.27L137.68 63.27L135.29 70M140.39 55.56L149.35 55.56L144.9 42.69L140.39 55.56M177.75 70L168.03 70L168.03 31.5L184.43 31.5Q188.34 31.5 191.3 32.97Q194.26 34.43 195.94 36.98Q197.63 39.54 197.63 42.96Q197.63 46.38 195.92 48.96Q194.21 51.54 191.17 52.95L191.17 52.95Q189.86 53.6 188.34 53.93L188.34 53.93L200.12 70L188.88 70L178.35 54.42L177.75 54.42L177.75 70M183.07 38.72L177.75 38.72L177.75 47.46L183.07 47.46Q185.46 47.46 186.74 46.3Q188.02 45.13 188.02 43.12L188.02 43.12Q188.02 41.17 186.74 39.94Q185.46 38.72 183.07 38.72L183.07 38.72M209.19 70L199.26 70L214.19 31.5L223.58 31.5L238.35 70L228.2 70L225.86 63.27L211.58 63.27L209.19 70M214.3 55.56L223.26 55.56L218.8 42.69L214.3 55.56M253.4 70.6L253.4 70.6Q248.56 70.6 245.01 69.13Q241.45 67.67 238.52 64.52L238.52 64.52L244.65 58.33Q246.66 60.44 248.94 61.56Q251.22 62.67 254.1 62.67L254.1 62.67Q256.54 62.67 257.87 61.83Q259.21 60.99 259.21 59.52L259.21 59.52Q259.21 58.16 258.23 57.27Q257.25 56.37 255.65 55.69Q254.05 55.01 252.12 54.39Q250.19 53.76 248.26 52.87Q246.34 51.97 244.73 50.67Q243.13 49.37 242.15 47.41Q241.18 45.46 241.18 42.58L241.18 42.58Q241.18 38.89 242.94 36.28Q244.71 33.67 247.86 32.26Q251.01 30.85 255.19 30.85L255.19 30.85Q259.37 30.85 262.9 32.26Q266.43 33.67 268.71 36.17L268.71 36.17L262.52 42.31Q260.78 40.57 258.99 39.7Q257.2 38.83 255.08 38.83L255.08 38.83Q253.07 38.83 251.93 39.54Q250.79 40.24 250.79 41.55L250.79 41.55Q250.79 42.85 251.77 43.66Q252.74 44.48 254.35 45.1Q255.95 45.73 257.87 46.38Q259.8 47.03 261.7 47.9Q263.6 48.77 265.21 50.13Q266.81 51.48 267.79 53.55Q268.76 55.61 268.76 58.54L268.76 58.54Q268.76 64.3 264.72 67.45Q260.67 70.6 253.4 70.6M302.38 70.6L302.38 70.6Q297.98 70.6 294.26 69.1Q290.54 67.61 287.74 64.9Q284.94 62.18 283.4 58.57Q281.85 54.96 281.85 50.72L281.85 50.72Q281.85 46.43 283.45 42.82Q285.05 39.21 287.93 36.52Q290.81 33.83 294.64 32.34Q298.47 30.85 302.81 30.85L302.81 30.85Q307.97 30.85 312.15 32.67Q316.33 34.49 318.94 37.69L318.94 37.69L312.42 44.21Q310.47 41.87 308.13 40.7Q305.8 39.54 302.7 39.54L302.7 39.54Q299.55 39.54 297.08 40.92Q294.61 42.31 293.14 44.8Q291.68 47.3 291.68 50.67Q291.68 54.04 293.06 56.59Q294.45 59.14 296.86 60.55Q299.28 61.96 302.43 61.96Q305.58 61.96 307.78 60.77Q309.98 59.57 311.17 57.29L311.17 57.29Q311.5 56.64 311.72 55.94L311.72 55.94L301.34 55.66L301.34 47.74L322.09 47.74L322.09 49.2Q322.09 56.1 319.59 60.88Q317.09 65.66 312.67 68.13Q308.24 70.6 302.38 70.6M336.42 70L326.7 70L326.7 31.5L343.1 31.5Q347.01 31.5 349.97 32.97Q352.93 34.43 354.61 36.98Q356.3 39.54 356.3 42.96Q356.3 46.38 354.59 48.96Q352.88 51.54 349.84 52.95L349.84 52.95Q348.53 53.6 347.01 53.93L347.01 53.93L358.79 70L347.55 70L337.02 54.42L336.42 54.42L336.42 70M341.74 38.72L336.42 38.72L336.42 47.46L341.74 47.46Q344.13 47.46 345.41 46.3Q346.69 45.13 346.69 43.12L346.69 43.12Q346.69 41.17 345.41 39.94Q344.13 38.72 341.74 38.72L341.74 38.72M371.66 70L361.94 70L361.94 31.5L371.66 31.5L371.66 70M404.79 70L378.51 70L378.51 31.5L388.23 31.5L388.23 61.64L404.79 61.64L404.79 70M435.58 70L409.3 70L409.3 31.5L419.02 31.5L419.02 61.64L435.58 61.64L435.58 70" fill="#FFFFFF"/><path d="M130.71 94.5L125.35 94.5L125.35 80.5L130.67 80.5Q132.19 80.5 133.49 81.03Q134.79 81.56 135.76 82.51Q136.73 83.46 137.27 84.73Q137.81 86 137.81 87.5L137.81 87.5Q137.81 88.98 137.27 90.26Q136.73 91.54 135.77 92.49Q134.81 93.44 133.51 93.97Q132.21 94.5 130.71 94.5L130.71 94.5M130.61 82.6L127.65 82.6L127.65 92.4L130.61 92.4Q132.05 92.4 133.14 91.78Q134.23 91.16 134.84 90.05Q135.45 88.94 135.45 87.48L135.45 87.48Q135.45 86.04 134.83 84.94Q134.21 83.84 133.12 83.22Q132.03 82.6 130.61 82.6L130.61 82.6M160.63 94.7L160.63 94.7Q159.13 94.7 157.83 94.14Q156.53 93.58 155.55 92.59Q154.57 91.6 154.02 90.29Q153.47 88.98 153.47 87.48L153.47 87.48Q153.47 85.98 154.02 84.68Q154.57 83.38 155.54 82.39Q156.51 81.4 157.8 80.85Q159.09 80.3 160.59 80.3L160.59 80.3Q162.09 80.3 163.38 80.85Q164.67 81.4 165.65 82.39Q166.63 83.38 167.18 84.69Q167.73 86 167.73 87.5L167.73 87.5Q167.73 89 167.18 90.31Q166.63 91.62 165.66 92.6Q164.69 93.58 163.4 94.14Q162.11 94.7 160.63 94.7M160.59 92.5L160.59 92.5Q162.01 92.5 163.08 91.86Q164.15 91.22 164.76 90.09Q165.37 88.96 165.37 87.48L165.37 87.48Q165.37 86.38 165.02 85.47Q164.67 84.56 164.03 83.89Q163.39 83.22 162.52 82.86Q161.65 82.5 160.59 82.5L160.59 82.5Q159.19 82.5 158.12 83.13Q157.05 83.76 156.44 84.88Q155.83 86 155.83 87.48L155.83 87.48Q155.83 88.58 156.18 89.51Q156.53 90.44 157.16 91.1Q157.79 91.76 158.67 92.13Q159.55 92.5 160.59 92.5M158.51 78.94L158.51 78.94Q157.95 78.94 157.58 78.56Q157.21 78.18 157.21 77.62L157.21 77.62Q157.21 77.06 157.58 76.68Q157.95 76.3 158.51 76.3L158.51 76.3Q159.09 76.3 159.45 76.68Q159.81 77.06 159.81 77.62L159.81 77.62Q159.81 78.18 159.45 78.56Q159.09 78.94 158.51 78.94M162.71 78.94L162.71 78.94Q162.15 78.94 161.78 78.56Q161.41 78.18 161.41 77.62L161.41 77.62Q161.41 77.06 161.78 76.68Q162.15 76.3 162.71 76.3L162.71 76.3Q163.29 76.3 163.65 76.68Q164.01 77.06 164.01 77.62L164.01 77.62Q164.01 78.18 163.65 78.56Q163.29 78.94 162.71 78.94M186.41 94.5L184.11 94.5L184.11 80.5L185.71 80.5L193.11 90.16L193.11 80.5L195.41 80.5L195.41 94.5L193.81 94.5L186.41 84.84L186.41 94.5M221.91 94.5L212.49 94.5L212.49 80.5L221.81 80.5L221.81 82.6L214.79 82.6L214.79 86.34L221.23 86.34L221.23 88.36L214.79 88.36L214.79 92.4L221.91 92.4L221.91 94.5M240.63 94.5L238.33 94.5L238.33 80.5L243.57 80.5Q244.89 80.5 245.89 81.03Q246.89 81.56 247.44 82.47Q247.99 83.38 247.99 84.54L247.99 84.54Q247.99 85.76 247.44 86.66Q246.89 87.56 245.89 88.06L245.89 88.06Q245.05 88.48 243.99 88.54L243.99 88.54L248.91 94.5L246.01 94.5L241.23 88.56L240.63 88.56L240.63 94.5M243.47 82.5L240.63 82.5L240.63 86.66L243.45 86.66Q244.51 86.66 245.1 86.11Q245.69 85.56 245.69 84.58L245.69 84.58Q245.69 83.7 245.11 83.1Q244.53 82.5 243.47 82.5L243.47 82.5M294.63 94.5L291.99 94.5L290.95 93.36Q290.69 93.6 290.35 93.8L290.35 93.8Q289.69 94.22 288.89 94.46Q288.09 94.7 287.21 94.7L287.21 94.7Q285.77 94.7 284.7 94.15Q283.63 93.6 283.04 92.63Q282.45 91.66 282.45 90.42L282.45 90.42Q282.45 89.16 283.15 88.16L283.15 88.16Q283.75 87.28 284.89 86.68L284.89 86.68Q284.49 86.16 284.25 85.68L284.25 85.68Q283.87 84.94 283.87 84.04L283.87 84.04Q283.87 82.98 284.39 82.13Q284.91 81.28 285.81 80.78Q286.71 80.28 287.87 80.28L287.87 80.28Q288.75 80.28 289.47 80.57Q290.19 80.86 290.74 81.33Q291.29 81.8 291.65 82.36L291.65 82.36L290.07 83.76Q289.63 83.16 289.12 82.78Q288.61 82.4 287.87 82.4L287.87 82.4Q287.11 82.4 286.59 82.85Q286.07 83.3 286.07 83.98Q286.07 84.66 286.35 85.1Q286.63 85.54 287.13 86.12L287.13 86.12L294.63 94.5M289.51 91.8L286.03 87.98Q285.41 88.34 285.05 88.86L285.05 88.86Q284.65 89.46 284.65 90.36L284.65 90.36Q284.65 91.08 284.98 91.58Q285.31 92.08 285.91 92.35Q286.51 92.62 287.29 92.62L287.29 92.62Q288.31 92.62 288.99 92.2L288.99 92.2Q289.27 92.02 289.51 91.8L289.51 91.8M329.98 94.5L327.68 94.5L327.68 80.5L332.88 80.5Q334.2 80.5 335.25 81.04Q336.3 81.58 336.91 82.56Q337.52 83.54 337.52 84.86Q337.52 86.18 336.91 87.16Q336.3 88.14 335.25 88.68Q334.2 89.22 332.88 89.22L332.88 89.22L329.98 89.22L329.98 94.5M332.76 82.5L329.98 82.5L329.98 87.22L332.76 87.22Q333.48 87.22 334.03 86.93Q334.58 86.64 334.9 86.11Q335.22 85.58 335.22 84.86Q335.22 84.14 334.9 83.61Q334.58 83.08 334.03 82.79Q333.48 82.5 332.76 82.5L332.76 82.5M355.94 94.5L353.64 94.5L353.64 80.5L355.94 80.5L355.94 94.5M382.36 94.5L372.18 94.5L372.18 92.9L379.46 82.6L372.64 82.6L372.64 80.5L382.52 80.5L382.52 82.1L375.24 92.4L382.36 92.4L382.36 94.5M407.62 94.5L397.44 94.5L397.44 92.9L404.72 82.6L397.9 82.6L397.9 80.5L407.78 80.5L407.78 82.1L400.5 92.4L407.62 92.4L407.62 94.5M424.94 94.5L422.5 94.5L428.26 80.5L429.86 80.5L435.58 94.5L433.1 94.5L432.04 91.8L426.02 91.8L424.94 94.5M426.82 89.8L431.24 89.8L429.04 84.22L426.82 89.8" fill="#FFFFFF"/></svg>
+</div>
+      <p>Döner, Steinofen-Pizza, Lahmacun und Pide. Halal und handgemacht in Lünen.</p>
+    </div>
+    <div>
+      <h3>Kontakt</h3>
+      <p>Münsterstraße 60<br>44534 Lünen<br><a href="tel:+492306965404">02306 96 54 04</a><br>Mo – Sa 12:00 – 21:00 Uhr</p>
+    </div>
+    <div>
+      <h3>Impressum</h3>
+      <p>Aras Grill<br>Inhaberin: Mafire Balci<br>Münsterstraße 60, 44534 Lünen<br>Telefon: 02306 96 54 04<br>E-Mail: <a href="mailto:ibrahimbalci@gmx.de">ibrahimbalci@gmx.de</a></p>
+    </div>
+    <p class="klein">© Aras Grill, Lünen</p>
   </div>
 </footer>
+
+<div class="leiste">
+  <a class="knopf voll" href="tel:+492306965404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
+  <a class="knopf hell" href="#speisekarte">Speisekarte</a>
+</div>
 
 <script>
 (function () {
   var panels = document.querySelectorAll('[data-view-panel]');
-  var links = document.querySelectorAll('.kopf nav a');
+  var links = document.querySelectorAll('.kopf nav a[data-view]');
   var menuIds = ["pizza", "doener", "lahmacun", "salate", "pide", "baguette", "beilagen", "koefte", "getraenke", "extras"];
   function show() {
     var h = (location.hash || '').slice(1);
     var view = (h === 'speisekarte' || menuIds.indexOf(h) > -1) ? 'speisekarte' : 'start';
     panels.forEach(function (p) { p.hidden = p.getAttribute('data-view-panel') !== view; });
     links.forEach(function (a) {
-      if (a.getAttribute('data-view') === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      var v = a.getAttribute('data-view');
+      if (v === view && !(v === 'start' && h === 'kontakt') || (v === 'kontakt' && h === 'kontakt')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     var target = h && document.getElementById(h);
     if (target && h !== 'speisekarte' && h !== 'start') { target.scrollIntoView(); }
@@ -268,6 +411,21 @@ footer.fuss svg { height: 32px; width: auto; color: var(--text); display: block;
   }
   window.addEventListener('hashchange', show);
   show();
+
+  // Offen / geschlossen (Zeit in Lünen)
+  try {
+    var teile = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    var wt = {}, i; for (i = 0; i < teile.length; i++) wt[teile[i].type] = teile[i].value;
+    var tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+    var tag = tage.indexOf(wt.weekday.replace('.', ''));
+    var min = parseInt(wt.hour, 10) * 60 + parseInt(wt.minute, 10);
+    var zeile = document.querySelector('tr[data-tag="' + tag + '"]');
+    if (zeile) zeile.className = 'heute';
+    var el = document.querySelector('[data-status]'), txt = el.querySelector('span');
+    if (tag !== 0 && min >= 720 && min < 1260) { el.classList.add('offen'); txt.textContent = 'Jetzt geöffnet · bis 21:00 Uhr'; }
+    else if (tag !== 0 && min < 720) { txt.textContent = 'Geschlossen · öffnet heute um 12:00 Uhr'; }
+    else { txt.textContent = 'Geschlossen · öffnet ' + (tag === 6 || tag === 0 ? 'Montag' : 'morgen') + ' um 12:00 Uhr'; }
+  } catch (e) {}
 })();
 </script>
 
