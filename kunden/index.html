@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aras Grill Treuekarte – Stempel sammeln, Döner gratis</title>
+<meta name="description" content="Die digitale Stempelkarte von Aras Grill in Lünen. Bei jedem Besuch ein Stempel, der 10. Döner geht auf uns.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rot:#E4251E; --rot-dunkel:#B91B15; --rot-hell:#FDECEB;
+  --anthrazit:#141414; --grau-900:#1f1f1f; --grau-600:#5b5b5b; --grau-400:#9a9a9a;
+  --grau-200:#e8e6e3; --grau-100:#f4f2ef; --creme:#faf8f5; --weiss:#fff;
+  --radius:22px; --schatten:0 24px 60px -24px rgba(20,20,20,.25), 0 2px 6px rgba(20,20,20,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--anthrazit);background:var(--weiss);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.rot{color:var(--rot)}
+svg.mark{display:block}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 Outfit,sans-serif;padding:16px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--rot);color:#fff;box-shadow:0 10px 24px -10px rgba(228,37,30,.7)}
+.btn-primary:hover{background:var(--rot-dunkel);transform:translateY(-2px)}
+.btn-ghost{background:var(--grau-100);color:var(--anthrazit)}
+.btn-ghost:hover{background:var(--grau-200)}
+.btn svg{width:18px;height:18px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--grau-200)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.brand svg{width:22px;height:28px}
+.brand small{font-weight:500;font-size:12px;color:var(--grau-600);letter-spacing:.04em;text-transform:uppercase;margin-left:2px;padding:3px 8px;border-radius:999px;background:var(--grau-100)}
+.nav-links{display:flex;gap:30px;font-weight:500;font-size:15px;color:var(--grau-600)}
+.nav-links a:hover{color:var(--anthrazit)}
+.nav-cta{display:flex;gap:10px}
+.nav-cta .btn{padding:12px 18px;font-size:15px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--anthrazit);margin:5px auto;border-radius:2px;transition:.3s}
+.mobile-menu{display:none}
+@media (max-width:920px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .burger{display:block}
+  .nav-cta .btn{display:none}
+  .mobile-menu{position:fixed;inset:72px 0 auto 0;background:#fff;border-bottom:1px solid var(--grau-200);padding:8px 20px 24px;transform:translateY(-120%);transition:transform .35s ease;z-index:40;display:block}
+  .mobile-menu.open{transform:none}
+  .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid var(--grau-100);font-weight:600;font-size:18px}
+  .mobile-menu .btn{width:100%;justify-content:center;margin-top:18px}
+}
+
+/* Hero */
+.hero{padding:64px 0 40px;position:relative}
+.hero::before{content:"";position:absolute;inset:-200px -20% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(228,37,30,.10),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.proof{display:inline-flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border:1px solid var(--grau-200);border-radius:999px;font-size:14px;font-weight:500;color:var(--grau-600);background:#fff}
+.proof .avatars{display:flex}
+.proof .avatars span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-8px;background-size:cover;background-position:center}
+.proof .avatars span:first-child{margin-left:0}
+.proof b{color:var(--anthrazit)}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:22px 0 20px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--grau-600);max-width:520px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hint{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--grau-600)}
+.hint svg{width:18px;height:18px;color:#16a34a}
+
+/* Phone */
+.stage{position:relative;display:flex;justify-content:center;padding:20px 0}
+.phone{width:300px;height:610px;border-radius:48px;background:var(--anthrazit);padding:12px;box-shadow:0 50px 100px -30px rgba(20,20,20,.45);position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:3}
+.screen{width:100%;height:100%;border-radius:38px;background:linear-gradient(180deg,#f3f1ee,#e9e6e1);overflow:hidden;padding:60px 14px 14px;position:relative}
+.screen-title{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:22px;padding:0 6px 12px}
+.screen-title span{font-size:13px;color:var(--rot);font-weight:600}
+.pass{border-radius:18px;background:var(--rot);color:#fff;padding:16px;position:relative;overflow:hidden;box-shadow:0 14px 30px -14px rgba(228,37,30,.9)}
+.pass::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.pass-head{display:flex;justify-content:space-between;align-items:center}
+.pass-head .brand{font-size:16px;color:#fff}
+.pass-head .brand svg{width:16px;height:20px}
+.pass-head small{font-size:10px;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
+.pass-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;opacity:.8;margin-top:16px}
+.pass-value{font-size:26px;font-weight:800;line-height:1.1}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.55);display:grid;place-items:center}
+.stamp svg{width:48%;height:60%;opacity:0;transform:scale(.3) rotate(-30deg);transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+.stamp.on{background:#fff;border:2px solid #fff}
+.stamp.on svg{opacity:1;transform:none}
+.stamp.gift{border-style:solid;border-color:#fff;font-size:15px}
+.pass-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font-size:11px}
+.qr{width:62px;height:62px;background:#fff;border-radius:8px;padding:5px}
+.notif{background:rgba(255,255,255,.92);border-radius:16px;padding:10px 12px;margin-top:12px;display:flex;gap:10px;align-items:center;font-size:12px;box-shadow:0 6px 16px -8px rgba(0,0,0,.2)}
+.notif .ico{width:30px;height:30px;border-radius:8px;background:var(--rot);display:grid;place-items:center;flex:none}
+.notif .ico svg{width:12px;height:15px}
+.notif b{display:block;font-size:12px}
+.notif span{color:var(--grau-600)}
+
+.flow{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 14px 10px 10px;box-shadow:var(--schatten);font-size:13px;font-weight:600;white-space:nowrap;animation:float 6s ease-in-out infinite;z-index:5}
+.flow .pic{width:36px;height:36px;border-radius:12px;background-size:cover;background-position:center}
+.flow small{display:block;font-weight:500;color:var(--grau-600);font-size:12px}
+.flow .tag{margin-left:6px;font-size:11px;padding:4px 8px;border-radius:999px;background:var(--rot-hell);color:var(--rot);font-weight:700}
+.flow.f1{left:-10px;top:70px}
+.flow.f2{right:-6px;top:250px;animation-delay:-2s}
+.flow.f3{left:10px;bottom:70px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.legend{display:flex;justify-content:center;gap:22px;margin-top:6px;font-size:13px;color:var(--grau-600)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+@media (max-width:920px){
+  .hero{padding-top:36px}
+  .hero .wrap{grid-template-columns:1fr;gap:20px}
+  .flow.f1{left:-4px;top:40px}
+  .flow.f2{display:none}
+  .flow.f3{left:-4px;bottom:50px}
+  .flow{transform:scale(.88)}
+}
+
+/* Marquee */
+.trust{padding:36px 0 30px;border-block:1px solid var(--grau-200);background:var(--creme)}
+.trust p{text-align:center;font-size:14px;color:var(--grau-600);font-weight:500;margin-bottom:20px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:run 38s linear infinite}
+.track span{display:flex;align-items:center;gap:44px;font-weight:700;font-size:26px;color:#3a3a3a;letter-spacing:-.01em;white-space:nowrap}
+.track span svg{width:14px;height:18px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:110px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rot)}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--rot);border-radius:2px}
+h2{font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:14px 0 16px}
+.sub{font-size:18px;color:var(--grau-600);max-width:620px}
+.center{text-align:center}
+.center .sub{margin-inline:auto}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:56px}
+.tile{background:var(--creme);border:1px solid var(--grau-200);border-radius:28px;padding:32px;overflow:hidden;position:relative}
+.tile h3{font-size:24px;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
+.tile p{color:var(--grau-600)}
+.t-wide{grid-column:span 4}
+.t-narrow{grid-column:span 2}
+.t-half{grid-column:span 3}
+@media (max-width:920px){.t-wide,.t-narrow,.t-half{grid-column:span 6}}
+
+.slider-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--grau-200);background:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.arrows button:hover{background:var(--anthrazit);color:#fff;border-color:var(--anthrazit)}
+.arrows svg{width:18px;height:18px}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:8px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.mini{flex:0 0 250px;scroll-snap-align:start;border-radius:18px;color:#fff;padding:16px;min-height:160px;position:relative;overflow:hidden;background:var(--anthrazit)}
+.mini .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
+.mini .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.1),rgba(20,20,20,.85))}
+.mini > *:not(.bg){position:relative}
+.mini .pass-head .brand{font-size:14px}
+.mini .ms{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:52px}
+.mini .ms i{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.6)}
+.mini .ms i.on{background:var(--rot);border:1.5px solid var(--rot)}
+.mini.red{background:var(--rot)} .mini.red .ms i.on{background:#fff;border-color:#fff}
+.mini.light{background:#fff;color:var(--anthrazit);border:1px solid var(--grau-200)} .mini.light .ms i{border-color:#ccc}
+.mini .cap{font-size:12px;opacity:.85;margin-top:8px}
+
+.lock{margin-top:24px;border-radius:24px;background:linear-gradient(160deg,#2b2b2b,#141414);padding:22px 16px;color:#fff;text-align:center}
+.lock .time{font-size:54px;font-weight:300;letter-spacing:-.02em;line-height:1}
+.lock .date{font-size:13px;opacity:.7;margin-bottom:16px}
+.lock .notif{text-align:left;opacity:0;transform:translateY(12px);transition:.6s}
+.lock.in .notif{opacity:1;transform:none}
+.lock.in .notif:nth-child(4){transition-delay:.4s}
+.lock.in .notif:nth-child(5){transition-delay:.8s}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.stat{background:#fff;border:1px solid var(--grau-200);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:13px;color:var(--grau-600)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:16px;padding:14px;background:#fff;border:1px solid var(--grau-200);border-radius:18px}
+.bars i{flex:1;background:var(--grau-200);border-radius:6px 6px 2px 2px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bars i.hi{background:var(--rot)}
+.bars-x{display:flex;gap:8px;padding:6px 14px 0;font-size:11px;color:var(--grau-400)}
+.bars-x span{flex:1;text-align:center}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.step{padding:32px;border-radius:28px;border:1px solid var(--grau-200);background:#fff;position:relative;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-6px);box-shadow:var(--schatten)}
+.step .num{width:48px;height:48px;border-radius:14px;background:var(--rot-hell);color:var(--rot);font-weight:800;font-size:20px;display:grid;place-items:center;margin-bottom:22px}
+.step h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.step p{color:var(--grau-600)}
+@media (max-width:920px){.steps{grid-template-columns:1fr}}
+
+/* Demo */
+.demo{background:var(--creme);border-block:1px solid var(--grau-200)}
+.demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:920px){.demo .wrap{grid-template-columns:1fr}}
+.demo-card{max-width:440px;width:100%;margin-inline:auto}
+.demo-card .pass{padding:22px;border-radius:24px}
+.demo-card .stamps{gap:10px}
+.demo-card .stamp{cursor:default}
+.demo-controls{display:grid;gap:12px;margin-top:22px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.field input{font:500 17px Outfit,sans-serif;padding:15px 18px;border-radius:14px;border:1px solid var(--grau-200);background:#fff;outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--rot)}
+.demo-btns{display:flex;gap:10px;flex-wrap:wrap}
+.demo-btns .btn{flex:1;justify-content:center}
+.badge-demo{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff3cd;color:#8a6100;margin-bottom:10px}
+.reward{display:none;margin-top:14px;padding:14px 16px;border-radius:16px;background:#fff;color:var(--anthrazit);font-weight:600;text-align:center}
+.reward.show{display:block;animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.check{list-style:none;display:grid;gap:14px;margin-top:28px}
+.check li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.check svg{flex:none;width:24px;height:24px;color:var(--rot);margin-top:1px}
+.confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* Story (dark) */
+.story{background:var(--anthrazit);color:#fff;position:relative;overflow:hidden}
+.story .sub{color:#b8b8b8}
+.story::after{content:"";position:absolute;right:-120px;bottom:-160px;width:520px;height:640px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-58.85 -97.98 156.85 195.97'%3E%3Cpath fill='%23E4251E' opacity='.12' d='M1.75 -97.984A98 98 0 0 1 1.75 97.984L1.75 90.983A91 91 0 0 0 1.75 -90.983ZM1.75 -4.225L1.75 -87.482A87.5 87.5 0 0 1 60.622 -63.097ZM4.225 -1.75L63.097 -60.622A87.5 87.5 0 0 1 87.482 -1.75ZM4.225 1.75L87.482 1.75A87.5 87.5 0 0 1 63.097 60.622ZM1.75 4.225L60.622 63.097A87.5 87.5 0 0 1 1.75 87.482ZM-1.75 -97.984A98 98 0 0 0 -55.198 -80.976Q-59.455 -77.905 -58.559 -72.732L-49.407 -19.885L-1.75 -31.767ZM-1.75 -28.16L-48.808 -16.427L-40.127 33.701L-1.75 24.133ZM-1.75 27.74L-39.528 37.159L-30.691 88.188Q-29.795 93.361 -24.753 94.822A98 98 0 0 0 -1.75 97.984Z'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+.story .wrap{position:relative;z-index:1}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:920px){.split{grid-template-columns:1fr}}
+.big-num{font-size:clamp(80px,12vw,150px);font-weight:900;letter-spacing:-.05em;line-height:.9;color:var(--rot)}
+.share{margin-top:28px}
+.share-bar{display:flex;height:58px;border-radius:16px;overflow:hidden;font-weight:700;font-size:15px}
+.share-bar div{display:flex;align-items:center;padding:0 18px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1);white-space:nowrap;overflow:hidden}
+.share-bar .a{background:var(--rot)}
+.share-bar .b{background:#3a3a3a}
+.share-legend{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:#a8a8a8}
+.story-steps{display:grid;gap:14px;margin-top:8px}
+.story-steps div{display:flex;gap:16px;padding:20px;border-radius:20px;background:#1f1f1f;border:1px solid #2c2c2c}
+.story-steps b{color:var(--rot);font-size:20px;font-weight:800;min-width:28px}
+.story-steps p{color:#cfcfcf}
+.story-steps strong{color:#fff;display:block;font-size:18px;margin-bottom:2px}
+
+/* Service */
+.service-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center;margin-top:20px}
+@media (max-width:920px){.service-grid{grid-template-columns:1fr}}
+.stand{border-radius:28px;background:linear-gradient(160deg,var(--creme),var(--grau-100));border:1px solid var(--grau-200);aspect-ratio:4/4.2;display:grid;place-items:center;position:relative;overflow:hidden}
+.stand-card{width:58%;aspect-ratio:1/1.4;background:#fff;border-radius:14px;box-shadow:0 40px 60px -30px rgba(20,20,20,.5);padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transform:perspective(900px) rotateY(-14deg) rotateX(4deg)}
+.stand-card .brand{font-size:17px}
+.stand-card h4{font-size:20px;line-height:1.1;letter-spacing:-.02em}
+.stand-card .qr{width:110px;height:110px;border:1px solid var(--grau-200)}
+.stand-card small{font-size:11px;color:var(--grau-600)}
+.timeline{display:grid;gap:4px}
+.tl{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--grau-200)}
+.tl:last-child{border:0}
+.tl .num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--anthrazit);color:#fff;display:grid;place-items:center;font-weight:700}
+.tl h3{font-size:19px;margin-bottom:2px}
+.tl p{color:var(--grau-600)}
+
+/* Reward card (pricing-like) */
+.price{max-width:560px;margin:56px auto 0;border-radius:32px;background:#fff;border:1px solid var(--grau-200);box-shadow:var(--schatten);padding:40px;position:relative}
+.price .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--rot);color:#fff;font-size:13px;font-weight:700;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.price .amount{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:10px 0 4px}
+.price .amount b{font-size:72px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.price .amount span{font-size:20px;color:var(--grau-600);font-weight:600}
+.price .check{margin:28px 0 32px}
+.price .btn{width:100%;justify-content:center}
+.trust-row{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--grau-600)}
+.trust-row span{display:flex;align-items:center;gap:6px}
+.trust-row svg{width:16px;height:16px;color:#16a34a}
+
+/* FAQ */
+.faq{max-width:820px;margin:48px auto 0}
+.faq details{border-bottom:1px solid var(--grau-200)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:19px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--grau-100);display:grid;place-items:center;transition:transform .3s,background .3s}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--rot);color:#fff}
+.faq summary i svg{width:16px;height:16px}
+.faq .ans{padding:0 4px 24px;color:var(--grau-600);font-size:17px;max-width:680px}
+
+/* CTA band */
+.cta-band{padding:0 0 110px}
+.cta-box{border-radius:36px;background:var(--rot);color:#fff;padding:64px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-box h2{color:#fff}
+.cta-box p{opacity:.9;font-size:18px;max-width:560px;margin:0 auto 28px}
+.cta-box .btn{background:#fff;color:var(--rot)}
+.cta-box .btn:hover{background:var(--anthrazit);color:#fff}
+
+/* Footer */
+footer{background:var(--anthrazit);color:#cfcfcf;padding:72px 0 32px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+@media (max-width:920px){.foot{grid-template-columns:1fr 1fr}}
+footer .brand{color:#fff}
+footer h4{color:#fff;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid #2c2c2c;font-size:13px;color:#8a8a8a}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m" viewBox="-58.85 -97.98 156.85 195.97"><path d="M1.75 -97.984A98 98 0 0 1 1.75 97.984L1.75 90.983A91 91 0 0 0 1.75 -90.983ZM1.75 -4.225L1.75 -87.482A87.5 87.5 0 0 1 60.622 -63.097ZM4.225 -1.75L63.097 -60.622A87.5 87.5 0 0 1 87.482 -1.75ZM4.225 1.75L87.482 1.75A87.5 87.5 0 0 1 63.097 60.622ZM1.75 4.225L60.622 63.097A87.5 87.5 0 0 1 1.75 87.482ZM-1.75 -97.984A98 98 0 0 0 -55.198 -80.976Q-59.455 -77.905 -58.559 -72.732L-49.407 -19.885L-1.75 -31.767ZM-1.75 -28.16L-48.808 -16.427L-40.127 33.701L-1.75 24.133ZM-1.75 27.74L-39.528 37.159L-30.691 88.188Q-29.795 93.361 -24.753 94.822A98 98 0 0 0 -1.75 97.984Z" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="qr" viewBox="0 0 21 21"><path fill="#141414" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v3H8zM9 7h3v2H9zM13 8h2v2h-2zM0 8h3v2H0zM4 9h3v2H4zM16 8h2v3h-2zM19 9h2v2h-2zM8 10h2v3H8zM11 11h3v2h-3zM15 12h3v2h-3zM19 13h2v3h-2zM8 14h3v2H8zM12 15h2v3h-2zM15 16h3v2h-3zM8 18h3v3H8zM16 19h2v2h-2zM19 18h2v3h-2z"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Aras Grill Treuekarte"><svg class="mark rot"><use href="#m"/></svg>Aras Grill <small>Treuekarte</small></a>
+    <nav class="nav-links">
+      <a href="#vorteile">Vorteile</a>
+      <a href="#so-gehts">So geht's</a>
+      <a href="#ausprobieren">Ausprobieren</a>
+      <a href="#praemie">Prämie</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="/speisekarte/">Zur Speisekarte</a>
+      <a class="btn btn-primary" href="#ausprobieren">Karte holen</a>
+      <button class="burger" id="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mm">
+  <a href="#vorteile">Vorteile <svg width="18" height="18"><use href="#chev"/></svg></a>
+  <a href="#so-gehts">So geht's <svg width="18" height="18"><use href="#chev"/></svg></a>
+  <a href="#ausprobieren">Ausprobieren <svg width="18" height="18"><use href="#chev"/></svg></a>
+  <a href="#praemie">Prämie <svg width="18" height="18"><use href="#chev"/></svg></a>
+  <a href="#faq">FAQ <svg width="18" height="18"><use href="#chev"/></svg></a>
+  <a href="/speisekarte/">Zur Speisekarte <svg width="18" height="18"><use href="#chev"/></svg></a>
+  <a class="btn btn-primary" href="#ausprobieren">Meine Stempelkarte holen</a>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="proof reveal">
+        <div class="avatars">
+          <span style="background-image:url(img/doener-teller-klein.webp)"></span>
+          <span style="background-image:url(img/pizza-doener-klein.webp)"></span>
+          <span style="background-image:url(img/lahmacun-klein.webp)"></span>
+          <span style="background-image:url(img/duerum-klein.webp)"></span>
+        </div>
+        <span><b>Familienbetrieb</b> · seit 1999 in Lünen</span>
+      </div>
+      <h1 class="reveal d1">Jeder Döner zählt. <span class="rot">Der zehnte geht auf uns.</span></h1>
+      <p class="lead reveal d2">Die digitale Stempelkarte von Aras Grill. Bei jedem Besuch ein Stempel aufs Handy, ganz ohne Papier, ohne App und ohne Anmeldung.</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-primary" href="#ausprobieren">Meine Stempelkarte holen <svg><use href="#arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#so-gehts">So geht's</a>
+      </div>
+      <p class="hint reveal d3"><svg><use href="#ok"/></svg> Kostenlos für alle Gäste · in 10 Sekunden eingerichtet</p>
+    </div>
+
+    <div class="reveal d2">
+      <div class="stage">
+        <div class="flow f1"><div class="pic" style="background-image:url(img/doener-teller-klein.webp)"></div><div>Erster Besuch<small>Karte gespeichert</small></div><span class="tag">+1</span></div>
+        <div class="flow f2"><div class="pic" style="background-image:url(img/duerum-klein.webp)"></div><div>Stammgast<small>7 von 10 Stempeln</small></div><span class="tag">+1</span></div>
+        <div class="flow f3"><div class="pic" style="background-image:url(img/pizza-doener-klein.webp)"></div><div>Prämie frei<small>Döner gratis</small></div><span class="tag">🎉</span></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="screen-title">Wallet <span>Fertig</span></div>
+            <div class="pass">
+              <div class="pass-head"><span class="brand"><svg class="mark"><use href="#m"/></svg>Aras Grill</span><small>Treuekarte</small></div>
+              <div class="pass-label">Stempel</div>
+              <div class="pass-value"><span id="heroCount">0</span> / 10</div>
+              <div class="stamps" id="heroStamps"></div>
+              <div class="pass-foot"><div><div class="pass-label" style="margin:0">Prämie</div><b style="font-size:14px">1 Döner gratis</b></div><svg class="qr"><use href="#qr"/></svg></div>
+            </div>
+            <div class="notif"><div class="ico"><svg class="mark" style="color:#fff"><use href="#m"/></svg></div><div><b>Aras Grill</b><span id="heroMsg">Willkommen! Dein erster Stempel ist da.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend"><span><i style="background:var(--rot)"></i>Stempel gesammelt</span><span><i style="background:#ccc"></i>noch offen</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="trust">
+  <p>Für jedes Gericht von der Karte gibt es einen Stempel</p>
+  <div class="marquee"><div class="track" id="track"></div></div>
+</div>
+
+<!-- VORTEILE / BENTO -->
+<section id="vorteile">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Vorteile</span>
+      <h2>Alles, was ein Stammgast braucht</h2>
+      <p class="sub">Deine Karte, deine Stempel und unsere Neuigkeiten. Alles an einem Ort, immer auf dem Handy.</p>
+    </div>
+    <div class="bento">
+      <div class="tile t-wide reveal">
+        <div class="slider-head">
+          <div><h3>Deine Karte, dein Lieblingsgericht</h3><p>Such dir dein Kartenmotiv aus. Gesammelt wird auf jeder Karte gleich.</p></div>
+          <div class="arrows"><button id="prev" aria-label="Zurück"><svg style="transform:scaleX(-1)"><use href="#chev"/></svg></button><button id="next" aria-label="Weiter"><svg><use href="#chev"/></svg></button></div>
+        </div>
+        <div class="cards" id="cards">
+          <div class="mini red"><div class="pass-head"><span class="brand" style="color:#fff"><svg class="mark" style="width:13px;height:17px"><use href="#m"/></svg>Aras Grill</span><small>Klassik</small></div><div class="ms" data-n="6"></div><div class="cap">6 von 10 · Döner gratis</div></div>
+          <div class="mini"><div class="bg" style="background-image:url(img/doener-teller-klein.webp)"></div><div class="pass-head"><span class="brand" style="color:#fff"><svg class="mark rot" style="width:13px;height:17px"><use href="#m"/></svg>Aras Grill</span><small>Döner-Teller</small></div><div class="ms" data-n="3"></div><div class="cap">3 von 10 · Döner gratis</div></div>
+          <div class="mini"><div class="bg" style="background-image:url(img/pizza-doener-klein.webp)"></div><div class="pass-head"><span class="brand" style="color:#fff"><svg class="mark rot" style="width:13px;height:17px"><use href="#m"/></svg>Aras Grill</span><small>Pizza-Döner</small></div><div class="ms" data-n="8"></div><div class="cap">8 von 10 · Döner gratis</div></div>
+          <div class="mini light"><div class="pass-head"><span class="brand"><svg class="mark rot" style="width:13px;height:17px"><use href="#m"/></svg>Aras Grill</span><small>Hell</small></div><div class="ms" data-n="9"></div><div class="cap">9 von 10 · fast geschafft</div></div>
+          <div class="mini"><div class="bg" style="background-image:url(img/lahmacun-klein.webp)"></div><div class="pass-head"><span class="brand" style="color:#fff"><svg class="mark rot" style="width:13px;height:17px"><use href="#m"/></svg>Aras Grill</span><small>Lahmacun</small></div><div class="ms" data-n="1"></div><div class="cap">1 von 10 · gerade gestartet</div></div>
+          <div class="mini"><div class="bg" style="background-image:url(img/duerum-klein.webp)"></div><div class="pass-head"><span class="brand" style="color:#fff"><svg class="mark rot" style="width:13px;height:17px"><use href="#m"/></svg>Aras Grill</span><small>Dürüm</small></div><div class="ms" data-n="5"></div><div class="cap">5 von 10 · Halbzeit</div></div>
+        </div>
+      </div>
+      <div class="tile t-narrow reveal d1">
+        <h3>Neuigkeiten direkt aufs Handy</h3>
+        <p>Wenn das Brot frisch aus dem Ofen kommt, erfährst du es zuerst.</p>
+        <div class="lock" id="lock">
+          <div class="time">12:04</div>
+          <div class="date">Dienstag, 9. Dezember</div>
+          <div class="notif"><div class="ico"><svg class="mark" style="color:#fff"><use href="#m"/></svg></div><div><b>Aras Grill</b><span>Frisches Brot ist da. Bis 21 Uhr geöffnet.</span></div></div>
+          <div class="notif"><div class="ico"><svg class="mark" style="color:#fff"><use href="#m"/></svg></div><div><b>Aras Grill</b><span>Noch 1 Stempel bis zum Gratis-Döner!</span></div></div>
+        </div>
+      </div>
+      <div class="tile t-half reveal">
+        <h3>Dein Konto auf einen Blick</h3>
+        <p>Wie oft warst du da, wie viele Stempel fehlen noch? Alles sofort sichtbar.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="27">0</b><span>Besuche</span></div>
+          <div class="stat"><b data-count="7">0</b><span>Stempel</span></div>
+          <div class="stat"><b data-count="2" data-prefix="">0</b><span>Prämien</span></div>
+        </div>
+      </div>
+      <div class="tile t-half reveal d1">
+        <h3>Wann ist am wenigsten los?</h3>
+        <p>So voll ist es bei uns im Schnitt. Für die Vorbestellung am Telefon.</p>
+        <div class="bars" id="bars">
+          <i data-h="25"></i><i data-h="70" class="hi"></i><i data-h="45"></i><i data-h="30"></i><i data-h="40"></i><i data-h="85" class="hi"></i><i data-h="95" class="hi"></i><i data-h="55"></i><i data-h="20"></i>
+        </div>
+        <div class="bars-x"><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SO GEHT'S -->
+<section id="so-gehts" style="padding-top:0">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">So geht's</span>
+      <h2>In drei Schritten zum Gratis-Döner</h2>
+      <p class="sub">Keine App, kein Passwort, kein Papierkärtchen, das in der Hosentasche verloren geht.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>QR-Code scannen</h3><p>Am Tresen hängt unser Aufsteller. Handy-Kamera drauf, Karte in Apple oder Google Wallet speichern.</p></div>
+      <div class="step reveal d1"><div class="num">2</div><h3>Stempel sammeln</h3><p>Bei jedem Besuch zeigst du kurz deine Karte. Wir stempeln, du siehst es sofort auf dem Handy.</p></div>
+      <div class="step reveal d2"><div class="num">3</div><h3>Döner genießen</h3><p>Zehn Stempel voll? Dann geht dein nächster Döner auf uns. Danach startet die Karte von vorn.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo" id="ausprobieren">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Ausprobieren</span>
+      <h2>Probier deine Karte gleich aus</h2>
+      <p class="sub">Trag deinen Namen ein und gib dir selbst ein paar Stempel. So fühlt sich die Treuekarte später im Laden an.</p>
+      <ul class="check">
+        <li><svg><use href="#ok"/></svg>Deine Karte bleibt auf deinem Handy gespeichert</li>
+        <li><svg><use href="#ok"/></svg>Jeder Stempel landet sofort auf der Karte</li>
+        <li><svg><use href="#ok"/></svg>Bei 10 Stempeln wird der Gratis-Döner freigeschaltet</li>
+      </ul>
+    </div>
+    <div class="demo-card reveal d1">
+      <span class="badge-demo">Vorschau · noch kein echtes Stempeln</span>
+      <div class="pass">
+        <div class="pass-head"><span class="brand" style="color:#fff"><svg class="mark" style="width:16px;height:20px"><use href="#m"/></svg>Aras Grill</span><small>Treuekarte</small></div>
+        <div class="pass-label">Karteninhaber</div>
+        <div class="pass-value" id="dName" style="font-size:22px">Dein Name</div>
+        <div class="pass-label">Stempel</div>
+        <div class="pass-value"><span id="dCount">0</span> / 10</div>
+        <div class="stamps" id="dStamps"></div>
+        <div class="pass-foot"><div><div class="pass-label" style="margin:0">Prämie</div><b style="font-size:14px">1 Döner gratis</b></div><svg class="qr"><use href="#qr"/></svg></div>
+        <div class="reward" id="reward">🎉 Glückwunsch! Dein nächster Döner geht auf uns.</div>
+      </div>
+      <div class="demo-controls">
+        <label class="field">Dein Vorname<input id="dInput" maxlength="24" placeholder="z. B. Ayşe" autocomplete="given-name"></label>
+        <div class="demo-btns">
+          <button class="btn btn-primary" id="dAdd">Stempel geben <svg><use href="#plus"/></svg></button>
+          <button class="btn btn-ghost" id="dReset">Neu starten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY (dark) -->
+<section class="story">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Unsere Geschichte</span>
+      <h2>Einmal probiert. Seit über 25 Jahren wiedergekommen.</h2>
+      <p class="sub">Traditioneller Döner mit selbstgemachtem Brot, seit 1999 an der Münsterstraße. Viele unserer Gäste kommen seit Jahren. Mit der Treuekarte sagen wir Danke dafür.</p>
+      <div class="share">
+        <div class="share-bar" id="share"><div class="a" data-w="70">Stammgäste</div><div class="b" data-w="30">Neue Gäste</div></div>
+        <div class="share-legend"><span>So soll es bleiben: viele Stammgäste</span><span>und jeden Tag neue Gesichter</span></div>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <div class="big-num"><span data-count="1999" data-from="1970">1970</span></div>
+      <p style="color:#a8a8a8;margin:8px 0 24px">Seit diesem Jahr dreht sich unser Spieß in Lünen.</p>
+      <div class="story-steps">
+        <div><b>01</b><p><strong>Brot aus dem eigenen Ofen</strong>Jeden Tag frisch gebacken, nicht aufgetaut.</p></div>
+        <div><b>02</b><p><strong>Das Rezept von damals</strong>Klassischer Döner statt Trend-Varianten.</p></div>
+        <div><b>03</b><p><strong>Ein Familienbetrieb</strong>Hinter dem Tresen steht die Familie.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUFSTELLER / SERVICE -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Im Laden</span>
+      <h2>Den QR-Code findest du am Tresen</h2>
+    </div>
+    <div class="service-grid">
+      <div class="stand reveal">
+        <div class="stand-card">
+          <span class="brand"><svg class="mark rot" style="width:16px;height:20px"><use href="#m"/></svg>Aras Grill</span>
+          <h4>Scannen &amp; Stempel sammeln</h4>
+          <svg class="qr"><use href="#qr"/></svg>
+          <small>10 Stempel = 1 Döner gratis</small>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl reveal"><div class="num">1</div><div><h3>Aufsteller am Tresen</h3><p>Gleich neben der Kasse, nicht zu übersehen.</p></div></div>
+        <div class="tl reveal d1"><div class="num">2</div><div><h3>Karte aufs Handy</h3><p>Kamera öffnen, Code scannen, „Zur Wallet hinzufügen“ tippen.</p></div></div>
+        <div class="tl reveal d2"><div class="num">3</div><div><h3>Bei jedem Besuch vorzeigen</h3><p>Wir scannen kurz, der Stempel ist sofort drauf.</p></div></div>
+        <div class="tl reveal d3"><div class="num">4</div><div><h3>Prämie einlösen</h3><p>Volle Karte zeigen, Döner genießen. Ganz einfach.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÄMIE (pricing-like) -->
+<section id="praemie" style="padding-top:0">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Deine Prämie</span>
+      <h2>Eine Karte. Eine klare Belohnung.</h2>
+      <p class="sub">Kein Kleingedrucktes, keine Punkte umrechnen.</p>
+    </div>
+    <div class="price reveal">
+      <span class="ribbon">Für alle Gäste kostenlos</span>
+      <div class="center">
+        <div class="amount"><b>10</b><span>Stempel</span></div>
+        <p style="font-size:20px;font-weight:600">= 1 Döner gratis</p>
+      </div>
+      <ul class="check">
+        <li><svg><use href="#ok"/></svg>1 Stempel pro Besuch mit Bestellung</li>
+        <li><svg><use href="#ok"/></svg>Gilt für Döner, Dürüm, Pizza, Lahmacun und mehr</li>
+        <li><svg><use href="#ok"/></svg>Auch bei telefonischer Vorbestellung</li>
+        <li><svg><use href="#ok"/></svg>Karte in Apple Wallet oder Google Wallet</li>
+      </ul>
+      <a class="btn btn-primary" href="#ausprobieren">Meine Stempelkarte holen <svg><use href="#arrow"/></svg></a>
+      <div class="trust-row"><span><svg><use href="#ok"/></svg>Ohne App</span><span><svg><use href="#ok"/></svg>Ohne Passwort</span><span><svg><use href="#ok"/></svg>Jederzeit löschbar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Häufige Fragen</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Kostet die Treuekarte etwas?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Nein. Die Karte ist für alle Gäste kostenlos.</div></details>
+      <details><summary>Brauche ich eine App?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Nein. Die Karte wird in Apple Wallet (iPhone) oder Google Wallet (Android) gespeichert. Beides ist auf fast jedem Handy schon drauf.</div></details>
+      <details><summary>Wofür bekomme ich einen Stempel?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Für jeden Besuch mit Bestellung gibt es einen Stempel, egal ob Döner, Pizza oder Lahmacun.</div></details>
+      <details><summary>Was passiert, wenn ich mein Handy wechsle?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Deine Karte wandert mit deinem Apple- oder Google-Konto mit. Falls nicht, sprich uns einfach im Laden an.</div></details>
+      <details><summary>Kann ich auch bei telefonischer Vorbestellung stempeln?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Ja. Zeig deine Karte einfach beim Abholen.</div></details>
+      <details><summary>Welche Daten speichert ihr?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Nur das Nötigste: deinen Vornamen und deine Stempel. Keine Adresse, keine Bankdaten. Du kannst die Karte jederzeit löschen.</div></details>
+      <details><summary>Wo finde ich euch?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Aras Grill, Münsterstraße 60, 44534 Lünen. Montag bis Samstag 12 bis 21 Uhr, Sonntag Ruhetag. Vorbestellung unter 02306 96 54 04.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <h2>Hunger bekommen?</h2>
+      <p>Ruf an und bestell vor. Deinen Stempel gibt es beim Abholen.</p>
+      <a class="btn" href="tel:+492306965404">02306 96 54 04 anrufen <svg><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="brand"><svg class="mark rot"><use href="#m"/></svg>Aras Grill</span>
+        <p style="margin-top:14px;max-width:280px">Döner &amp; Pizza in Lünen. Familienbetrieb seit 1999.</p>
+      </div>
+      <div><h4>Treuekarte</h4><ul><li><a href="#vorteile">Vorteile</a></li><li><a href="#so-gehts">So geht's</a></li><li><a href="#praemie">Prämie</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Aras Grill</h4><ul><li><a href="https://arasgrill.de">Website</a></li><li><a href="https://arasgrill.de/speisekarte">Speisekarte</a></li><li><a href="tel:+492306965404">02306 96 54 04</a></li><li>Münsterstraße 60, 44534 Lünen</li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="https://arasgrill.de/#impressum">Impressum</a></li><li><a href="https://arasgrill.de/#impressum">Datenschutz</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Aras Grill · Inh. Mafire Balci</span><span>Mo–Sa 12–21 Uhr · So Ruhetag</span></div>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stampSVG='<svg class="mark" style="color:var(--rot)"><use href="#m"/></svg>';
+$('#yr').textContent=new Date().getFullYear();
+
+// nav
+addEventListener('scroll',()=>$('#nav').classList.toggle('scrolled',scrollY>10),{passive:true});
+$('#burger').onclick=()=>$('#mm').classList.toggle('open');
+$$('#mm a').forEach(a=>a.onclick=()=>$('#mm').classList.remove('open'));
+
+// stamps builder
+function buildStamps(el,n){el.innerHTML='';for(let i=0;i<10;i++){const s=document.createElement('div');s.className='stamp'+(i===9?' gift':'');s.innerHTML=i===9&&n<10?'🎁':stampSVG;if(i<n)s.classList.add('on');el.appendChild(s)}}
+
+// hero loop
+const hs=$('#heroStamps'), msgs=['Willkommen! Dein erster Stempel ist da.','Schön, dass du wieder da bist.','Halbzeit! Noch 5 Stempel.','Noch 1 Stempel bis zum Gratis-Döner!','🎉 Dein Döner geht heute auf uns.'];
+let hn=0; buildStamps(hs,0);
+setInterval(()=>{hn=hn>=10?0:hn+1;buildStamps(hs,hn);$('#heroCount').textContent=hn;
+  $('#heroMsg').textContent=hn===0?'Neue Karte, neues Glück.':hn===1?msgs[0]:hn===5?msgs[2]:hn===9?msgs[3]:hn===10?msgs[4]:msgs[1];},1100);
+
+// marquee
+const items=['Döner im Brot','Dürüm','Döner-Teller','Pizza-Döner','Lahmacun','Köfte-Teller','Pide mit Sucuk','Döner-Box','Döner überbacken','Pizza Margherita','Falafel'];
+const part=items.map(t=>`<span>${t}<svg class="mark rot"><use href="#m"/></svg></span>`).join('');
+$('#track').innerHTML=part+part;
+
+// mini cards
+$$('.ms').forEach(el=>{const n=+el.dataset.n;el.innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')});
+const cards=$('#cards');
+$('#next').onclick=()=>cards.scrollBy({left:266,behavior:'smooth'});
+$('#prev').onclick=()=>cards.scrollBy({left:-266,behavior:'smooth'});
+
+// counters
+function countUp(el){const to=+el.dataset.count, from=+(el.dataset.from||0), d=1400, t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/d), e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+
+// reveal + triggered effects
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+  t.querySelectorAll('[data-count]').forEach(countUp);
+  if(t.querySelector('#bars'))t.querySelectorAll('#bars i').forEach(i=>i.style.height=i.dataset.h+'%');
+  if(t.querySelector('#lock'))$('#lock').classList.add('in');
+  if(t.querySelector('#share'))t.querySelectorAll('#share div').forEach(d=>d.style.width=d.dataset.w+'%');
+  io.unobserve(t)}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+
+// demo (localStorage)
+const K='arasTreuekarteDemo', st=JSON.parse(localStorage.getItem(K)||'{"name":"","n":0}');
+const dS=$('#dStamps'), inp=$('#dInput');
+function render(){buildStamps(dS,st.n);$('#dCount').textContent=st.n;$('#dName').textContent=st.name||'Dein Name';inp.value=st.name;
+  $('#reward').classList.toggle('show',st.n>=10);$('#dAdd').disabled=st.n>=10;$('#dAdd').style.opacity=st.n>=10?.5:1;localStorage.setItem(K,JSON.stringify(st))}
+inp.oninput=()=>{st.name=inp.value.trim();render()};
+$('#dAdd').onclick=()=>{if(st.n<10){st.n++;render();const last=dS.children[st.n-1];last.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:400,easing:'cubic-bezier(.34,1.56,.64,1)'});if(st.n===10)confetti()}};
+$('#dReset').onclick=()=>{st.n=0;render()};
+render();
+function confetti(){const c=['#E4251E','#141414','#ffffff','#f5b301'];for(let i=0;i<90;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%4];p.style.animationDuration=1.8+Math.random()*1.8+'s';p.style.animationDelay=Math.random()*.4+'s';p.style.borderRadius=i%3?'2px':'50%';document.body.appendChild(p);setTimeout(()=>p.remove(),4200)}}
+</script>
+</body>
+</html>
