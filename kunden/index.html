@@ -8,10 +8,14 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Outfit;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/outfit-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/outfit-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-style:normal;font-weight:900;font-display:swap;src:url(fonts/outfit-latin-900-normal.woff2) format('woff2')}
+
 :root{
   --rot:#E4251E; --rot-dunkel:#B91B15; --rot-hell:#FDECEB;
   --anthrazit:#141414; --grau-900:#1f1f1f; --grau-600:#5b5b5b; --grau-400:#9a9a9a;
@@ -189,6 +193,10 @@ h2{font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-.03em;font-
 .bars i.hi{background:var(--rot)}
 .bars-x{display:flex;gap:8px;padding:6px 14px 0;font-size:11px;color:var(--grau-400)}
 .bars-x span{flex:1;text-align:center}
+.zeiten{margin-top:16px;background:#fff;border:1px solid var(--grau-200);border-radius:18px;padding:6px 16px}
+.zeiten div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--grau-100);font-size:16px}
+.zeiten div:last-child{border:0}
+.zeiten span{color:var(--grau-600)}
 
 /* Steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
@@ -324,13 +332,12 @@ footer a:hover{color:#fff}
     <nav class="nav-links">
       <a href="#vorteile">Vorteile</a>
       <a href="#so-gehts">So geht's</a>
-      <a href="#ausprobieren">Ausprobieren</a>
       <a href="#praemie">Prämie</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="/speisekarte/">Zur Speisekarte</a>
-      <a class="btn btn-primary" href="#ausprobieren">Karte holen</a>
+      <a class="btn btn-primary" href="karte/">Meine Karte</a>
       <button class="burger" id="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -338,11 +345,10 @@ footer a:hover{color:#fff}
 <div class="mobile-menu" id="mm">
   <a href="#vorteile">Vorteile <svg width="18" height="18"><use href="#chev"/></svg></a>
   <a href="#so-gehts">So geht's <svg width="18" height="18"><use href="#chev"/></svg></a>
-  <a href="#ausprobieren">Ausprobieren <svg width="18" height="18"><use href="#chev"/></svg></a>
   <a href="#praemie">Prämie <svg width="18" height="18"><use href="#chev"/></svg></a>
   <a href="#faq">FAQ <svg width="18" height="18"><use href="#chev"/></svg></a>
   <a href="/speisekarte/">Zur Speisekarte <svg width="18" height="18"><use href="#chev"/></svg></a>
-  <a class="btn btn-primary" href="#ausprobieren">Meine Stempelkarte holen</a>
+  <a class="btn btn-primary" href="karte/">Meine Karte öffnen</a>
 </div>
 
 <main id="top">
@@ -360,9 +366,9 @@ footer a:hover{color:#fff}
         <span><b>Familienbetrieb</b> · seit 1999 in Lünen</span>
       </div>
       <h1 class="reveal d1">Jeder Döner zählt. <span class="rot">Der zehnte geht auf uns.</span></h1>
-      <p class="lead reveal d2">Die digitale Stempelkarte von Aras Grill. Bei jedem Besuch ein Stempel aufs Handy, ganz ohne Papier, ohne App und ohne Anmeldung.</p>
+      <p class="lead reveal d2">Die digitale Stempelkarte von Aras Grill. Bei jedem Besuch ein Stempel aufs Handy, ganz ohne Papier, ohne App und ohne Passwort.</p>
       <div class="hero-cta reveal d3">
-        <a class="btn btn-primary" href="#ausprobieren">Meine Stempelkarte holen <svg><use href="#arrow"/></svg></a>
+        <a class="btn btn-primary" href="karte/">Meine Stempelkarte holen <svg><use href="#arrow"/></svg></a>
         <a class="btn btn-ghost" href="#so-gehts">So geht's</a>
       </div>
       <p class="hint reveal d3"><svg><use href="#ok"/></svg> Kostenlos für alle Gäste · in 10 Sekunden eingerichtet</p>
@@ -375,7 +381,7 @@ footer a:hover{color:#fff}
         <div class="flow f3"><div class="pic" style="background-image:url(img/pizza-doener-klein.webp)"></div><div>Prämie frei<small>Döner gratis</small></div><span class="tag">🎉</span></div>
         <div class="phone">
           <div class="screen">
-            <div class="screen-title">Wallet <span>Fertig</span></div>
+            <div class="screen-title">Meine Karte <span>Live</span></div>
             <div class="pass">
               <div class="pass-head"><span class="brand"><svg class="mark"><use href="#m"/></svg>Aras Grill</span><small>Treuekarte</small></div>
               <div class="pass-label">Stempel</div>
@@ -422,18 +428,18 @@ footer a:hover{color:#fff}
         </div>
       </div>
       <div class="tile t-narrow reveal d1">
-        <h3>Neuigkeiten direkt aufs Handy</h3>
-        <p>Wenn das Brot frisch aus dem Ofen kommt, erfährst du es zuerst.</p>
+        <h3>Dein Stempel kommt sofort an</h3>
+        <p>Sobald wir am Tresen stempeln, zählt deine Karte auf dem Handy hoch.</p>
         <div class="lock" id="lock">
           <div class="time">12:04</div>
           <div class="date">Dienstag, 9. Dezember</div>
-          <div class="notif"><div class="ico"><svg class="mark" style="color:#fff"><use href="#m"/></svg></div><div><b>Aras Grill</b><span>Frisches Brot ist da. Bis 21 Uhr geöffnet.</span></div></div>
+          <div class="notif"><div class="ico"><svg class="mark" style="color:#fff"><use href="#m"/></svg></div><div><b>Aras Grill</b><span>+1 Stempel! Danke für deinen Besuch.</span></div></div>
           <div class="notif"><div class="ico"><svg class="mark" style="color:#fff"><use href="#m"/></svg></div><div><b>Aras Grill</b><span>Noch 1 Stempel bis zum Gratis-Döner!</span></div></div>
         </div>
       </div>
       <div class="tile t-half reveal">
         <h3>Dein Konto auf einen Blick</h3>
-        <p>Wie oft warst du da, wie viele Stempel fehlen noch? Alles sofort sichtbar.</p>
+        <p>Wie viele Stempel hast du, wie viele Prämien hast du schon geholt? Alles sofort sichtbar. <small style="color:var(--grau-400)">(Beispielwerte)</small></p>
         <div class="stats">
           <div class="stat"><b data-count="27">0</b><span>Besuche</span></div>
           <div class="stat"><b data-count="7">0</b><span>Stempel</span></div>
@@ -441,12 +447,13 @@ footer a:hover{color:#fff}
         </div>
       </div>
       <div class="tile t-half reveal d1">
-        <h3>Wann ist am wenigsten los?</h3>
-        <p>So voll ist es bei uns im Schnitt. Für die Vorbestellung am Telefon.</p>
-        <div class="bars" id="bars">
-          <i data-h="25"></i><i data-h="70" class="hi"></i><i data-h="45"></i><i data-h="30"></i><i data-h="40"></i><i data-h="85" class="hi"></i><i data-h="95" class="hi"></i><i data-h="55"></i><i data-h="20"></i>
+        <h3>Wann wir für dich da sind</h3>
+        <p>Stempeln geht bei jedem Besuch, auch bei telefonischer Vorbestellung.</p>
+        <div class="zeiten">
+          <div><span>Montag bis Samstag</span><b>12 bis 21 Uhr</b></div>
+          <div><span>Sonntag</span><b>Ruhetag</b></div>
+          <div><span>Vorbestellung</span><b><a href="tel:+492306965404">02306 96 54 04</a></b></div>
         </div>
-        <div class="bars-x"><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span></div>
       </div>
     </div>
   </div>
@@ -461,44 +468,37 @@ footer a:hover{color:#fff}
       <p class="sub">Keine App, kein Passwort, kein Papierkärtchen, das in der Hosentasche verloren geht.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><div class="num">1</div><h3>QR-Code scannen</h3><p>Am Tresen hängt unser Aufsteller. Handy-Kamera drauf, Karte in Apple oder Google Wallet speichern.</p></div>
-      <div class="step reveal d1"><div class="num">2</div><h3>Stempel sammeln</h3><p>Bei jedem Besuch zeigst du kurz deine Karte. Wir stempeln, du siehst es sofort auf dem Handy.</p></div>
+      <div class="step reveal"><div class="num">1</div><h3>Karte holen</h3><p>QR-Code am Tresen scannen oder arasgrill.de/kunden öffnen. Vornamen eintragen, fertig.</p></div>
+      <div class="step reveal d1"><div class="num">2</div><h3>Stempel sammeln</h3><p>Bei jedem Besuch zeigst du kurz deine Karte. Wir scannen und stempeln, du siehst es sofort auf dem Handy.</p></div>
       <div class="step reveal d2"><div class="num">3</div><h3>Döner genießen</h3><p>Zehn Stempel voll? Dann geht dein nächster Döner auf uns. Danach startet die Karte von vorn.</p></div>
     </div>
   </div>
 </section>
 
 <!-- DEMO -->
-<section class="demo" id="ausprobieren">
+<section class="demo" id="karte-holen">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">Ausprobieren</span>
-      <h2>Probier deine Karte gleich aus</h2>
-      <p class="sub">Trag deinen Namen ein und gib dir selbst ein paar Stempel. So fühlt sich die Treuekarte später im Laden an.</p>
+      <span class="eyebrow">Jetzt starten</span>
+      <h2>Hol dir deine Karte in 10 Sekunden</h2>
+      <p class="sub">Vornamen eintragen, fertig. Beim nächsten Besuch zeigst du die Karte am Tresen und bekommst deinen ersten Stempel.</p>
       <ul class="check">
-        <li><svg><use href="#ok"/></svg>Deine Karte bleibt auf deinem Handy gespeichert</li>
-        <li><svg><use href="#ok"/></svg>Jeder Stempel landet sofort auf der Karte</li>
-        <li><svg><use href="#ok"/></svg>Bei 10 Stempeln wird der Gratis-Döner freigeschaltet</li>
+        <li><svg><use href="#ok"/></svg>Kein Konto, kein Passwort, keine E-Mail</li>
+        <li><svg><use href="#ok"/></svg>Jeder Stempel landet sofort auf deiner Karte</li>
+        <li><svg><use href="#ok"/></svg>Stempeln kann nur unser Team am Tresen</li>
       </ul>
+      <div class="hero-cta"><a class="btn btn-primary" href="karte/">Meine Stempelkarte holen <svg><use href="#arrow"/></svg></a></div>
     </div>
     <div class="demo-card reveal d1">
-      <span class="badge-demo">Vorschau · noch kein echtes Stempeln</span>
+      <span class="badge-demo">So sieht deine Karte aus</span>
       <div class="pass">
         <div class="pass-head"><span class="brand" style="color:#fff"><svg class="mark" style="width:16px;height:20px"><use href="#m"/></svg>Aras Grill</span><small>Treuekarte</small></div>
         <div class="pass-label">Karteninhaber</div>
-        <div class="pass-value" id="dName" style="font-size:22px">Dein Name</div>
+        <div class="pass-value" style="font-size:22px">Ayşe</div>
         <div class="pass-label">Stempel</div>
-        <div class="pass-value"><span id="dCount">0</span> / 10</div>
+        <div class="pass-value">7 / 10</div>
         <div class="stamps" id="dStamps"></div>
-        <div class="pass-foot"><div><div class="pass-label" style="margin:0">Prämie</div><b style="font-size:14px">1 Döner gratis</b></div><svg class="qr"><use href="#qr"/></svg></div>
-        <div class="reward" id="reward">🎉 Glückwunsch! Dein nächster Döner geht auf uns.</div>
-      </div>
-      <div class="demo-controls">
-        <label class="field">Dein Vorname<input id="dInput" maxlength="24" placeholder="z. B. Ayşe" autocomplete="given-name"></label>
-        <div class="demo-btns">
-          <button class="btn btn-primary" id="dAdd">Stempel geben <svg><use href="#plus"/></svg></button>
-          <button class="btn btn-ghost" id="dReset">Neu starten</button>
-        </div>
+        <div class="pass-foot"><div><div class="pass-label" style="margin:0">Kartennummer</div><b style="font-size:14px;letter-spacing:.08em">AG 7K3P 9QX2</b></div><svg class="qr"><use href="#qr"/></svg></div>
       </div>
     </div>
   </div>
@@ -546,7 +546,7 @@ footer a:hover{color:#fff}
       </div>
       <div class="timeline">
         <div class="tl reveal"><div class="num">1</div><div><h3>Aufsteller am Tresen</h3><p>Gleich neben der Kasse, nicht zu übersehen.</p></div></div>
-        <div class="tl reveal d1"><div class="num">2</div><div><h3>Karte aufs Handy</h3><p>Kamera öffnen, Code scannen, „Zur Wallet hinzufügen“ tippen.</p></div></div>
+        <div class="tl reveal d1"><div class="num">2</div><div><h3>Karte aufs Handy</h3><p>Kamera öffnen, Code scannen, Vornamen eintragen. Tipp: Karte auf den Home-Bildschirm legen.</p></div></div>
         <div class="tl reveal d2"><div class="num">3</div><div><h3>Bei jedem Besuch vorzeigen</h3><p>Wir scannen kurz, der Stempel ist sofort drauf.</p></div></div>
         <div class="tl reveal d3"><div class="num">4</div><div><h3>Prämie einlösen</h3><p>Volle Karte zeigen, Döner genießen. Ganz einfach.</p></div></div>
       </div>
@@ -572,10 +572,10 @@ footer a:hover{color:#fff}
         <li><svg><use href="#ok"/></svg>1 Stempel pro Besuch mit Bestellung</li>
         <li><svg><use href="#ok"/></svg>Gilt für Döner, Dürüm, Pizza, Lahmacun und mehr</li>
         <li><svg><use href="#ok"/></svg>Auch bei telefonischer Vorbestellung</li>
-        <li><svg><use href="#ok"/></svg>Karte in Apple Wallet oder Google Wallet</li>
+        <li><svg><use href="#ok"/></svg>Als App-Symbol auf iPhone und Android</li>
       </ul>
-      <a class="btn btn-primary" href="#ausprobieren">Meine Stempelkarte holen <svg><use href="#arrow"/></svg></a>
-      <div class="trust-row"><span><svg><use href="#ok"/></svg>Ohne App</span><span><svg><use href="#ok"/></svg>Ohne Passwort</span><span><svg><use href="#ok"/></svg>Jederzeit löschbar</span></div>
+      <a class="btn btn-primary" href="karte/">Meine Stempelkarte holen <svg><use href="#arrow"/></svg></a>
+      <div class="trust-row"><span><svg><use href="#ok"/></svg>Ohne App</span><span><svg><use href="#ok"/></svg>Ohne Passwort</span><span><svg><use href="#ok"/></svg>Ohne E-Mail</span></div>
     </div>
   </div>
 </section>
@@ -589,11 +589,12 @@ footer a:hover{color:#fff}
     </div>
     <div class="faq">
       <details><summary>Kostet die Treuekarte etwas?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Nein. Die Karte ist für alle Gäste kostenlos.</div></details>
-      <details><summary>Brauche ich eine App?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Nein. Die Karte wird in Apple Wallet (iPhone) oder Google Wallet (Android) gespeichert. Beides ist auf fast jedem Handy schon drauf.</div></details>
+      <details><summary>Brauche ich eine App?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Nein. Deine Karte ist eine Seite im Browser. Leg sie mit „Zum Home-Bildschirm“ als Symbol aufs Handy, dann ist sie immer mit einem Tipp da.</div></details>
+      <details><summary>Kann man schummeln?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Nein. Stempeln kann nur unser Team am Tresen, mit eigenem Zugang. Jeder Stempel wird mit Uhrzeit festgehalten.</div></details>
       <details><summary>Wofür bekomme ich einen Stempel?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Für jeden Besuch mit Bestellung gibt es einen Stempel, egal ob Döner, Pizza oder Lahmacun.</div></details>
-      <details><summary>Was passiert, wenn ich mein Handy wechsle?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Deine Karte wandert mit deinem Apple- oder Google-Konto mit. Falls nicht, sprich uns einfach im Laden an.</div></details>
+      <details><summary>Was passiert, wenn ich mein Handy wechsle?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Auf deiner Karte steht eine Kartennummer. Gib sie auf dem neuen Handy unter „Ich habe schon eine Karte“ ein, und alle Stempel sind wieder da. Notfalls helfen wir dir im Laden.</div></details>
       <details><summary>Kann ich auch bei telefonischer Vorbestellung stempeln?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Ja. Zeig deine Karte einfach beim Abholen.</div></details>
-      <details><summary>Welche Daten speichert ihr?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Nur das Nötigste: deinen Vornamen und deine Stempel. Keine Adresse, keine Bankdaten. Du kannst die Karte jederzeit löschen.</div></details>
+      <details><summary>Welche Daten speichert ihr?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Nur deinen Vornamen, deine Stempel und wann gestempelt wurde. Keine Adresse, keine E-Mail, keine Bankdaten. Sag uns Bescheid, dann löschen wir deine Karte. Mehr in den <a href="datenschutz/" style="text-decoration:underline">Datenschutzhinweisen</a>.</div></details>
       <details><summary>Wo finde ich euch?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Aras Grill, Münsterstraße 60, 44534 Lünen. Montag bis Samstag 12 bis 21 Uhr, Sonntag Ruhetag. Vorbestellung unter 02306 96 54 04.</div></details>
     </div>
   </div>
@@ -618,9 +619,9 @@ footer a:hover{color:#fff}
         <span class="brand"><svg class="mark rot"><use href="#m"/></svg>Aras Grill</span>
         <p style="margin-top:14px;max-width:280px">Döner &amp; Pizza in Lünen. Familienbetrieb seit 1999.</p>
       </div>
-      <div><h4>Treuekarte</h4><ul><li><a href="#vorteile">Vorteile</a></li><li><a href="#so-gehts">So geht's</a></li><li><a href="#praemie">Prämie</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Treuekarte</h4><ul><li><a href="karte/">Meine Karte</a></li><li><a href="#vorteile">Vorteile</a></li><li><a href="#so-gehts">So geht's</a></li><li><a href="#praemie">Prämie</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Aras Grill</h4><ul><li><a href="https://arasgrill.de">Website</a></li><li><a href="https://arasgrill.de/speisekarte">Speisekarte</a></li><li><a href="tel:+492306965404">02306 96 54 04</a></li><li>Münsterstraße 60, 44534 Lünen</li></ul></div>
-      <div><h4>Rechtliches</h4><ul><li><a href="https://arasgrill.de/#impressum">Impressum</a></li><li><a href="https://arasgrill.de/#impressum">Datenschutz</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="https://arasgrill.de/#impressum">Impressum</a></li><li><a href="datenschutz/">Datenschutz Treuekarte</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="yr">2026</span> Aras Grill · Inh. Mafire Balci</span><span>Mo–Sa 12–21 Uhr · So Ruhetag</span></div>
   </div>
@@ -663,21 +664,12 @@ function countUp(el){const to=+el.dataset.count, from=+(el.dataset.from||0), d=1
 // reveal + triggered effects
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
   t.querySelectorAll('[data-count]').forEach(countUp);
-  if(t.querySelector('#bars'))t.querySelectorAll('#bars i').forEach(i=>i.style.height=i.dataset.h+'%');
   if(t.querySelector('#lock'))$('#lock').classList.add('in');
   if(t.querySelector('#share'))t.querySelectorAll('#share div').forEach(d=>d.style.width=d.dataset.w+'%');
   io.unobserve(t)}),{threshold:.18});
 $$('.reveal').forEach(el=>io.observe(el));
 
-// demo (localStorage)
-const K='arasTreuekarteDemo', st=JSON.parse(localStorage.getItem(K)||'{"name":"","n":0}');
-const dS=$('#dStamps'), inp=$('#dInput');
-function render(){buildStamps(dS,st.n);$('#dCount').textContent=st.n;$('#dName').textContent=st.name||'Dein Name';inp.value=st.name;
-  $('#reward').classList.toggle('show',st.n>=10);$('#dAdd').disabled=st.n>=10;$('#dAdd').style.opacity=st.n>=10?.5:1;localStorage.setItem(K,JSON.stringify(st))}
-inp.oninput=()=>{st.name=inp.value.trim();render()};
-$('#dAdd').onclick=()=>{if(st.n<10){st.n++;render();const last=dS.children[st.n-1];last.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:400,easing:'cubic-bezier(.34,1.56,.64,1)'});if(st.n===10)confetti()}};
-$('#dReset').onclick=()=>{st.n=0;render()};
-render();
+buildStamps($('#dStamps'),7);
 function confetti(){const c=['#E4251E','#141414','#ffffff','#f5b301'];for(let i=0;i<90;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%4];p.style.animationDuration=1.8+Math.random()*1.8+'s';p.style.animationDelay=Math.random()*.4+'s';p.style.borderRadius=i%3?'2px':'50%';document.body.appendChild(p);setTimeout(()=>p.remove(),4200)}}
 </script>
 </body>
