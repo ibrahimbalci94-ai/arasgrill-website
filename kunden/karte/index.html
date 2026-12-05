@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meine Aras Grill Karte</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E4251E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aras Karte">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<link rel="stylesheet" href="../js/app.css">
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="brand" href="../"><span id="markTop"></span>Aras Grill <small>Treuekarte</small></a>
+  </div>
+
+  <!-- Noch nicht eingerichtet -->
+  <section id="vBald" class="hide">
+    <h1>Die Treuekarte startet bald</h1>
+    <p class="sub">Wir richten gerade alles ein. Schau in ein paar Tagen wieder vorbei oder frag uns am Tresen.</p>
+    <a class="btn btn-rot" style="margin-top:24px" href="../">Zur Treuekarten-Seite</a>
+  </section>
+
+  <!-- Neue Karte -->
+  <section id="vNeu" class="hide">
+    <h1>Deine Stempelkarte</h1>
+    <p class="sub">Vornamen eintragen, fertig. Keine App, kein Passwort, keine E-Mail.</p>
+    <form id="fNeu">
+      <label class="field">Dein Vorname oder Spitzname<input id="iName" maxlength="24" autocomplete="given-name" placeholder="z. B. Ayşe" required></label>
+      <button class="btn btn-rot" id="bNeu" type="submit">Karte erstellen</button>
+    </form>
+    <div id="mNeu"></div>
+    <p class="klein">Mit dem Erstellen gelten unsere <a href="../datenschutz/">Datenschutzhinweise</a>.</p>
+    <p class="klein"><button class="link-btn" id="bHabeNr" type="button">Ich habe schon eine Karte (Kartennummer eingeben)</button></p>
+    <form id="fNr" class="hide">
+      <label class="field">Kartennummer<input id="iNr" maxlength="14" autocapitalize="characters" autocomplete="off" placeholder="AG XXXX XXXX"></label>
+      <button class="btn btn-dunkel" type="submit">Karte öffnen</button>
+    </form>
+  </section>
+
+  <!-- Karte -->
+  <section id="vKarte" class="hide">
+    <div class="pass">
+      <div class="pass-head"><span class="brand"><span id="markPass"></span>Aras Grill</span><small>Treuekarte</small></div>
+      <div class="lbl">Karteninhaber</div>
+      <div class="val" id="kName"></div>
+      <div class="lbl">Stempel</div>
+      <div class="val"><span id="kStempel">0</span> / <span id="kZiel">10</span></div>
+      <div class="stamps" id="kStamps"></div>
+      <div class="qr-box">
+        <div id="kQr"></div>
+        <div class="nr" id="kNr"></div>
+        <small>Am Tresen zeigen, wir scannen und stempeln.</small>
+      </div>
+    </div>
+    <div id="kVoll" class="meldung ok hide">🎉 Deine Karte ist voll! Zeig sie beim nächsten Besuch am Tresen und hol dir deine Prämie.</div>
+    <div class="card" id="kHome">
+      <h2>Tipp: Karte aufs Handy legen</h2>
+      <p id="kHomeText">Tippe in Safari unten auf das Teilen-Symbol und dann auf <b>„Zum Home-Bildschirm“</b>. Dann ist deine Karte immer mit einem Tipp da.</p>
+    </div>
+    <div class="card">
+      <h2>Deine Kartennummer</h2>
+      <p>Schreib sie dir auf oder mach ein Bildschirmfoto. Damit holst du die Karte auch auf ein neues Handy.</p>
+      <p style="margin-top:6px"><b id="kPraemien"></b></p>
+    </div>
+    <p class="klein"><button class="link-btn" id="bAndere" type="button">Andere Karte öffnen</button></p>
+  </section>
+
+  <div id="vLaden" style="text-align:center;padding:60px 0"><span class="lade dunkel"></span></div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/qrcode.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const ansichten = ['vBald', 'vNeu', 'vKarte', 'vLaden'];
+  const zeige = v => ansichten.forEach(a => $(a).classList.toggle('hide', a !== v));
+  $('markTop').innerHTML = Aras.MARK;
+  $('markPass').innerHTML = Aras.MARK;
+
+  let karte = null, timer = null;
+
+  function meldung(el, text, art) { el.innerHTML = ''; if (!text) return; const d = document.createElement('div'); d.className = 'meldung ' + art; d.textContent = text; el.appendChild(d); }
+
+  function qrZeichnen(code) {
+    const qr = qrcode(0, 'M');
+    qr.addData('ARAS:' + code);
+    qr.make();
+    $('kQr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  }
+
+  function zeichnen(k, vorher) {
+    $('kName').textContent = k.name;
+    $('kStempel').textContent = k.stempel;
+    $('kZiel').textContent = k.ziel;
+    $('kNr').textContent = Aras.codeSchoen(k.code);
+    $('kPraemien').textContent = k.praemien > 0 ? 'Schon ' + k.praemien + (k.praemien === 1 ? ' Prämie' : ' Prämien') + ' eingelöst. Danke!' : '';
+    Aras.stempelBauen($('kStamps'), k.stempel, k.ziel, vorher ? vorher.stempel : undefined);
+    $('kVoll').classList.toggle('hide', k.stempel < k.ziel);
+    if (vorher) {
+      if (k.stempel > vorher.stempel) {
+        Aras.toast(k.stempel >= k.ziel ? '🎉 Karte voll! Prämie freigeschaltet' : '+1 Stempel! Danke für deinen Besuch');
+        if (k.stempel >= k.ziel) Aras.konfetti();
+        if (navigator.vibrate) navigator.vibrate(80);
+      } else if (k.praemien > vorher.praemien) {
+        Aras.toast('Prämie eingelöst. Guten Appetit!');
+      }
+    }
+  }
+
+  async function laden(code, still) {
+    const r = await Aras.api({ aktion: 'abrufen', code });
+    if (!r.ok) {
+      if (!still) { Aras.speicher('arasKarte', null); zeige('vNeu'); meldung($('mNeu'), r.fehler || 'Karte nicht gefunden.', 'fehler'); }
+      return;
+    }
+    const vorher = karte;
+    karte = r.karte;
+    Aras.speicher('arasKarte', karte.code);
+    const url = new URL(location.href);
+    if (url.searchParams.get('k') !== karte.code) { url.searchParams.set('k', karte.code); history.replaceState(null, '', url); }
+    if (!vorher) { qrZeichnen(karte.code); zeige('vKarte'); }
+    zeichnen(karte, vorher);
+  }
+
+  function abfragen() {
+    clearInterval(timer);
+    timer = setInterval(() => { if (karte && !document.hidden) laden(karte.code, true); }, 8000);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && karte) laden(karte.code, true); });
+
+  $('fNeu').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const name = $('iName').value.trim();
+    if (!name) return;
+    $('bNeu').disabled = true;
+    $('bNeu').innerHTML = '<span class="lade"></span>';
+    const r = await Aras.api({ aktion: 'erstellen', name });
+    $('bNeu').disabled = false;
+    $('bNeu').textContent = 'Karte erstellen';
+    if (!r.ok) return meldung($('mNeu'), r.fehler, 'fehler');
+    karte = null;
+    await laden(r.karte.code);
+    Aras.toast('Willkommen, ' + r.karte.name + '! Deine Karte ist fertig.');
+    abfragen();
+  });
+
+  $('bHabeNr').onclick = () => { $('fNr').classList.toggle('hide'); $('iNr').focus(); };
+  $('fNr').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const code = Aras.codeSauber($('iNr').value);
+    if (!code) return;
+    zeige('vLaden');
+    karte = null;
+    await laden(code);
+    abfragen();
+  });
+  $('bAndere').onclick = () => {
+    karte = null; clearInterval(timer);
+    Aras.speicher('arasKarte', null);
+    history.replaceState(null, '', location.pathname);
+    $('fNr').classList.remove('hide');
+    zeige('vNeu');
+  };
+
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) $('kHome').classList.add('hide');
+  else if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) $('kHomeText').innerHTML = 'Tippe im Browser oben rechts auf das Menü (⋮) und dann auf <b>„Zum Startbildschirm hinzufügen“</b>. Dann ist deine Karte immer mit einem Tipp da.';
+
+  (async () => {
+    if (!window.ARAS_API) return zeige('vBald');
+    const code = Aras.codeSauber(new URLSearchParams(location.search).get('k') || Aras.speicher('arasKarte') || '');
+    if (code) { await laden(code); abfragen(); } else zeige('vNeu');
+  })();
+}
+</script>
+</body>
+</html>

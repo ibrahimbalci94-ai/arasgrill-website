@@ -52,7 +52,7 @@ a { color: inherit; }
 
 /* Kopfzeile */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--dunkel); }
-header.kopf { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19; background: color-mix(in srgb, var(--dunkel) 94%, transparent); backdrop-filter: blur(10px); color: var(--auf-dunkel); border-bottom: 1px solid #ffffff14; }
+header.kopf { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19; background: var(--dunkel); color: var(--auf-dunkel); border-bottom: 1px solid #ffffff14; }
 .kopf .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
 .kopf .logo svg { display: block; height: 38px; width: auto; }
 .kopf nav { display: flex; align-items: center; gap: 4px; }
@@ -61,6 +61,9 @@ header.kopf { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19;
 .kopf nav a[aria-current="page"] { color: #fff; background: #ffffff14; }
 .kopf nav a.anruf { background: var(--rot); color: #fff; font-weight: 600; margin-left: 8px; }
 .kopf nav a.anruf:hover { background: var(--rot-tief); }
+.kopf nav a.konto { display: inline-flex; align-items: center; gap: 7px; color: #fff; border: 1px solid #ffffff33; margin-left: 8px; }
+.kopf nav a.konto svg { width: 17px; height: 17px; }
+.kopf nav a.konto:hover { background: #ffffff14; }
 
 /* Bühne */
 .buehne { position: relative; overflow: hidden; isolation: isolate; }
@@ -218,11 +221,13 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
   .held-foto { order: -1; margin-bottom: 28px; aspect-ratio: 16 / 11; border-radius: 22px; }
   .kopf nav a.text { display: none; }
   .kopf nav a.anruf { margin-left: 0; }
-  .spalten { columns: 1; }
+  .kopf nav a.konto { margin-left: 0; padding: 8px 12px; font-size: 15px; }
+  .spalten { columns: auto; }
+  .kat { display: block; }
   .abschnitt { padding-block: 52px; }
   .knoepfe .knopf { flex: 1 1 100%; }
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-  .leiste { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 10px max(12px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--dunkel) 94%, transparent); backdrop-filter: blur(10px); border-top: 1px solid #ffffff14; }
+  .leiste { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 10px max(12px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--dunkel); border-top: 1px solid #ffffff14; }
   .leiste .knopf { padding: 14px 10px; font-size: 16px; }
   .band ul { font-size: 14px; padding: 13px 12px; }
   .band li + li::before { margin: 0 10px; }
@@ -232,6 +237,7 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
 }
 @media (max-width: 420px) {
   .kopf .logo svg { height: 32px; }
+  .kopf nav a.anruf { display: none; }
   .kachel { min-height: 150px; padding: 18px; }
   .kachel b { font-size: 20px; }
   .kachel.gross b { font-size: 24px; }
@@ -255,6 +261,7 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
       <a class="text" href="#start" data-view="start">Start</a>
       <a class="text" href="#speisekarte" data-view="speisekarte">Speisekarte</a>
       <a class="text" href="#kontakt" data-view="kontakt">Kontakt</a>
+      <a class="konto" href="/kunden/karte/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Kundenkonto</a>
       <a class="anruf" href="tel:+492306965404">Anrufen</a>
     </nav>
   </div>

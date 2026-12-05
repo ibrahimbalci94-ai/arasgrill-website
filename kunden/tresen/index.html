@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tresen – Aras Grill Stempel</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aras Tresen">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<link rel="stylesheet" href="../js/app.css">
+<style>
+body{background:#141414;color:#fff}
+.top .brand{color:#fff}
+.top .brand small{background:#222;border-color:#333;color:#bbb}
+.link-btn{color:#aaa}
+p.sub,.klein{color:#aaa}
+.field input{background:#1f1f1f;border-color:#333;color:#fff;text-align:center;letter-spacing:.3em;font-size:28px}
+.field input#iCode{letter-spacing:.12em;font-size:22px}
+.scanner{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:1;margin-top:8px}
+.scanner video{width:100%;height:100%;object-fit:cover;display:block}
+.scanner .rahmen{position:absolute;inset:16%;border:3px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.scanner .hinweis{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-weight:600;font-size:15px;text-shadow:0 1px 4px #000}
+.scanner .start{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#ccc}
+.kunde{background:#1f1f1f;border:1px solid #2c2c2c;border-radius:24px;padding:20px}
+.kunde .name{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.kunde .nr{color:#999;font-size:14px;letter-spacing:.08em}
+.kunde .stamps .stamp{border-color:#444}
+.kunde .stamps .stamp.on{background:var(--rot);border-color:var(--rot)}
+.kunde .stamps .stamp.on svg{color:#fff}
+.kunde .stamps .stamp.gift{border-color:#666}
+.zahl{font-size:20px;font-weight:700;margin-top:12px}
+.btn-plus{min-height:84px;font-size:24px;margin-top:16px}
+.btn-hell{background:#262626;color:#fff;border-color:#333}
+.meldung.info{background:#1f1f1f;border-color:#333;color:#ddd}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <span class="brand"><span id="markTop"></span>Aras Grill <small>Tresen</small></span>
+    <button class="link-btn hide" id="bAbmelden">Abmelden</button>
+  </div>
+
+  <section id="vBald" class="hide">
+    <h1>Noch nicht eingerichtet</h1>
+    <p class="sub">Die Adresse der Google-Tabelle fehlt noch in der Website.</p>
+  </section>
+
+  <!-- PIN -->
+  <section id="vPin" class="hide">
+    <h1>Tresen-Anmeldung</h1>
+    <p class="sub">Nur für das Team. Die PIN steht in der Google-Tabelle unter „Einstellungen“.</p>
+    <form id="fPin">
+      <label class="field">PIN<input id="iPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required></label>
+      <button class="btn btn-rot" id="bPin" type="submit">Anmelden</button>
+    </form>
+    <div id="mPin"></div>
+  </section>
+
+  <!-- Scannen -->
+  <section id="vScan" class="hide">
+    <div class="scanner" id="scanner">
+      <video id="video" playsinline muted></video>
+      <div class="rahmen hide" id="rahmen"></div>
+      <div class="hinweis hide" id="hinweis">QR-Code der Kundenkarte in den Rahmen halten</div>
+      <div class="start" id="startBox"><div><p style="margin-bottom:16px">Kamera starten, um die Kundenkarte zu scannen.</p><button class="btn btn-rot" id="bKamera" type="button">Kamera starten</button></div></div>
+    </div>
+    <form id="fCode">
+      <label class="field">Oder Kartennummer eintippen<input id="iCode" autocapitalize="characters" autocomplete="off" maxlength="14" placeholder="AG XXXX XXXX"></label>
+      <button class="btn btn-hell" type="submit">Karte suchen</button>
+    </form>
+    <div id="mScan"></div>
+  </section>
+
+  <!-- Kunde -->
+  <section id="vKunde" class="hide">
+    <div class="kunde">
+      <div class="name" id="kName"></div>
+      <div class="nr" id="kNr"></div>
+      <div class="stamps" id="kStamps"></div>
+      <div class="zahl"><span id="kStempel">0</span> von <span id="kZiel">10</span> Stempeln · <span id="kPraemien"></span></div>
+    </div>
+    <button class="btn btn-rot btn-plus" id="bPlus">+1 Stempel</button>
+    <button class="btn btn-gruen btn-plus hide" id="bEinloesen">🎁 Prämie einlösen</button>
+    <div id="mKunde"></div>
+    <div class="zeile">
+      <button class="btn btn-hell" id="bZurueck">Stempel zurücknehmen</button>
+    </div>
+    <button class="btn btn-dunkel" style="margin-top:10px;border:1px solid #333" id="bWeiter">Nächster Kunde</button>
+  </section>
+
+  <div id="vLaden" class="hide" style="text-align:center;padding:60px 0"><span class="lade"></span></div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/jsQR.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const ansichten = ['vBald', 'vPin', 'vScan', 'vKunde', 'vLaden'];
+  const zeige = v => { ansichten.forEach(a => $(a).classList.toggle('hide', a !== v)); $('bAbmelden').classList.toggle('hide', !['vScan', 'vKunde'].includes(v)); };
+  $('markTop').innerHTML = Aras.MARK;
+
+  let pin = Aras.speicher('arasTresenPin') || '';
+  let karte = null, stream = null, scanAktiv = false, beschaeftigt = false;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+  function meldung(el, text, art) { el.innerHTML = ''; if (!text) return; const d = document.createElement('div'); d.className = 'meldung ' + art; d.textContent = text; el.appendChild(d); }
+
+  function zeichnen(k) {
+    karte = k;
+    $('kName').textContent = k.name;
+    $('kNr').textContent = Aras.codeSchoen(k.code);
+    $('kStempel').textContent = k.stempel;
+    $('kZiel').textContent = k.ziel;
+    $('kPraemien').textContent = k.praemien + (k.praemien === 1 ? ' Prämie' : ' Prämien') + ' bisher';
+    Aras.stempelBauen($('kStamps'), k.stempel, k.ziel);
+    const voll = k.stempel >= k.ziel;
+    $('bPlus').classList.toggle('hide', voll);
+    $('bEinloesen').classList.toggle('hide', !voll);
+    $('bZurueck').disabled = k.stempel <= 0;
+  }
+
+  /* ---- PIN ---- */
+  $('fPin').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const p = $('iPin').value.trim();
+    $('bPin').disabled = true; $('bPin').innerHTML = '<span class="lade"></span>';
+    const r = await Aras.api({ aktion: 'pin', pin: p });
+    $('bPin').disabled = false; $('bPin').textContent = 'Anmelden';
+    if (!r.ok) return meldung($('mPin'), r.fehler, 'fehler');
+    pin = p; Aras.speicher('arasTresenPin', p); $('iPin').value = '';
+    meldung($('mPin'), '', '');
+    zurScan();
+  });
+  $('bAbmelden').onclick = () => { kameraStopp(); pin = ''; Aras.speicher('arasTresenPin', null); zeige('vPin'); };
+
+  /* ---- Kamera ---- */
+  async function kameraStart() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    } catch (e) {
+      meldung($('mScan'), 'Kamera nicht verfügbar. Bitte Kamera-Zugriff erlauben oder die Kartennummer eintippen.', 'fehler');
+      return;
+    }
+    const v = $('video');
+    v.srcObject = stream; await v.play();
+    $('startBox').classList.add('hide'); $('rahmen').classList.remove('hide'); $('hinweis').classList.remove('hide');
+    scanAktiv = true; requestAnimationFrame(scannen);
+  }
+  function kameraStopp() {
+    scanAktiv = false;
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null;
+    $('startBox').classList.remove('hide'); $('rahmen').classList.add('hide'); $('hinweis').classList.add('hide');
+  }
+  function scannen() {
+    if (!scanAktiv) return;
+    const v = $('video');
+    if (v.readyState === v.HAVE_ENOUGH_DATA && !beschaeftigt) {
+      const w = 480, h = Math.round(480 * v.videoHeight / v.videoWidth);
+      canvas.width = w; canvas.height = h;
+      ctx.drawImage(v, 0, 0, w, h);
+      const qr = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+      if (qr && /ARAS:|K=/i.test(qr.data)) {
+        if (navigator.vibrate) navigator.vibrate(60);
+        kameraStopp();
+        oeffnen(Aras.codeSauber(qr.data));
+        return;
+      }
+    }
+    requestAnimationFrame(scannen);
+  }
+  $('bKamera').onclick = kameraStart;
+
+  /* ---- Karte ---- */
+  async function oeffnen(code) {
+    if (!code) return;
+    zeige('vLaden');
+    const r = await Aras.api({ aktion: 'abrufen', code });
+    if (!r.ok) { zeige('vScan'); return meldung($('mScan'), r.fehler, 'fehler'); }
+    meldung($('mKunde'), '', '');
+    zeichnen(r.karte);
+    zeige('vKunde');
+  }
+  $('fCode').addEventListener('submit', ev => { ev.preventDefault(); oeffnen(Aras.codeSauber($('iCode').value)); $('iCode').value = ''; });
+
+  async function aktion(name, knopf, erfolg) {
+    if (beschaeftigt || !karte) return;
+    beschaeftigt = true;
+    const alt = knopf.innerHTML;
+    knopf.disabled = true; knopf.innerHTML = '<span class="lade"></span>';
+    const r = await Aras.api({ aktion: name, code: karte.code, pin });
+    knopf.disabled = false; knopf.innerHTML = alt;
+    beschaeftigt = false;
+    if (r.karte) zeichnen(r.karte);
+    if (!r.ok) {
+      if (/PIN/.test(r.fehler || '')) { pin = ''; Aras.speicher('arasTresenPin', null); zeige('vPin'); return meldung($('mPin'), r.fehler, 'fehler'); }
+      return meldung($('mKunde'), r.fehler, 'fehler');
+    }
+    meldung($('mKunde'), erfolg(r.karte), 'ok');
+    if (name === 'stempeln') { const st = $('kStamps').children[r.karte.stempel - 1]; if (st) st.classList.add('neu'); }
+    if (name === 'einloesen') Aras.konfetti();
+  }
+  $('bPlus').onclick = () => aktion('stempeln', $('bPlus'), k => k.stempel >= k.ziel ? '✓ Stempel gegeben. Karte ist jetzt voll!' : '✓ Stempel gegeben. ' + k.stempel + ' von ' + k.ziel + '.');
+  $('bEinloesen').onclick = () => aktion('einloesen', $('bEinloesen'), () => '✓ Prämie eingelöst. Die Karte startet wieder bei 0.');
+  $('bZurueck').onclick = () => aktion('zuruecknehmen', $('bZurueck'), k => 'Letzter Stempel zurückgenommen. Jetzt ' + k.stempel + ' von ' + k.ziel + '.');
+  function zurScan() { karte = null; meldung($('mScan'), '', ''); zeige('vScan'); }
+  $('bWeiter').onclick = () => { zurScan(); kameraStart(); };
+
+  if (!window.ARAS_API) zeige('vBald');
+  else if (pin) zurScan();
+  else zeige('vPin');
+}
+</script>
+</body>
+</html>
