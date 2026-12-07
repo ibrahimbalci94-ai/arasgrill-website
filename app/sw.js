@@ -1,6 +1,6 @@
 /* Aras Grill App – Offline-Speicher.
    Bei jeder Änderung an der App: VERSION um 1 erhöhen, dann holen sich alle Handys die neue Fassung. */
-var VERSION = 'aras-app-v1';
+var VERSION = 'aras-app-v2';
 var GRUND = [
   '/app/', '/app/index.html', '/app/manifest.webmanifest', '/app/logo.svg',
   '/app/icons/icon-180.png', '/app/icons/icon-192.png', '/app/icons/icon-512.png',
