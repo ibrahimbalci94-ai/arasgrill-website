@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meine Aras Grill Karte</title>
+<title>Mein Kundenkonto – Aras Grill</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#E4251E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Aras Karte">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-192.png">
 <link rel="stylesheet" href="../js/app.css">
@@ -17,7 +17,8 @@
 <body>
 <div class="app">
   <div class="top">
-    <a class="brand" href="../"><span id="markTop"></span>Aras Grill <small>Treuekarte</small></a>
+    <a class="brand" href="../"><span class="m"></span>Aras Grill <small>Treuekarte</small></a>
+    <button class="link-btn hide" id="bKonto" type="button">Mein Konto</button>
   </div>
 
   <!-- Noch nicht eingerichtet -->
@@ -27,27 +28,77 @@
     <a class="btn btn-rot" style="margin-top:24px" href="../">Zur Treuekarten-Seite</a>
   </section>
 
-  <!-- Neue Karte -->
-  <section id="vNeu" class="hide">
-    <h1>Deine Stempelkarte</h1>
-    <p class="sub">Vornamen eintragen, fertig. Keine App, kein Passwort, keine E-Mail.</p>
-    <form id="fNeu">
-      <label class="field">Dein Vorname oder Spitzname<input id="iName" maxlength="24" autocomplete="given-name" placeholder="z. B. Ayşe" required></label>
-      <button class="btn btn-rot" id="bNeu" type="submit">Karte erstellen</button>
+  <!-- Anmelden -->
+  <section id="vLogin" class="hide">
+    <h1>Anmelden</h1>
+    <p class="sub">Mit deinem Kundenkonto siehst du deine Stempel und deine Karte.</p>
+    <div id="mLogin"></div>
+    <form id="fLogin" novalidate>
+      <label class="field">E-Mail<input id="lEmail" type="email" autocomplete="email" inputmode="email" required></label>
+      <label class="field">Passwort<span class="pw"><input id="lPw" type="password" autocomplete="current-password" required><button type="button" class="zeigen-pw">Zeigen</button></span></label>
+      <button class="btn btn-rot" id="bLogin" type="submit">Anmelden</button>
     </form>
-    <div id="mNeu"></div>
-    <p class="klein">Mit dem Erstellen gelten unsere <a href="../datenschutz/">Datenschutzhinweise</a>.</p>
-    <p class="klein"><button class="link-btn" id="bHabeNr" type="button">Ich habe schon eine Karte (Kartennummer eingeben)</button></p>
-    <form id="fNr" class="hide">
-      <label class="field">Kartennummer<input id="iNr" maxlength="14" autocapitalize="characters" autocomplete="off" placeholder="AG XXXX XXXX"></label>
-      <button class="btn btn-dunkel" type="submit">Karte öffnen</button>
+    <p class="klein"><button class="link-btn" type="button" data-geh="vVergessen">Passwort vergessen?</button></p>
+    <div class="trenn">Neu hier?</div>
+    <button class="btn btn-rand" type="button" data-geh="vRegister">Kostenloses Kundenkonto erstellen</button>
+  </section>
+
+  <!-- Registrieren -->
+  <section id="vRegister" class="hide">
+    <button class="zurueck" type="button" data-geh="vLogin">← Zurück</button>
+    <h1>Kundenkonto erstellen</h1>
+    <p class="sub">Kostenlos. Danach sammelst du bei jedem Besuch Stempel.</p>
+    <form id="fRegister" novalidate>
+      <div class="zwei">
+        <label class="field">Vorname<input id="rVorname" autocomplete="given-name" maxlength="40" required></label>
+        <label class="field">Nachname<input id="rNachname" autocomplete="family-name" maxlength="60" required></label>
+      </div>
+      <label class="field">Telefon <span class="opt">(freiwillig)</span><input id="rTelefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></label>
+      <label class="field">E-Mail<input id="rEmail" type="email" autocomplete="email" inputmode="email" required></label>
+      <label class="field">Passwort <span class="opt">(mind. 10 Zeichen, Buchstaben und Zahlen)</span><span class="pw"><input id="rPw" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="zeigen-pw">Zeigen</button></span></label>
+      <label class="zustimmung"><input type="checkbox" id="rAgb" required><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a href="../teilnahmebedingungen/" target="_blank" rel="noopener">Teilnahmebedingungen</a>. Die <a href="/datenschutz/#treuekarte" target="_blank" rel="noopener">Datenschutzhinweise</a> habe ich gelesen.</span></label>
+      <button class="btn btn-rot" id="bRegister" type="submit">Konto erstellen</button>
+      <p class="pflicht">Wir schicken dir keine Werbung. Deine Daten nutzen wir nur für die Treuekarte.</p>
     </form>
+    <div id="mRegister"></div>
+  </section>
+
+  <!-- E-Mail bestätigen -->
+  <section id="vBestaetigen" class="hide">
+    <h1>Fast geschafft!</h1>
+    <p class="sub">Wir haben dir eine E-Mail an <b id="bMail"></b> geschickt. Tippe auf den Link darin, um dein Konto zu bestätigen. Schau auch im Spam-Ordner nach.</p>
+    <button class="btn btn-rand" style="margin-top:22px" id="bNochmal" type="button">E-Mail nochmal schicken</button>
+    <div id="mBestaetigen"></div>
+    <p class="klein"><button class="link-btn" type="button" data-geh="vLogin">Zur Anmeldung</button></p>
+  </section>
+
+  <!-- Passwort vergessen -->
+  <section id="vVergessen" class="hide">
+    <button class="zurueck" type="button" data-geh="vLogin">← Zurück</button>
+    <h1>Passwort vergessen?</h1>
+    <p class="sub">Gib deine E-Mail ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.</p>
+    <form id="fVergessen" novalidate>
+      <label class="field">E-Mail<input id="vEmail" type="email" autocomplete="email" inputmode="email" required></label>
+      <button class="btn btn-rot" id="bVergessen" type="submit">Link schicken</button>
+    </form>
+    <div id="mVergessen"></div>
+  </section>
+
+  <!-- Neues Passwort -->
+  <section id="vNeuesPw" class="hide">
+    <h1>Neues Passwort</h1>
+    <p class="sub">Leg jetzt dein neues Passwort fest.</p>
+    <form id="fNeuesPw" novalidate>
+      <label class="field">Neues Passwort <span class="opt">(mind. 10 Zeichen)</span><span class="pw"><input id="nPw" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="zeigen-pw">Zeigen</button></span></label>
+      <button class="btn btn-rot" id="bNeuesPw" type="submit">Passwort speichern</button>
+    </form>
+    <div id="mNeuesPw"></div>
   </section>
 
   <!-- Karte -->
   <section id="vKarte" class="hide">
     <div class="pass">
-      <div class="pass-head"><span class="brand"><span id="markPass"></span>Aras Grill</span><small>Treuekarte</small></div>
+      <div class="pass-head"><span class="brand"><span class="m"></span>Aras Grill</span><small>Treuekarte</small></div>
       <div class="lbl">Karteninhaber</div>
       <div class="val" id="kName"></div>
       <div class="lbl">Stempel</div>
@@ -60,125 +111,283 @@
       </div>
     </div>
     <div id="kVoll" class="meldung ok hide">🎉 Deine Karte ist voll! Zeig sie beim nächsten Besuch am Tresen und hol dir deine Prämie.</div>
+    <p class="klein" id="kPraemien"></p>
     <div class="card" id="kHome">
       <h2>Tipp: Karte aufs Handy legen</h2>
       <p id="kHomeText">Tippe in Safari unten auf das Teilen-Symbol und dann auf <b>„Zum Home-Bildschirm“</b>. Dann ist deine Karte immer mit einem Tipp da.</p>
     </div>
+    <button class="btn btn-rand" style="margin-top:16px" type="button" data-geh="vKontoSeite">Mein Konto</button>
+  </section>
+
+  <!-- Konto -->
+  <section id="vKontoSeite" class="hide">
+    <button class="zurueck" type="button" data-geh="vKarte">← Zur Karte</button>
+    <h1>Mein Konto</h1>
     <div class="card">
-      <h2>Deine Kartennummer</h2>
-      <p>Schreib sie dir auf oder mach ein Bildschirmfoto. Damit holst du die Karte auch auf ein neues Handy.</p>
-      <p style="margin-top:6px"><b id="kPraemien"></b></p>
+      <div class="konto-zeile"><span>E-Mail</span><b id="pEmail"></b></div>
+      <div class="konto-zeile"><span>Kartennummer</span><b id="pNr"></b></div>
+      <div class="konto-zeile"><span>Dabei seit</span><b id="pSeit"></b></div>
     </div>
-    <p class="klein"><button class="link-btn" id="bAndere" type="button">Andere Karte öffnen</button></p>
+    <form id="fProfil" class="card" novalidate>
+      <h2>Meine Daten</h2>
+      <div class="zwei">
+        <label class="field">Vorname<input id="pVorname" autocomplete="given-name" maxlength="40" required></label>
+        <label class="field">Nachname<input id="pNachname" autocomplete="family-name" maxlength="60" required></label>
+      </div>
+      <label class="field">Telefon <span class="opt">(freiwillig)</span><input id="pTelefon" type="tel" autocomplete="tel" maxlength="30"></label>
+      <button class="btn btn-dunkel" id="bProfil" type="submit">Speichern</button>
+      <div id="mProfil"></div>
+    </form>
+    <form id="fPwAendern" class="card" novalidate>
+      <h2>Passwort ändern</h2>
+      <label class="field">Neues Passwort <span class="opt">(mind. 10 Zeichen)</span><span class="pw"><input id="aPw" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="zeigen-pw">Zeigen</button></span></label>
+      <button class="btn btn-dunkel" id="bPwAendern" type="submit">Passwort ändern</button>
+      <div id="mPwAendern"></div>
+    </form>
+    <div class="card">
+      <h2>Datenschutz</h2>
+      <p>Du kannst jederzeit alle deine Daten herunterladen oder dein Konto komplett löschen. Die E-Mail-Adresse ändern wir auf Wunsch im Laden oder per E-Mail.</p>
+      <div class="knopfleiste">
+        <button class="btn btn-rand" id="bExport" type="button">Meine Daten herunterladen</button>
+        <button class="btn btn-gefahr" id="bLoeschen" type="button">Konto löschen</button>
+      </div>
+      <div id="loeschBox" class="hide">
+        <div class="meldung fehler">Wirklich löschen? Deine Karte, alle Stempel und Prämien sind dann weg. Das kann man nicht rückgängig machen.</div>
+        <div class="zeile"><button class="btn btn-rand" id="bLoeschenNein" type="button">Abbrechen</button><button class="btn btn-rot" id="bLoeschenJa" type="button">Ja, löschen</button></div>
+      </div>
+      <div id="mDaten"></div>
+    </div>
+    <button class="btn btn-rand" style="margin-top:16px" id="bAbmelden" type="button">Abmelden</button>
+    <p class="klein"><a href="/datenschutz/#treuekarte">Datenschutzhinweise</a> · <a href="../teilnahmebedingungen/">Teilnahmebedingungen</a> · <a href="/#impressum">Impressum</a></p>
   </section>
 
   <div id="vLaden" style="text-align:center;padding:60px 0"><span class="lade dunkel"></span></div>
 </div>
 
 <script src="../js/config.js"></script>
+<script src="../js/supabase.min.js"></script>
 <script src="../js/app.js"></script>
 <script src="../js/qrcode.min.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
-  const ansichten = ['vBald', 'vNeu', 'vKarte', 'vLaden'];
-  const zeige = v => ansichten.forEach(a => $(a).classList.toggle('hide', a !== v));
-  $('markTop').innerHTML = Aras.MARK;
-  $('markPass').innerHTML = Aras.MARK;
+  const ANSICHTEN = ['vBald', 'vLogin', 'vRegister', 'vBestaetigen', 'vVergessen', 'vNeuesPw', 'vKarte', 'vKontoSeite', 'vLaden'];
+  let konto = null, timer = null, wiederherstellen = false;
+  const zeige = v => {
+    ANSICHTEN.forEach(a => $(a).classList.toggle('hide', a !== v));
+    $('bKonto').classList.toggle('hide', v !== 'vKarte');
+    if (v !== 'vLaden') scrollTo(0, 0);
+    if (v === 'vKarte') abfragen(); else clearInterval(timer);
+  };
+  document.querySelectorAll('.m').forEach(e => e.innerHTML = Aras.MARK);
+  document.querySelectorAll('[data-geh]').forEach(b => b.addEventListener('click', () => {
+    const ziel = b.dataset.geh;
+    if (ziel === 'vKontoSeite') profilFuellen();
+    zeige(ziel);
+  }));
+  $('bKonto').onclick = () => { profilFuellen(); zeige('vKontoSeite'); };
+  document.querySelectorAll('.zeigen-pw').forEach(b => b.addEventListener('click', () => {
+    const i = b.previousElementSibling; const an = i.type === 'password';
+    i.type = an ? 'text' : 'password'; b.textContent = an ? 'Verbergen' : 'Zeigen';
+  }));
 
-  let karte = null, timer = null;
+  const sb = Aras.sb();
+  const pwOk = p => p.length >= 10 && /[A-Za-zÄÖÜäöüß]/.test(p) && /\d/.test(p);
+  const mailOk = m => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
 
-  function meldung(el, text, art) { el.innerHTML = ''; if (!text) return; const d = document.createElement('div'); d.className = 'meldung ' + art; d.textContent = text; el.appendChild(d); }
-
+  /* ---------- Karte ---------- */
   function qrZeichnen(code) {
     const qr = qrcode(0, 'M');
     qr.addData('ARAS:' + code);
     qr.make();
     $('kQr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
   }
-
   function zeichnen(k, vorher) {
-    $('kName').textContent = k.name;
+    $('kName').textContent = k.vorname + ' ' + k.nachname;
     $('kStempel').textContent = k.stempel;
     $('kZiel').textContent = k.ziel;
     $('kNr').textContent = Aras.codeSchoen(k.code);
     $('kPraemien').textContent = k.praemien > 0 ? 'Schon ' + k.praemien + (k.praemien === 1 ? ' Prämie' : ' Prämien') + ' eingelöst. Danke!' : '';
     Aras.stempelBauen($('kStamps'), k.stempel, k.ziel, vorher ? vorher.stempel : undefined);
     $('kVoll').classList.toggle('hide', k.stempel < k.ziel);
+    if (!vorher || vorher.code !== k.code) qrZeichnen(k.code);
     if (vorher) {
       if (k.stempel > vorher.stempel) {
         Aras.toast(k.stempel >= k.ziel ? '🎉 Karte voll! Prämie freigeschaltet' : '+1 Stempel! Danke für deinen Besuch');
         if (k.stempel >= k.ziel) Aras.konfetti();
         if (navigator.vibrate) navigator.vibrate(80);
-      } else if (k.praemien > vorher.praemien) {
-        Aras.toast('Prämie eingelöst. Guten Appetit!');
-      }
+      } else if (k.praemien > vorher.praemien) Aras.toast('Prämie eingelöst. Guten Appetit!');
     }
   }
-
-  async function laden(code, still) {
-    const r = await Aras.api({ aktion: 'abrufen', code });
-    if (!r.ok) {
-      if (!still) { Aras.speicher('arasKarte', null); zeige('vNeu'); meldung($('mNeu'), r.fehler || 'Karte nicht gefunden.', 'fehler'); }
-      return;
+  async function kontoLaden(still) {
+    const r = await Aras.rpc('mein_konto');
+    if (r.fehler) { if (!still) { Aras.meldung($('mLogin'), r.fehler, 'fehler'); zeige('vLogin'); } return false; }
+    if (!r.daten) {
+      if (!still) { await sb.auth.signOut({ scope: 'local' }); Aras.meldung($('mLogin'), 'Zu diesem Login gibt es keine Kundenkarte.', 'fehler'); zeige('vLogin'); }
+      return false;
     }
-    const vorher = karte;
-    karte = r.karte;
-    Aras.speicher('arasKarte', karte.code);
-    const url = new URL(location.href);
-    if (url.searchParams.get('k') !== karte.code) { url.searchParams.set('k', karte.code); history.replaceState(null, '', url); }
-    if (!vorher) { qrZeichnen(karte.code); zeige('vKarte'); }
-    zeichnen(karte, vorher);
+    const vorher = konto;
+    konto = r.daten;
+    zeichnen(konto, vorher);
+    return true;
   }
-
   function abfragen() {
     clearInterval(timer);
-    timer = setInterval(() => { if (karte && !document.hidden) laden(karte.code, true); }, 8000);
+    timer = setInterval(() => { if (konto && !document.hidden) kontoLaden(true); }, 8000);
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && karte) laden(karte.code, true); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && konto) kontoLaden(true); });
 
-  $('fNeu').addEventListener('submit', async ev => {
+  /* ---------- Anmelden ---------- */
+  $('fLogin').addEventListener('submit', async ev => {
     ev.preventDefault();
-    const name = $('iName').value.trim();
-    if (!name) return;
-    $('bNeu').disabled = true;
-    $('bNeu').innerHTML = '<span class="lade"></span>';
-    const r = await Aras.api({ aktion: 'erstellen', name });
-    $('bNeu').disabled = false;
-    $('bNeu').textContent = 'Karte erstellen';
-    if (!r.ok) return meldung($('mNeu'), r.fehler, 'fehler');
-    karte = null;
-    await laden(r.karte.code);
-    Aras.toast('Willkommen, ' + r.karte.name + '! Deine Karte ist fertig.');
-    abfragen();
+    const email = $('lEmail').value.trim(), pw = $('lPw').value;
+    if (!mailOk(email) || !pw) return Aras.meldung($('mLogin'), 'Bitte E-Mail und Passwort eingeben.', 'fehler');
+    await Aras.laedt($('bLogin'), async () => {
+      const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+      if (error) return Aras.meldung($('mLogin'), Aras.fehlerText(error), 'fehler');
+      $('lPw').value = ''; Aras.meldung($('mLogin'), '', '');
+      if (await kontoLaden()) zeige('vKarte');
+    });
   });
 
-  $('bHabeNr').onclick = () => { $('fNr').classList.toggle('hide'); $('iNr').focus(); };
-  $('fNr').addEventListener('submit', async ev => {
+  /* ---------- Registrieren ---------- */
+  $('fRegister').addEventListener('submit', async ev => {
     ev.preventDefault();
-    const code = Aras.codeSauber($('iNr').value);
-    if (!code) return;
-    zeige('vLaden');
-    karte = null;
-    await laden(code);
-    abfragen();
+    const d = { vorname: $('rVorname').value.trim(), nachname: $('rNachname').value.trim(), telefon: $('rTelefon').value.trim(), email: $('rEmail').value.trim(), pw: $('rPw').value };
+    const m = $('mRegister');
+    if (!d.vorname || !d.nachname) return Aras.meldung(m, 'Bitte Vor- und Nachnamen eingeben.', 'fehler');
+    if (d.telefon && !/^[+\d][\d\s\/()-]{4,}$/.test(d.telefon)) return Aras.meldung(m, 'Die Telefonnummer sieht nicht richtig aus. Du kannst das Feld auch leer lassen.', 'fehler');
+    if (!mailOk(d.email)) return Aras.meldung(m, 'Bitte eine gültige E-Mail-Adresse eingeben.', 'fehler');
+    if (!pwOk(d.pw)) return Aras.meldung(m, 'Das Passwort braucht mindestens 10 Zeichen, mit Buchstaben und Zahlen.', 'fehler');
+    if (!$('rAgb').checked) return Aras.meldung(m, 'Bitte bestätige die Teilnahmebedingungen.', 'fehler');
+    await Aras.laedt($('bRegister'), async () => {
+      const { data, error } = await sb.auth.signUp({
+        email: d.email, password: d.pw,
+        options: {
+          emailRedirectTo: location.origin + '/kunden/karte/',
+          data: { vorname: d.vorname, nachname: d.nachname, telefon: d.telefon, bedingungen_version: Aras.BEDINGUNGEN_VERSION }
+        }
+      });
+      if (error) return Aras.meldung(m, Aras.fehlerText(error), 'fehler');
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        return Aras.meldung(m, 'Mit dieser E-Mail gibt es schon ein Konto. Bitte melde dich an.', 'fehler');
+      }
+      Aras.meldung(m, '', '');
+      $('rPw').value = '';
+      if (data.session) { if (await kontoLaden()) { zeige('vKarte'); Aras.toast('Willkommen, ' + d.vorname + '! Deine Karte ist fertig.'); } return; }
+      $('bMail').textContent = d.email;
+      zeige('vBestaetigen');
+    });
   });
-  $('bAndere').onclick = () => {
-    karte = null; clearInterval(timer);
-    Aras.speicher('arasKarte', null);
-    history.replaceState(null, '', location.pathname);
-    $('fNr').classList.remove('hide');
-    zeige('vNeu');
-  };
+  $('bNochmal').onclick = () => Aras.laedt($('bNochmal'), async () => {
+    const { error } = await sb.auth.resend({ type: 'signup', email: $('bMail').textContent, options: { emailRedirectTo: location.origin + '/kunden/karte/' } });
+    Aras.meldung($('mBestaetigen'), error ? Aras.fehlerText(error) : 'Wir haben die E-Mail nochmal geschickt.', error ? 'fehler' : 'ok');
+  });
 
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  /* ---------- Passwort vergessen / neu ---------- */
+  $('fVergessen').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const email = $('vEmail').value.trim();
+    if (!mailOk(email)) return Aras.meldung($('mVergessen'), 'Bitte eine gültige E-Mail-Adresse eingeben.', 'fehler');
+    await Aras.laedt($('bVergessen'), async () => {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/kunden/karte/' });
+      // Immer dieselbe Antwort, damit niemand herausfinden kann, wer ein Konto hat
+      if (error && /rate|after|too many/i.test(error.message)) return Aras.meldung($('mVergessen'), Aras.fehlerText(error), 'fehler');
+      Aras.meldung($('mVergessen'), 'Wenn es ein Konto mit dieser E-Mail gibt, haben wir dir einen Link geschickt. Schau in dein Postfach.', 'ok');
+    });
+  });
+  $('fNeuesPw').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const pw = $('nPw').value;
+    if (!pwOk(pw)) return Aras.meldung($('mNeuesPw'), 'Mindestens 10 Zeichen, mit Buchstaben und Zahlen.', 'fehler');
+    await Aras.laedt($('bNeuesPw'), async () => {
+      const { error } = await sb.auth.updateUser({ password: pw });
+      if (error) return Aras.meldung($('mNeuesPw'), Aras.fehlerText(error), 'fehler');
+      wiederherstellen = false; $('nPw').value = '';
+      Aras.toast('Neues Passwort gespeichert.');
+      if (await kontoLaden()) zeige('vKarte');
+    });
+  });
+
+  /* ---------- Konto ---------- */
+  function profilFuellen() {
+    if (!konto) return;
+    $('pEmail').textContent = konto.email || '';
+    $('pNr').textContent = Aras.codeSchoen(konto.code);
+    $('pSeit').textContent = new Date(konto.erstellt_am).toLocaleDateString('de-DE');
+    $('pVorname').value = konto.vorname; $('pNachname').value = konto.nachname; $('pTelefon').value = konto.telefon || '';
+    ['mProfil', 'mPwAendern', 'mDaten'].forEach(i => Aras.meldung($(i), '', ''));
+    $('loeschBox').classList.add('hide'); $('bLoeschen').classList.remove('hide');
+  }
+  $('fProfil').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const v = $('pVorname').value.trim(), n = $('pNachname').value.trim(), t = $('pTelefon').value.trim();
+    if (!v || !n) return Aras.meldung($('mProfil'), 'Vor- und Nachname dürfen nicht leer sein.', 'fehler');
+    await Aras.laedt($('bProfil'), async () => {
+      const r = await Aras.rpc('profil_aendern', { p_vorname: v, p_nachname: n, p_telefon: t });
+      if (r.fehler) return Aras.meldung($('mProfil'), r.fehler, 'fehler');
+      const vorher = konto; konto = r.daten; zeichnen(konto, vorher);
+      Aras.meldung($('mProfil'), 'Gespeichert.', 'ok');
+    });
+  });
+  $('fPwAendern').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const pw = $('aPw').value;
+    if (!pwOk(pw)) return Aras.meldung($('mPwAendern'), 'Mindestens 10 Zeichen, mit Buchstaben und Zahlen.', 'fehler');
+    await Aras.laedt($('bPwAendern'), async () => {
+      const { error } = await sb.auth.updateUser({ password: pw });
+      if (error) return Aras.meldung($('mPwAendern'), Aras.fehlerText(error), 'fehler');
+      $('aPw').value = '';
+      Aras.meldung($('mPwAendern'), 'Passwort geändert.', 'ok');
+    });
+  });
+  $('bExport').onclick = () => Aras.laedt($('bExport'), async () => {
+    const r = await Aras.rpc('meine_daten');
+    if (r.fehler) return Aras.meldung($('mDaten'), r.fehler, 'fehler');
+    const blob = new Blob([JSON.stringify(r.daten, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'aras-grill-meine-daten.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    Aras.meldung($('mDaten'), 'Deine Daten wurden heruntergeladen.', 'ok');
+  });
+  $('bLoeschen').onclick = () => { $('loeschBox').classList.remove('hide'); $('bLoeschen').classList.add('hide'); };
+  $('bLoeschenNein').onclick = () => { $('loeschBox').classList.add('hide'); $('bLoeschen').classList.remove('hide'); };
+  $('bLoeschenJa').onclick = () => Aras.laedt($('bLoeschenJa'), async () => {
+    const r = await Aras.rpc('konto_loeschen');
+    if (r.fehler) return Aras.meldung($('mDaten'), r.fehler, 'fehler');
+    konto = null;
+    await sb.auth.signOut({ scope: 'local' });
+    Aras.meldung($('mLogin'), 'Dein Konto und alle Daten wurden gelöscht.', 'ok');
+    zeige('vLogin');
+  });
+  $('bAbmelden').onclick = async () => { konto = null; await sb.auth.signOut({ scope: 'local' }); Aras.meldung($('mLogin'), 'Du bist abgemeldet.', 'info'); zeige('vLogin'); };
+
+  /* ---------- Home-Bildschirm-Tipp ---------- */
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone || window.self !== window.top;
   if (standalone) $('kHome').classList.add('hide');
   else if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) $('kHomeText').innerHTML = 'Tippe im Browser oben rechts auf das Menü (⋮) und dann auf <b>„Zum Startbildschirm hinzufügen“</b>. Dann ist deine Karte immer mit einem Tipp da.';
 
+  /* ---------- Start ---------- */
   (async () => {
-    if (!window.ARAS_API) return zeige('vBald');
-    const code = Aras.codeSauber(new URLSearchParams(location.search).get('k') || Aras.speicher('arasKarte') || '');
-    if (code) { await laden(code); abfragen(); } else zeige('vNeu');
+    if (!sb) return zeige('vBald');
+    const hash = location.hash;
+    if (/error_code=otp_expired|error=access_denied/.test(hash)) {
+      Aras.meldung($('mLogin'), 'Der Link ist abgelaufen oder wurde schon benutzt. Bitte melde dich an oder fordere einen neuen Link an.', 'fehler');
+    }
+    if (/type=recovery/.test(hash)) wiederherstellen = true;
+    sb.auth.onAuthStateChange(ereignis => {
+      if (ereignis === 'PASSWORD_RECOVERY') { wiederherstellen = true; zeige('vNeuesPw'); }
+    });
+    const { data } = await sb.auth.getSession();
+    if (hash && /access_token|error/.test(hash)) history.replaceState(null, '', location.pathname);
+    if (wiederherstellen && data.session) return zeige('vNeuesPw');
+    if (data.session) {
+      if (await kontoLaden()) {
+        zeige('vKarte');
+        if (/type=signup/.test(hash)) Aras.toast('E-Mail bestätigt. Willkommen!');
+      }
+    } else zeige('vLogin');
   })();
 }
 </script>

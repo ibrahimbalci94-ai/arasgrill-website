@@ -69,3 +69,29 @@ p.sub{color:var(--grau-600);font-size:17px}
 .confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Formulare Konto */
+form .field{margin:14px 0 0}
+.field .opt{font-weight:500;color:var(--grau-600)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:380px){.zwei{grid-template-columns:1fr}}
+.pw{position:relative}
+.pw input{padding-right:84px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--grau-100);border:0;border-radius:10px;font:600 14px Outfit,sans-serif;padding:8px 10px;cursor:pointer;color:var(--anthrazit)}
+.zustimmung{display:flex;gap:12px;align-items:flex-start;margin:18px 0 18px;font-size:15px;line-height:1.45;cursor:pointer}
+.zustimmung input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:var(--rot)}
+.zustimmung a{font-weight:600}
+form .btn{margin-top:18px}
+.trenn{display:flex;align-items:center;gap:12px;color:var(--grau-400);font-size:14px;margin:22px 0 4px}
+.trenn::before,.trenn::after{content:"";flex:1;height:1px;background:var(--grau-200)}
+.btn-rand{background:transparent;color:var(--anthrazit);border:1.5px solid var(--grau-200)}
+.btn-gefahr{background:#fff;color:#b3160f;border:1.5px solid #f1c3c0}
+.konto-zeile{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--grau-100);font-size:16px}
+.konto-zeile:last-child{border:0}
+.konto-zeile span{color:var(--grau-600)}
+.konto-zeile b{text-align:right;overflow-wrap:anywhere}
+.knopfleiste{display:grid;gap:10px;margin-top:16px}
+.kopf-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.kopf-zeile h1{margin:0}
+.zurueck{background:none;border:0;font:600 16px Outfit,sans-serif;color:var(--grau-600);cursor:pointer;padding:8px 0;display:inline-flex;gap:6px;align-items:center}
+.pflicht{font-size:13px;color:var(--grau-600);margin-top:10px}
+:focus-visible{outline:3px solid var(--rot);outline-offset:2px}
