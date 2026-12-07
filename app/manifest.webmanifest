@@ -1,0 +1,23 @@
+{
+  "name": "Aras Grill – Döner & Pizza",
+  "short_name": "Aras Grill",
+  "description": "Speisekarte, Anrufen zum Vorbestellen, Öffnungszeiten und Treuekarte von Aras Grill in Lünen.",
+  "id": "/app/",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "lang": "de",
+  "categories": ["food"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Speisekarte", "url": "/app/#karte", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Treuekarte", "url": "/app/#treue", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

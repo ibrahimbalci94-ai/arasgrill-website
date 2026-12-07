@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aras Grill</title>
+<meta name="description" content="Die Aras Grill App: Speisekarte, Anrufen zum Vorbestellen, Öffnungszeiten und Treuekarte. Döner &amp; Pizza in Lünen seit 1999.">
+<meta name="theme-color" content="#141414">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aras Grill">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" href="icons/start-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/start-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="preload" href="/kunden/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/kunden/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(/kunden/fonts/outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(/kunden/fonts/outfit-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(/kunden/fonts/outfit-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:800;font-display:swap;src:url(/kunden/fonts/outfit-latin-800-normal.woff2) format('woff2')}
+:root{--rot:#E4251E;--rot-dunkel:#B91B15;--anth:#141414;--karte:#1e1e1e;--karte2:#262626;--linie:#2e2e2e;--text:#f4f1ec;--leise:#a9a49c;--gruen:#22c55e;
+  --oben:env(safe-area-inset-top,0px);--unten:env(safe-area-inset-bottom,0px);--leiste:64px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--anth);color:var(--text);font-family:Outfit,system-ui,sans-serif;font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;-webkit-user-select:none;user-select:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* Ansichten */
+.ansicht{position:fixed;inset:0 0 calc(var(--leiste) + var(--unten)) 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:var(--oben);display:none}
+.ansicht.an{display:block;animation:rein .22s ease-out}
+@keyframes rein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.innen{max-width:560px;margin:0 auto;padding:0 18px 28px}
+
+/* Untere Leiste */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(20,20,20,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--linie);padding-bottom:var(--unten)}
+.leiste nav{max-width:560px;margin:0 auto;height:var(--leiste);display:grid;grid-template-columns:repeat(4,1fr)}
+.leiste a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--leise);font-size:11.5px;font-weight:500;letter-spacing:.01em}
+.leiste svg{width:25px;height:25px}
+.leiste a.an{color:#fff}
+.leiste a.an svg{color:var(--rot)}
+
+/* Start */
+.kopf{padding:26px 0 6px;text-align:center}
+.kopf img{width:min(190px,54vw);height:auto;display:block;margin:0 auto}
+.status{margin:18px auto 0;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:500;font-size:16px}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--leise);flex:none}
+.status.offen i{background:var(--gruen);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:puls 2s infinite}
+.status.zu i{background:var(--rot)}
+@keyframes puls{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.anrufen{margin-top:22px;display:flex;align-items:center;gap:14px;background:var(--rot);color:#fff;text-decoration:none;border-radius:22px;padding:18px 20px;box-shadow:0 14px 30px -14px rgba(228,37,30,.9);transition:transform .12s}
+.anrufen:active{transform:scale(.98);background:var(--rot-dunkel)}
+.anrufen .rund{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.anrufen .rund svg{width:25px;height:25px}
+.anrufen b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.anrufen span{font-size:15px;opacity:.9}
+.hinweis{color:var(--leise);font-size:14px;text-align:center;margin-top:10px}
+.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.kachel{background:var(--karte);border:1px solid var(--linie);border-radius:20px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:112px;transition:transform .12s}
+.kachel:active{transform:scale(.97)}
+.kachel svg{width:28px;height:28px;color:var(--rot)}
+.kachel b{font-size:17px;font-weight:700}
+.kachel small{color:var(--leise);font-size:13.5px;margin-top:-8px}
+h2.titel{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h2.titel::before{content:"";width:5px;height:20px;background:var(--rot);border-radius:2px}
+.lieblinge{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+.lieblinge::-webkit-scrollbar{display:none}
+.liebling{flex:0 0 62%;max-width:240px;scroll-snap-align:start;background:var(--karte);border:1px solid var(--linie);border-radius:18px;overflow:hidden;text-decoration:none}
+.liebling img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}
+.liebling div{padding:10px 12px 12px}
+.liebling small{color:var(--leise);font-size:12.5px}
+.liebling b{display:block;font-size:16px;font-weight:700}
+.installieren{margin-top:26px;background:var(--karte);border:1px dashed #444;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.installieren img{width:46px;height:46px;border-radius:11px;flex:none}
+.installieren b{display:block;font-size:16px}
+.installieren p{color:var(--leise);font-size:14.5px;margin-top:3px}
+.installieren .teilen{display:inline-block;width:17px;height:17px;vertical-align:-3px;color:#4ea1ff}
+.installieren button{margin-top:10px;background:var(--rot);color:#fff;font-weight:700;border-radius:12px;padding:10px 16px}
+.versteckt{display:none!important}
+
+/* Speisekarte */
+.sk-kopf{position:sticky;top:calc(-1 * var(--oben));z-index:5;background:rgba(20,20,20,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-top:var(--oben);margin-top:calc(-1 * var(--oben));border-bottom:1px solid var(--linie)}
+.sk-kopf h1{font-size:26px;font-weight:800;padding:14px 18px 4px;max-width:560px;margin:0 auto;letter-spacing:-.01em}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 18px 12px;scrollbar-width:none;max-width:560px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-weight:500;font-size:14.5px;padding:7px 14px;border-radius:99px;background:var(--karte2)}
+.chips a.an{background:var(--rot)}
+#karte section{padding-top:26px;scroll-margin-top:118px}
+#karte h2{font-weight:800;font-size:24px;display:flex;align-items:center;gap:10px}
+#karte h2::before{content:"";width:5px;height:20px;background:var(--rot);border-radius:2px}
+#karte .sub{color:var(--leise);margin-top:2px;font-size:14.5px}
+#karte ul{list-style:none;margin-top:10px}
+#karte .item{display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linie)}
+#karte .item.two,#karte .colhead{grid-template-columns:28px 1fr 64px 64px}
+#karte .colhead{display:grid;gap:10px;margin-top:12px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--leise);text-align:right}
+#karte .nr{color:var(--leise);font-size:14px}
+#karte .name h3{display:inline;font-weight:500;font-size:17px;margin-right:6px}
+#karte .desc{color:var(--leise);font-size:14px;margin-top:2px}
+#karte .price{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+#karte .price.span2{grid-column:3 / span 2}
+#karte .tag{display:inline-block;vertical-align:2px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:4px}
+#karte .tag.veg{color:#7fd18b;border:1px solid #2f5a36}
+#karte .tag.top,#karte .tag.haus{background:var(--rot);color:#fff}
+.lade{display:block;margin:60px auto;width:34px;height:34px;border:3px solid #333;border-top-color:var(--rot);border-radius:50%;animation:dreh .8s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.sk-fuss{color:var(--leise);font-size:13.5px;text-align:center;margin-top:24px}
+.schwebe{position:sticky;bottom:12px;margin:18px auto 0;display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;background:var(--rot);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:13px 22px;box-shadow:0 10px 26px -8px rgba(0,0,0,.7)}
+.schwebe svg{width:19px;height:19px}
+
+/* Treuekarte */
+#v-treue{padding-top:0;background:#faf8f5}
+#v-treue iframe{display:block;width:100%;height:100%;border:0;background:#faf8f5}
+
+/* Info */
+.karte-box{background:var(--karte);border:1px solid var(--linie);border-radius:20px;padding:18px;margin-top:14px}
+.karte-box h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--leise);font-weight:700;margin-bottom:8px}
+.zeiten{width:100%;border-collapse:collapse;font-size:16px}
+.zeiten td{padding:7px 0;border-bottom:1px solid var(--linie)}
+.zeiten tr:last-child td{border-bottom:0}
+.zeiten td+td{text-align:right;font-variant-numeric:tabular-nums}
+.zeiten tr.heute td{color:#fff;font-weight:700}
+.zeiten tr.heute td:first-child::after{content:"heute";margin-left:8px;font-size:11px;background:var(--rot);color:#fff;padding:2px 7px;border-radius:99px;vertical-align:2px;font-weight:700}
+.zeiten .ruhe{color:var(--leise)}
+.knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.knopf{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;text-decoration:none;font-weight:700;font-size:15.5px;background:var(--karte2);border:1px solid var(--linie)}
+.knopf.rot{background:var(--rot);border-color:var(--rot)}
+.knopf svg{width:19px;height:19px}
+.adresse{font-size:18px;font-weight:500;line-height:1.45}
+.klein{color:var(--leise);font-size:14px;line-height:1.55}
+.klein a{color:var(--text)}
+.ueber{font-size:16px;line-height:1.55}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<main class="ansicht" id="v-start" data-ansicht="start">
+  <div class="innen">
+    <div class="kopf"><img src="logo.svg" alt="Aras Grill – Döner &amp; Pizza" width="1241" height="1148"></div>
+    <div class="status" id="status"><i></i><span>…</span></div>
+
+    <a class="anrufen" href="tel:+492306965404">
+      <span class="rund"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <span><b>Anrufen &amp; vorbestellen</b><span>02306 96 54 04</span></span>
+    </a>
+    <p class="hinweis" id="hinweis">Ruf an, bestell vor, hol dein Essen frisch und heiß ab.</p>
+
+    <div class="kacheln">
+      <a class="kachel" href="#karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><b>Speisekarte</b><small>Alle Gerichte &amp; Preise</small></a>
+      <a class="kachel" href="#treue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="7.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16.5" cy="12" r="1.6"/></svg><b>Treuekarte</b><small>Stempel sammeln</small></a>
+      <a class="kachel" id="routeKachel" href="https://maps.apple.com/?daddr=M%C3%BCnsterstra%C3%9Fe+60,+44534+L%C3%BCnen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><b>Route</b><small>Münsterstraße 60</small></a>
+      <a class="kachel" href="#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>Öffnungszeiten</b><small>Mo – Sa 12 – 21 Uhr</small></a>
+    </div>
+
+    <h2 class="titel">Beliebt bei uns</h2>
+    <div class="lieblinge">
+      <a class="liebling" href="#karte/doener"><img src="/img/doener-tasche-klein.webp" alt="" loading="lazy" width="720" height="540"><div><small>Nr. 13</small><b>Döner Tasche</b></div></a>
+      <a class="liebling" href="#karte/pizza"><img src="/img/pizza-doener-klein.webp" alt="" loading="lazy" width="720" height="540"><div><small>Steinofen</small><b>Döner-Pizza</b></div></a>
+      <a class="liebling" href="#karte/doener"><img src="/img/duerum-klein.webp" alt="" loading="lazy" width="720" height="540"><div><small>Nr. 16</small><b>Dürüm Döner</b></div></a>
+      <a class="liebling" href="#karte/lahmacun"><img src="/img/lahmacun-klein.webp" alt="" loading="lazy" width="720" height="540"><div><small>Hausgemacht</small><b>Lahmacun</b></div></a>
+      <a class="liebling" href="#karte/doener"><img src="/img/doener-box-klein.webp" alt="" loading="lazy" width="720" height="480"><div><small>Nr. 18</small><b>Döner Box</b></div></a>
+    </div>
+
+    <!-- Hinweis: App installieren (nur im Browser sichtbar) -->
+    <div class="installieren versteckt" id="installieren">
+      <img src="icons/icon-180.png" alt="">
+      <div>
+        <b>Aras Grill aufs Handy holen</b>
+        <p id="installText">Tippe unten auf <svg class="teilen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Teilen"><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> <b style="display:inline">Teilen</b> und dann auf <b style="display:inline">„Zum Home-Bildschirm“</b>. Kostenlos, ohne App Store.</p>
+        <button type="button" id="installKnopf" class="versteckt">Jetzt installieren</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- SPEISEKARTE -->
+<main class="ansicht" id="v-karte" data-ansicht="karte">
+  <div class="sk-kopf"><h1>Speisekarte</h1><div class="chips" id="chips"></div></div>
+  <div class="innen" id="karte"><span class="lade"></span></div>
+  <div class="innen">
+    <p class="sk-fuss">Alle Preise in Euro inkl. MwSt. Änderungen und Irrtümer vorbehalten.<br>Fragen zu Allergenen? Sprich uns gerne an.</p>
+    <a class="schwebe" href="tel:+492306965404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Jetzt vorbestellen</a>
+  </div>
+</main>
+
+<!-- TREUEKARTE -->
+<main class="ansicht" id="v-treue" data-ansicht="treue"></main>
+
+<!-- INFO -->
+<main class="ansicht" id="v-info" data-ansicht="info">
+  <div class="innen">
+    <div class="kopf" style="padding-bottom:0"><img src="logo.svg" alt="Aras Grill" width="1241" height="1148" style="width:min(130px,40vw)"></div>
+
+    <div class="karte-box">
+      <h3>Öffnungszeiten</h3>
+      <table class="zeiten" id="zeiten"></table>
+      <p class="klein" style="margin-top:10px">Bestellung nur telefonisch als Vorbestellung zum Abholen.</p>
+    </div>
+
+    <div class="karte-box">
+      <h3>Adresse</h3>
+      <p class="adresse">Aras Grill<br>Münsterstraße 60<br>44534 Lünen</p>
+      <div class="knoepfe">
+        <a class="knopf" id="routeKnopf" href="https://maps.apple.com/?daddr=M%C3%BCnsterstra%C3%9Fe+60,+44534+L%C3%BCnen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Route</a>
+        <a class="knopf rot" href="tel:+492306965404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
+      </div>
+    </div>
+
+    <div class="karte-box">
+      <h3>Über uns</h3>
+      <p class="ueber">Familienbetrieb, seit 1999 in Lünen. Döner mit selbstgemachtem Brot, Pizza aus dem Steinofen, Lahmacun und Pide. Alle Fleischgerichte sind halal.</p>
+    </div>
+
+    <div class="karte-box">
+      <h3>Impressum</h3>
+      <p class="klein">Aras Grill · Inhaberin: Mafire Balci<br>Münsterstraße 60, 44534 Lünen<br>Telefon: 02306 96 54 04<br>E-Mail: <a href="mailto:ibrahimbalci@gmx.de">ibrahimbalci@gmx.de</a></p>
+      <p class="klein" style="margin-top:10px"><a href="/" target="_blank" rel="noopener">arasgrill.de</a> · <a href="/kunden/datenschutz/" target="_blank" rel="noopener">Datenschutz Treuekarte</a></p>
+    </div>
+  </div>
+</main>
+
+<!-- UNTERE LEISTE -->
+<div class="leiste">
+  <nav aria-label="App-Navigation">
+    <a href="#start" data-ziel="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Start</a>
+    <a href="#karte" data-ziel="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Speisekarte</a>
+    <a href="#treue" data-ziel="treue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="7.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16.5" cy="12" r="1.6"/></svg>Treuekarte</a>
+    <a href="#info" data-ziel="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var AUF = 12, ZU = 21; // Mo–Sa 12–21 Uhr, Sonntag Ruhetag
+
+  /* ---------- Uhrzeit in Lünen (Europe/Berlin) ---------- */
+  function jetztBerlin() {
+    var t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    var w = {}; t.forEach(function (p) { w[p.type] = p.value; });
+    var tag = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(w.weekday);
+    return { tag: tag, min: (parseInt(w.hour, 10) % 24) * 60 + parseInt(w.minute, 10) };
+  }
+  function offenAm(tag) { return tag >= 1 && tag <= 6; }
+
+  function statusZeigen() {
+    var j = jetztBerlin(), el = document.getElementById('status'), txt, hin;
+    var offen = offenAm(j.tag) && j.min >= AUF * 60 && j.min < ZU * 60;
+    if (offen) {
+      var rest = ZU * 60 - j.min;
+      txt = rest <= 45 ? 'Jetzt geöffnet · schließt in ' + rest + ' Min.' : 'Jetzt geöffnet · bis 21:00 Uhr';
+      hin = 'Ruf an, bestell vor, hol dein Essen frisch und heiß ab.';
+    } else {
+      var naechster;
+      if (offenAm(j.tag) && j.min < AUF * 60) naechster = 'heute um 12:00 Uhr';
+      else {
+        var t = (j.tag + 1) % 7; if (!offenAm(t)) t = (t + 1) % 7;
+        naechster = (t === (j.tag + 1) % 7 ? 'morgen' : TAGE[t]) + ' um 12:00 Uhr';
+      }
+      txt = 'Geschlossen · öffnet ' + naechster;
+      hin = 'Du kannst ab 12:00 Uhr anrufen und vorbestellen.';
+    }
+    el.className = 'status ' + (offen ? 'offen' : 'zu');
+    el.querySelector('span').textContent = txt;
+    document.getElementById('hinweis').textContent = hin;
+    zeitenZeigen(j.tag);
+  }
+  function zeitenZeigen(heute) {
+    var reihenfolge = [1, 2, 3, 4, 5, 6, 0], html = '';
+    reihenfolge.forEach(function (t) {
+      html += '<tr' + (t === heute ? ' class="heute"' : '') + '><td>' + TAGE[t] + '</td><td' + (offenAm(t) ? '>12:00 – 21:00 Uhr' : ' class="ruhe">Ruhetag') + '</td></tr>';
+    });
+    document.getElementById('zeiten').innerHTML = html;
+  }
+  statusZeigen();
+  setInterval(statusZeigen, 30000);
+
+  /* ---------- Route: Apple Karten auf iPhone, sonst Google Maps ---------- */
+  var istIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!istIOS) {
+    var g = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Aras Grill, Münsterstraße 60, 44534 Lünen');
+    document.getElementById('routeKnopf').href = g;
+    document.getElementById('routeKachel').href = g;
+  }
+
+  /* ---------- Speisekarte aus /speisekarte/ laden (eine Quelle für alles) ---------- */
+  var karteGeladen = false;
+  function karteLaden() {
+    if (karteGeladen) return Promise.resolve();
+    return fetch('/speisekarte/').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var main = doc.querySelector('main');
+      if (!main) throw 0;
+      document.getElementById('karte').innerHTML = main.innerHTML;
+      var chips = '';
+      main.querySelectorAll('section[id]').forEach(function (s) {
+        var h = s.querySelector('h2');
+        chips += '<a href="#karte/' + s.id + '" data-sek="' + s.id + '">' + (h ? h.textContent.replace('Steinofen-', '') : s.id) + '</a>';
+      });
+      document.getElementById('chips').innerHTML = chips;
+      karteGeladen = true;
+      chipsBeobachten();
+    }).catch(function () {
+      document.getElementById('karte').innerHTML = '<p class="hinweis" style="margin-top:40px">Die Speisekarte konnte gerade nicht geladen werden. Bitte kurz mit dem Internet verbinden.</p>';
+    });
+  }
+  function chipsBeobachten() {
+    var box = document.getElementById('v-karte'), chips = document.getElementById('chips');
+    var links = [].slice.call(chips.querySelectorAll('a'));
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('an', l.getAttribute('data-sek') === e.target.id); });
+        var a = chips.querySelector('a.an');
+        if (a) chips.scrollTo({ left: a.offsetLeft - (chips.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      });
+    }, { root: box, rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('#karte section[id]').forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---------- Treuekarte (bestehende Seite /kunden/karte/ eingebettet) ---------- */
+  function treueLaden() {
+    var box = document.getElementById('v-treue');
+    if (box.firstChild) return;
+    var f = document.createElement('iframe');
+    f.src = '/kunden/karte/';
+    f.title = 'Treuekarte';
+    f.addEventListener('load', function () {
+      try { // In der App: eigene Kopfzeile und "Zum Home-Bildschirm"-Tipp der Kartenseite ausblenden
+        var d = f.contentDocument, st = d.createElement('style');
+        st.textContent = '.top,#kHome,#vBald .btn{display:none!important}.app{padding-top:calc(env(safe-area-inset-top) + 14px)!important}';
+        d.head.appendChild(st);
+      } catch (e) {}
+    });
+    box.appendChild(f);
+  }
+
+  /* ---------- Navigation zwischen den 4 Bereichen ---------- */
+  var ansichten = document.querySelectorAll('.ansicht'), tabs = document.querySelectorAll('.leiste a');
+  function zeigen() {
+    var h = (location.hash || '#start').slice(1).split('/');
+    var ziel = ['start', 'karte', 'treue', 'info'].indexOf(h[0]) > -1 ? h[0] : 'start';
+    ansichten.forEach(function (v) { v.classList.toggle('an', v.getAttribute('data-ansicht') === ziel); });
+    tabs.forEach(function (t) { t.classList.toggle('an', t.getAttribute('data-ziel') === ziel); });
+    if (ziel === 'karte') {
+      karteLaden().then(function () {
+        var box = document.getElementById('v-karte');
+        var sek = h[1] && document.getElementById(h[1]);
+        if (sek) box.scrollTop = sek.offsetTop - document.querySelector('.sk-kopf').offsetHeight + 4;
+      });
+    }
+    if (ziel === 'treue') treueLaden();
+  }
+  window.addEventListener('hashchange', zeigen);
+  zeigen();
+  // Speisekarte schon im Hintergrund vorladen, damit sie sofort da ist
+  setTimeout(karteLaden, 600);
+
+  /* ---------- "Zum Home-Bildschirm" Hinweis ---------- */
+  var installiert = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var box = document.getElementById('installieren'), knopf = document.getElementById('installKnopf'), aufforderung = null;
+  if (!installiert) {
+    if (istIOS) box.classList.remove('versteckt');
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault(); aufforderung = e;
+      document.getElementById('installText').textContent = 'Mit einem Tipp als App auf deinen Startbildschirm. Kostenlos, ohne App Store.';
+      knopf.classList.remove('versteckt'); box.classList.remove('versteckt');
+    });
+    knopf.addEventListener('click', function () {
+      if (!aufforderung) return;
+      aufforderung.prompt();
+      aufforderung.userChoice.then(function () { box.classList.add('versteckt'); aufforderung = null; });
+    });
+  }
+
+  /* ---------- Offline-Speicher ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+})();
+</script>
+</body>
+</html>
