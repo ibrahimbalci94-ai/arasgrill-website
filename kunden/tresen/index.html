@@ -34,6 +34,9 @@ p.sub,.klein{color:#aaa}
 .kunde .stamps .stamp.gift{border-color:#666}
 .zahl{font-size:20px;font-weight:700;margin-top:12px}
 .btn-plus{min-height:84px;font-size:24px;margin-top:16px}
+.wahl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+.wahl button{all:unset;text-align:center;font:800 24px/1 Outfit,sans-serif;padding:14px 0;border-radius:14px;background:#262626;color:#fff;cursor:pointer;border:2px solid transparent}
+.wahl button.an{background:#fff;color:#141414;border-color:var(--rot)}
 .btn-hell{background:#262626;color:#fff;border-color:#333}
 .meldung.info{background:#1f1f1f;border-color:#333;color:#ddd}
 /* Chef-Ansicht */
@@ -121,6 +124,7 @@ h2.abschnitt{font-size:22px;margin:30px 0 6px}
       <button class="btn btn-hell" type="submit">Karte suchen</button>
     </form>
     <div id="mScan"></div>
+    <a class="btn btn-dunkel" style="margin-top:14px;border:1px solid #333" href="../stempel/">Einfacher Stempel-Modus (große Knöpfe)</a>
   </section>
 
   <!-- Kunde -->
@@ -130,6 +134,9 @@ h2.abschnitt{font-size:22px;margin:30px 0 6px}
       <div class="nr" id="kNr"></div>
       <div class="stamps" id="kStamps"></div>
       <div class="zahl"><span id="kStempel">0</span> von <span id="kZiel">10</span> Stempeln · <span id="kPraemien"></span></div>
+    </div>
+    <div class="wahl" id="wahl" aria-label="Anzahl Stempel">
+      <button type="button" data-n="1" class="an">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" id="bWahlMehr">+</button>
     </div>
     <button class="btn btn-rot btn-plus" id="bPlus">+1 Stempel</button>
     <button class="btn btn-gruen btn-plus hide" id="bEinloesen">🎁 Prämie einlösen</button>
@@ -206,6 +213,7 @@ h2.abschnitt{font-size:22px;margin:30px 0 6px}
     Aras.stempelBauen($('kStamps'), k.stempel, k.ziel);
     const voll = k.stempel >= k.ziel;
     $('bPlus').classList.toggle('hide', voll);
+    $('wahl').classList.toggle('hide', voll);
     $('bEinloesen').classList.toggle('hide', !voll);
     $('bZurueck').disabled = k.stempel <= 0;
   }
@@ -277,15 +285,16 @@ h2.abschnitt{font-size:22px;margin:30px 0 6px}
     const r = await Aras.rpc('team_karte', { p_code: code });
     if (r.fehler) { zeige('vScan'); return meldung($('mScan'), r.fehler, 'fehler'); }
     meldung($('mKunde'), '', '');
+    restOffen = 0; anzahlSetzen(1);
     zeichnen(r.daten);
     zeige('vKunde');
   }
   $('fCode').addEventListener('submit', ev => { ev.preventDefault(); oeffnen(Aras.codeSauber($('iCode').value)); $('iCode').value = ''; });
 
-  async function aktion(name, knopf, erfolg) {
+  async function aktion(name, knopf, erfolg, extra) {
     if (beschaeftigt || !karte) return;
     beschaeftigt = true;
-    const r = await Aras.laedt(knopf, () => Aras.rpc(name, { p_code: karte.code }));
+    const r = await Aras.laedt(knopf, () => Aras.rpc(name, Object.assign({ p_code: karte.code }, extra || {})));
     beschaeftigt = false;
     if (r.fehler) {
       if (/nicht mehr angemeldet|Kein Zugang/.test(r.fehler)) { await sb.auth.signOut({ scope: 'local' }); zeige('vPin'); return meldung($('mPin'), r.fehler, 'fehler'); }
@@ -293,11 +302,37 @@ h2.abschnitt{font-size:22px;margin:30px 0 6px}
     }
     zeichnen(r.daten);
     meldung($('mKunde'), erfolg(r.daten), 'ok');
-    if (name === 'team_stempeln') { const st = $('kStamps').children[r.daten.stempel - 1]; if (st) st.classList.add('neu'); }
+    if (/stempeln/.test(name)) { const st = $('kStamps').children[r.daten.stempel - 1]; if (st) st.classList.add('neu'); }
     if (name === 'team_einloesen') Aras.konfetti();
   }
-  $('bPlus').onclick = () => aktion('team_stempeln', $('bPlus'), k => k.stempel >= k.ziel ? '✓ Stempel gegeben. Karte ist jetzt voll!' : '✓ Stempel gegeben. ' + k.stempel + ' von ' + k.ziel + '.');
-  $('bEinloesen').onclick = () => aktion('team_einloesen', $('bEinloesen'), () => '✓ Prämie eingelöst. Die Karte startet wieder bei 0.');
+  let anzahl = 1, restOffen = 0;
+  function anzahlSetzen(n) {
+    anzahl = Math.max(1, Math.min(10, n));
+    document.querySelectorAll('#wahl [data-n]').forEach(b => b.classList.toggle('an', +b.dataset.n === anzahl));
+    $('bWahlMehr').textContent = anzahl > 5 ? anzahl : '+';
+    $('bWahlMehr').classList.toggle('an', anzahl > 5);
+    $('bPlus').textContent = '+' + anzahl + ' Stempel';
+  }
+  $('wahl').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    anzahlSetzen(b.id === 'bWahlMehr' ? (anzahl < 5 ? 6 : anzahl + 1) : +b.dataset.n);
+  });
+  $('bPlus').onclick = async () => {
+    const n = anzahl;
+    await aktion('team_stempeln_anzahl', $('bPlus'), k => {
+      restOffen = k.rest || 0;
+      if (restOffen) return '✓ ' + k.gegeben + ' Stempel gegeben. Karte ist voll! Nach dem Einlösen kommen ' + restOffen + ' Stempel auf die neue Karte.';
+      return k.stempel >= k.ziel ? '✓ ' + k.gegeben + ' Stempel gegeben. Karte ist jetzt voll!' : '✓ ' + k.gegeben + ' Stempel gegeben. ' + k.stempel + ' von ' + k.ziel + '.';
+    }, { p_anzahl: n });
+    anzahlSetzen(1);
+  };
+  $('bEinloesen').onclick = async () => {
+    await aktion('team_einloesen', $('bEinloesen'), () => '✓ Prämie eingelöst. Die Karte startet wieder bei 0.');
+    if (restOffen && karte && karte.stempel === 0) {
+      const n = restOffen; restOffen = 0;
+      await aktion('team_rest_stempeln', $('bPlus'), k => '✓ Prämie eingelöst und ' + k.gegeben + ' Stempel auf die neue Karte.', { p_anzahl: n });
+    }
+  };
   $('bZurueck').onclick = () => aktion('team_zuruecknehmen', $('bZurueck'), k => 'Letzter Stempel zurückgenommen. Jetzt ' + k.stempel + ' von ' + k.ziel + '.');
   function zurScan() { karte = null; meldung($('mScan'), '', ''); zeige('vScan'); }
   $('bWeiter').onclick = () => { zurScan(); kameraStart(); };
