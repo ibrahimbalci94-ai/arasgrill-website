@@ -36,6 +36,47 @@ p.sub,.klein{color:#aaa}
 .btn-plus{min-height:84px;font-size:24px;margin-top:16px}
 .btn-hell{background:#262626;color:#fff;border-color:#333}
 .meldung.info{background:#1f1f1f;border-color:#333;color:#ddd}
+/* Chef-Ansicht */
+body.breit .app{width:min(1000px,100% - 32px)}
+.reiter{display:flex;gap:6px;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:16px;padding:5px;margin:-4px 0 18px}
+.reiter button{flex:1;font:700 16px Outfit,sans-serif;color:#aaa;background:none;border:0;border-radius:12px;padding:12px 8px;cursor:pointer}
+.reiter button.an{background:#fff;color:#141414}
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.zahlen div{background:#1f1f1f;border:1px solid #2c2c2c;border-radius:18px;padding:14px 16px}
+.zahlen b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.zahlen span{color:#999;font-size:14px}
+.suche{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.suche input{flex:1;font:500 18px Outfit,sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid #333;background:#1f1f1f;color:#fff;outline:none}
+.suche input:focus{border-color:var(--rot)}
+.suche select{font:600 15px Outfit,sans-serif;padding:14px 12px;border-radius:14px;border:1.5px solid #333;background:#1f1f1f;color:#fff}
+.anzahl{color:#999;font-size:14px;margin:0 0 8px 4px}
+.liste{display:flex;flex-direction:column;gap:8px}
+.reihe{background:#1f1f1f;border:1px solid #2c2c2c;border-radius:18px;overflow:hidden}
+.reihe>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:4px 14px;width:100%;padding:14px 16px;cursor:pointer}
+.reihe .n{font-weight:700;font-size:18px}
+.reihe .m{color:#999;font-size:14px;word-break:break-all}
+.reihe .s{grid-row:1/3;grid-column:2;align-self:center;font-weight:800;font-size:18px;background:#2a2a2a;border-radius:12px;padding:8px 12px;white-space:nowrap}
+.reihe .s.voll{background:var(--gruen)}
+.etikett{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:2px;background:#333;color:#ddd}
+.etikett.rot{background:var(--rot);color:#fff}
+.etikett.gelb{background:#5a4a12;color:#ffd666}
+.details{border-top:1px solid #2c2c2c;padding:14px 16px;font-size:15px;color:#ccc}
+.details dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px}
+.details dt{color:#888}
+.details dd{margin:0;word-break:break-all}
+.details a{color:#fff}
+.verlauf{list-style:none;padding:0;margin:8px 0 12px;max-height:240px;overflow:auto}
+.verlauf li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #262626;font-size:14px}
+.verlauf li span:last-child{color:#888;white-space:nowrap}
+.details .btn{min-height:50px;font-size:16px}
+h2.abschnitt{font-size:22px;margin:30px 0 6px}
+.teamliste .reihe{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.teamliste .reihe>button{all:unset;flex:none;font:600 14px Outfit,sans-serif;background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;border-radius:10px;padding:8px 12px;cursor:pointer}
+.teamliste .reihe>span{min-width:0;word-break:break-all}
+.team-neu{display:flex;gap:10px;margin-top:12px;align-items:center}
+.team-neu input{flex:1;min-width:0;font:500 17px Outfit,sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid #333;background:#1f1f1f;color:#fff;outline:none}
+.team-neu button{width:auto;min-height:52px;padding:0 18px;font-size:16px;flex:none}
+@media (max-width:600px){.zahlen{grid-template-columns:repeat(3,1fr);gap:8px}.zahlen div{padding:10px 12px;border-radius:14px}.zahlen b{font-size:24px}.zahlen span{font-size:12px}.suche select{max-width:42%}}
 </style>
 </head>
 <body>
@@ -43,6 +84,11 @@ p.sub,.klein{color:#aaa}
   <div class="top">
     <span class="brand"><span id="markTop"></span>Aras Grill <small>Tresen</small></span>
     <button class="link-btn hide" id="bAbmelden">Abmelden</button>
+  </div>
+
+  <div class="reiter hide" id="reiter">
+    <button type="button" id="tStempeln" class="an">Stempeln</button>
+    <button type="button" id="tKunden">Kunden</button>
   </div>
 
   <section id="vBald" class="hide">
@@ -94,6 +140,33 @@ p.sub,.klein{color:#aaa}
     <button class="btn btn-dunkel" style="margin-top:10px;border:1px solid #333" id="bWeiter">Nächster Kunde</button>
   </section>
 
+  <!-- Kundenübersicht (nur Chef) -->
+  <section id="vKunden" class="hide">
+    <div class="zahlen" id="zahlen"></div>
+    <div class="suche">
+      <input id="iSuche" type="search" placeholder="Name, E-Mail, Telefon oder Kartennummer" autocomplete="off">
+      <select id="iSort" aria-label="Sortieren">
+        <option value="neu">Neueste</option>
+        <option value="stempel">Meiste Stempel</option>
+        <option value="aktiv">Zuletzt aktiv</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <p class="anzahl" id="anzahl"></p>
+    <div class="liste" id="liste"></div>
+    <div id="mKunden"></div>
+
+    <h2 class="abschnitt">Mitarbeiter</h2>
+    <p class="sub" style="margin:0">Wer hier steht, darf am Tresen stempeln. Mitarbeiter sehen nur Vorname, ersten Buchstaben des Nachnamens und den Stempelstand.</p>
+    <div class="liste teamliste" id="teamliste" style="margin-top:12px"></div>
+    <form class="team-neu" id="fTeam" novalidate>
+      <input id="iTeam" type="email" inputmode="email" placeholder="E-Mail des Mitarbeiters" autocomplete="off">
+      <button class="btn btn-rot" id="bTeam" type="submit">Freischalten</button>
+    </form>
+    <p class="klein" style="margin-top:8px">Der Mitarbeiter muss sich vorher selbst auf arasgrill.de/kunden/karte registriert haben.</p>
+    <div id="mTeam"></div>
+  </section>
+
   <div id="vLaden" class="hide" style="text-align:center;padding:60px 0"><span class="lade"></span></div>
 </div>
 
@@ -104,8 +177,17 @@ p.sub,.klein{color:#aaa}
 <script>
 {
   const $ = id => document.getElementById(id);
-  const ansichten = ['vBald', 'vPin', 'vScan', 'vKunde', 'vLaden'];
-  const zeige = v => { ansichten.forEach(a => $(a).classList.toggle('hide', a !== v)); $('bAbmelden').classList.toggle('hide', !['vScan', 'vKunde'].includes(v)); };
+  const ansichten = ['vBald', 'vPin', 'vScan', 'vKunde', 'vKunden', 'vLaden'];
+  let istChef = false;
+  const zeige = v => {
+    ansichten.forEach(a => $(a).classList.toggle('hide', a !== v));
+    const drin = ['vScan', 'vKunde', 'vKunden'].includes(v);
+    $('bAbmelden').classList.toggle('hide', !drin);
+    $('reiter').classList.toggle('hide', !(drin && istChef));
+    $('tKunden').classList.toggle('an', v === 'vKunden');
+    $('tStempeln').classList.toggle('an', v !== 'vKunden');
+    document.body.classList.toggle('breit', v === 'vKunden');
+  };
   $('markTop').innerHTML = Aras.MARK;
 
   const sb = Aras.sb();
@@ -131,7 +213,7 @@ p.sub,.klein{color:#aaa}
   /* ---- Team-Login ---- */
   async function teamPruefen() {
     const r = await Aras.rpc('ist_team');
-    if (r.daten === true) return true;
+    if (r.daten === true) { const a = await Aras.rpc('ist_admin'); istChef = a.daten === true; return true; }
     await sb.auth.signOut({ scope: 'local' });
     meldung($('mPin'), r.fehler || 'Dieses Konto ist nicht für den Tresen freigeschaltet.', 'fehler');
     zeige('vPin');
@@ -145,10 +227,10 @@ p.sub,.klein{color:#aaa}
       const { error } = await sb.auth.signInWithPassword({ email, password: pw });
       if (error) return meldung($('mPin'), Aras.fehlerText(error), 'fehler');
       $('iPin').value = '';
-      if (await teamPruefen()) { meldung($('mPin'), '', ''); zurScan(); }
+      if (await teamPruefen()) { meldung($('mPin'), '', ''); istChef ? kundenLaden() : zurScan(); }
     });
   });
-  $('bAbmelden').onclick = async () => { kameraStopp(); await sb.auth.signOut({ scope: 'local' }); zeige('vPin'); };
+  $('bAbmelden').onclick = async () => { kameraStopp(); istChef = false; await sb.auth.signOut({ scope: 'local' }); zeige('vPin'); };
 
   /* ---- Kamera ---- */
   async function kameraStart() {
@@ -220,10 +302,116 @@ p.sub,.klein{color:#aaa}
   function zurScan() { karte = null; meldung($('mScan'), '', ''); zeige('vScan'); }
   $('bWeiter').onclick = () => { zurScan(); kameraStart(); };
 
+  /* ---- Kundenübersicht (nur Chef) ---- */
+  let daten = null, offen = null;
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const datum = t => t ? new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' }) : '–';
+  const zeit = t => t ? new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }) + ' Uhr' : '–';
+
+  async function kundenLaden() {
+    zeige('vKunden');
+    if (!daten) $('liste').innerHTML = '<div style="text-align:center;padding:40px 0"><span class="lade"></span></div>';
+    const r = await Aras.rpc('admin_uebersicht');
+    if (r.fehler) { $('liste').innerHTML = ''; return meldung($('mKunden'), r.fehler, 'fehler'); }
+    meldung($('mKunden'), '', '');
+    daten = r.daten;
+    const z = daten.zahlen;
+    $('zahlen').innerHTML = [
+      [z.kunden, 'Kunden'], [z.neu_7_tage, 'neu in 7 Tagen'], [z.stempel_heute, 'Stempel heute'],
+      [z.stempel_7_tage, 'Stempel in 7 Tagen'], [z.volle_karten, 'volle Karten'], [z.praemien, 'Prämien eingelöst']
+    ].map(([n, t]) => '<div><b>' + n + '</b><span>' + t + '</span></div>').join('');
+    liste(); team();
+  }
+
+  function liste() {
+    if (!daten) return;
+    const q = $('iSuche').value.trim().toLowerCase(), qc = Aras.codeSauber(q);
+    let l = daten.kunden.filter(k => !q ||
+      (k.vorname + ' ' + k.nachname).toLowerCase().includes(q) || (k.email || '').toLowerCase().includes(q) ||
+      (k.telefon || '').replace(/\s/g, '').includes(q.replace(/\s/g, '')) || (qc.length >= 3 && k.code.includes(qc)));
+    const sort = $('iSort').value;
+    if (sort === 'stempel') l.sort((a, b) => b.stempel - a.stempel || b.praemien - a.praemien);
+    if (sort === 'aktiv') l.sort((a, b) => new Date(b.letzte_aktivitaet) - new Date(a.letzte_aktivitaet));
+    if (sort === 'name') l.sort((a, b) => (a.vorname + a.nachname).localeCompare(b.vorname + b.nachname, 'de'));
+    $('anzahl').textContent = l.length === daten.kunden.length ? l.length + ' Kunden' : l.length + ' von ' + daten.kunden.length + ' Kunden';
+    $('liste').innerHTML = l.length ? l.map(k => {
+      const voll = k.stempel >= daten.ziel;
+      return '<div class="reihe" data-code="' + esc(k.code) + '"><button type="button">' +
+        '<span class="n">' + esc(k.vorname + ' ' + k.nachname) +
+          (k.admin ? '<span class="etikett rot">Chef</span>' : k.team ? '<span class="etikett">Team</span>' : '') +
+          (k.bestaetigt ? '' : '<span class="etikett gelb">E-Mail offen</span>') + '</span>' +
+        '<span class="s' + (voll ? ' voll' : '') + '">' + k.stempel + '/' + daten.ziel + '</span>' +
+        '<span class="m">' + esc(k.email) + (k.telefon ? ' · ' + esc(k.telefon) : '') + '</span></button>' +
+        (offen === k.code ? details(k) : '') + '</div>';
+    }).join('') : '<p class="sub">Keine Kunden gefunden.</p>';
+    if (offen) verlaufLaden(offen);
+  }
+
+  function details(k) {
+    return '<div class="details"><dl>' +
+      '<dt>Kartennummer</dt><dd>' + esc(Aras.codeSchoen(k.code)) + '</dd>' +
+      '<dt>E-Mail</dt><dd><a href="mailto:' + esc(k.email) + '">' + esc(k.email) + '</a></dd>' +
+      '<dt>Telefon</dt><dd>' + (k.telefon ? '<a href="tel:' + esc(k.telefon.replace(/[^0-9+]/g, '')) + '">' + esc(k.telefon) + '</a>' : '–') + '</dd>' +
+      '<dt>Stempel</dt><dd>' + k.stempel + ' von ' + daten.ziel + '</dd>' +
+      '<dt>Prämien</dt><dd>' + k.praemien + ' eingelöst</dd>' +
+      '<dt>Angemeldet</dt><dd>' + datum(k.erstellt_am) + '</dd>' +
+      '<dt>Letzter Stempel</dt><dd>' + zeit(k.letzter_stempel) + '</dd>' +
+      '<dt>Zuletzt aktiv</dt><dd>' + datum(k.letzte_aktivitaet) + '</dd></dl>' +
+      '<b>Verlauf</b><ul class="verlauf" id="verlauf"><li><span>Lädt …</span></li></ul>' +
+      '<button class="btn btn-rot" type="button" data-oeffnen="' + esc(k.code) + '">Karte öffnen zum Stempeln</button></div>';
+  }
+
+  async function verlaufLaden(code) {
+    const r = await Aras.rpc('admin_verlauf', { p_code: code });
+    const el = $('verlauf');
+    if (!el || offen !== code) return;
+    if (r.fehler) { el.innerHTML = '<li><span>' + esc(r.fehler) + '</span></li>'; return; }
+    el.innerHTML = r.daten.length ? r.daten.map(e => '<li><span>' + esc(e.aktion) + (e.stand != null ? ' → ' + e.stand : '') +
+      (e.von && e.von !== '–' ? ' · ' + esc(e.von) : '') + '</span><span>' + zeit(e.zeit) + '</span></li>').join('') : '<li><span>Noch nichts passiert.</span></li>';
+  }
+
+  $('liste').addEventListener('click', ev => {
+    const auf = ev.target.closest('[data-oeffnen]');
+    if (auf) { oeffnen(auf.dataset.oeffnen); return; }
+    const reihe = ev.target.closest('.reihe');
+    if (!reihe || ev.target.closest('.details')) return;
+    offen = offen === reihe.dataset.code ? null : reihe.dataset.code;
+    liste();
+  });
+  $('iSuche').addEventListener('input', () => { offen = null; liste(); });
+  $('iSort').addEventListener('change', liste);
+
+  function team() {
+    const t = daten.kunden.filter(k => k.team);
+    $('teamliste').innerHTML = t.map(k => '<div class="reihe"><span><b>' + esc(k.vorname + ' ' + k.nachname) + '</b>' +
+      (k.admin ? '<span class="etikett rot">Chef</span>' : '') + '<br><span class="m" style="color:#999;font-size:14px">' + esc(k.email) + '</span></span>' +
+      (k.admin ? '' : '<button type="button" data-entfernen="' + esc(k.email) + '">Entfernen</button>') + '</div>').join('');
+  }
+  async function teamSetzen(email, an, knopf) {
+    const r = await Aras.laedt(knopf, () => Aras.rpc('admin_team_setzen', { p_email: email, p_an: an }));
+    if (r.fehler) return meldung($('mTeam'), r.fehler, 'fehler');
+    meldung($('mTeam'), r.daten, 'ok');
+    $('iTeam').value = '';
+    await kundenLaden();
+  }
+  $('fTeam').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const email = $('iTeam').value.trim();
+    if (!email) return meldung($('mTeam'), 'Bitte die E-Mail des Mitarbeiters eingeben.', 'fehler');
+    teamSetzen(email, true, $('bTeam'));
+  });
+  $('teamliste').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-entfernen]');
+    if (b && confirm(b.dataset.entfernen + ' wirklich vom Tresen entfernen?')) teamSetzen(b.dataset.entfernen, false, b);
+  });
+
+  $('tKunden').onclick = () => { kameraStopp(); kundenLaden(); };
+  $('tStempeln').onclick = () => zurScan();
+
   (async () => {
     if (!sb) return zeige('vBald');
     const { data } = await sb.auth.getSession();
-    if (data.session && await teamPruefen()) zurScan();
+    if (data.session && await teamPruefen()) istChef ? kundenLaden() : zurScan();
     else if (!data.session) zeige('vPin');
   })();
 }
