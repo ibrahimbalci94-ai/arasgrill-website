@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Stempel – Aras Grill</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Stempel">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<link rel="stylesheet" href="../js/app.css">
+<style>
+/* Einfacher Stempel-Modus: große Schrift, zweisprachig (Deutsch / Türkisch) */
+html,body{background:#141414;color:#fff;height:100%;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none}
+.tr{display:block;color:#9a9a9a;font-weight:600;font-size:.72em;margin-top:4px}
+.voll-bild{position:fixed;inset:0;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.kopf{display:flex;align-items:center;justify-content:space-between;color:#777;font-weight:700;font-size:15px;margin-bottom:12px}
+.kopf .brand svg{width:18px;height:22px;color:var(--rot);vertical-align:-4px;margin-right:6px}
+.kopf button{all:unset;color:#666;font-size:14px;padding:6px 4px;cursor:pointer}
+h1.gross{font-size:34px;line-height:1.1;margin:0 0 6px;text-align:center}
+p.anleitung{font-size:24px;font-weight:700;text-align:center;margin:0 0 14px;line-height:1.2}
+.kamera{position:relative;flex:1;min-height:0;border-radius:28px;overflow:hidden;background:#000}
+.kamera video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kamera .rahmen{position:absolute;left:50%;top:50%;width:min(70%,70vh);aspect-ratio:1;transform:translate(-50%,-50%);border:6px solid #fff;border-radius:30px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
+.kamera .an{position:absolute;inset:0;display:grid;place-items:center;padding:20px}
+.riesig{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:110px;border:0;border-radius:28px;font:800 32px/1.1 Outfit,sans-serif;color:#fff;background:var(--rot);cursor:pointer;padding:18px}
+.riesig .tr{color:rgba(255,255,255,.8);font-size:22px}
+.riesig.gruen{background:var(--gruen)}
+.riesig.grau{background:#2a2a2a}
+.ergebnis{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(24px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));z-index:20;overflow:auto}
+.ergebnis .mitte{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+.ergebnis.ok{background:#15803d}
+.ergebnis.fehler{background:#b91c1c}
+.ergebnis.geschenk{background:#141414}
+.ergebnis .zeichen{font-size:min(120px,14vh);line-height:1;font-weight:900}
+.ergebnis .titel{font-size:42px;font-weight:900;line-height:1.05;margin-top:10px}
+.ergebnis .titel .tr{color:rgba(255,255,255,.85);font-size:30px}
+.ergebnis .name{font-size:30px;font-weight:700;margin-top:18px}
+.ergebnis .stand{font-size:56px;font-weight:900;margin-top:4px;letter-spacing:-.02em}
+.ergebnis .stamps{width:min(300px,80%);margin:8px auto 0;gap:6px}
+.ergebnis .stamp{border-color:rgba(255,255,255,.6)}
+.ergebnis .stamp.on{background:#fff}
+.ergebnis .stamp.on svg{opacity:1;transform:none;color:var(--rot)}
+.ergebnis .unten{width:100%;max-width:560px;display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.ergebnis.geschenk .stamps{display:none}
+.ergebnis .knopf-klein{all:unset;text-align:center;color:rgba(255,255,255,.85);font:700 20px Outfit,sans-serif;padding:16px;border:2px solid rgba(255,255,255,.5);border-radius:20px;cursor:pointer}
+.anzahl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.anzahl button{all:unset;text-align:center;font:900 34px/1 Outfit,sans-serif;padding:16px 0;border-radius:18px;background:#262626;color:#fff;cursor:pointer;border:3px solid transparent}
+.anzahl button.an{background:#fff;color:#141414;border-color:var(--rot)}
+.frage{font-size:20px;font-weight:700;text-align:center;margin:0 0 8px}
+.frage .tr{display:inline;margin:0 0 0 6px;font-size:inherit}
+.login{max-width:480px;margin:0 auto;width:100%}
+.login .field{font-size:18px}
+.login .field input{background:#1f1f1f;border-color:#333;color:#fff}
+.hinweis-klein{color:#888;font-size:15px;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- Noch nicht eingerichtet -->
+<div class="voll-bild hide" id="vBald"><h1 class="gross" style="margin-top:30vh">Noch nicht eingerichtet</h1></div>
+
+<!-- Einmalige Anmeldung (macht Ibrahim, nicht der Vater) -->
+<div class="voll-bild hide" id="vLogin" style="overflow:auto">
+  <div class="login">
+    <div class="kopf"><span class="brand"><span class="mk"></span>Aras Grill · Stempel</span></div>
+    <h1 class="gross" style="text-align:left">Einmal anmelden<span class="tr">Bir kere giriş yap</span></h1>
+    <p class="sub" style="color:#aaa">Mit einem Konto, das für den Tresen freigeschaltet ist. Danach bleibt dieses Gerät angemeldet.</p>
+    <form id="fLogin" novalidate>
+      <label class="field">E-Mail<input id="iMail" type="email" autocomplete="username" inputmode="email"></label>
+      <label class="field">Passwort / Şifre<input id="iPw" type="password" autocomplete="current-password"></label>
+      <button class="btn btn-rot" id="bLogin" type="submit">Anmelden · Giriş</button>
+    </form>
+    <div id="mLogin"></div>
+  </div>
+</div>
+
+<!-- Scannen -->
+<div class="voll-bild hide" id="vScan">
+  <div class="kopf"><span class="brand"><span class="mk"></span>Aras Grill</span><button type="button" id="bMenue" aria-label="Einstellungen">⋯</button></div>
+  <p class="frage">Wie viele Döner?<span class="tr">· Kaç döner?</span></p>
+  <div class="anzahl" id="anzahl">
+    <button type="button" data-n="1" class="an">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" id="bMehr">+</button>
+  </div>
+  <p class="anleitung">Dann Karte vor die Kamera halten<span class="tr">Sonra kartı kameraya tut</span></p>
+  <div class="kamera">
+    <video id="video" playsinline muted autoplay></video>
+    <div class="rahmen hide" id="rahmen"></div>
+    <div class="an" id="kameraAn"><button class="riesig" id="bKamera" type="button">📷 Kamera an<span class="tr">Kamerayı aç</span></button></div>
+  </div>
+</div>
+
+<!-- Ergebnis -->
+<div class="ergebnis hide" id="vErgebnis">
+  <div class="mitte">
+    <div class="zeichen" id="eZeichen"></div>
+    <div class="titel" id="eTitel"></div>
+    <div class="name" id="eName"></div>
+    <div class="stand" id="eStand"></div>
+    <div class="stamps" id="eStamps"></div>
+  </div>
+  <div class="unten" id="eUnten"></div>
+</div>
+
+<!-- Menü (für Ibrahim) -->
+<div class="voll-bild hide" id="vMenue" style="background:#141414;z-index:30;justify-content:center;gap:14px">
+  <button class="riesig grau" id="bZurueck" type="button">← Zurück<span class="tr">Geri</span></button>
+  <a class="btn btn-dunkel" style="border:1px solid #333" href="../tresen/">Normale Tresen-Seite öffnen</a>
+  <button class="btn btn-dunkel" style="border:1px solid #333" id="bAbmelden" type="button">Abmelden</button>
+  <p class="hinweis-klein" id="wer"></p>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/supabase.min.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/jsQR.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const ansichten = ['vBald', 'vLogin', 'vScan', 'vMenue'];
+  const zeige = v => ansichten.forEach(a => $(a).classList.toggle('hide', a !== v));
+  document.querySelectorAll('.mk').forEach(e => e.innerHTML = Aras.MARK);
+  const sb = Aras.sb();
+
+  /* ---- Ton und Vibration ---- */
+  let audio = null;
+  function tonBereit() { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {} }
+  function ton(frequenzen) {
+    if (navigator.vibrate) navigator.vibrate(frequenzen.length > 1 ? [80, 60, 80] : 120);
+    if (!audio) return;
+    let t = audio.currentTime;
+    frequenzen.forEach(f => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = f; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .18);
+      o.start(t); o.stop(t + .2); t += .16;
+    });
+  }
+
+  /* ---- Bildschirm anlassen ---- */
+  let wach = null;
+  async function wachHalten() { try { if ('wakeLock' in navigator && !wach) { wach = await navigator.wakeLock.request('screen'); wach.addEventListener('release', () => wach = null); } } catch (e) {} }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('vScan').classList.contains('hide')) { wachHalten(); kameraStart(); } });
+
+  /* ---- Kamera ---- */
+  let stream = null, scanAktiv = false, pause = false;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  async function kameraStart() {
+    if (stream) { scanAktiv = true; return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    } catch (e) { $('kameraAn').classList.remove('hide'); return; }
+    const v = $('video'); v.srcObject = stream;
+    try { await v.play(); } catch (e) {}
+    $('kameraAn').classList.add('hide'); $('rahmen').classList.remove('hide');
+    scanAktiv = true; requestAnimationFrame(scannen);
+  }
+  function kameraStopp() {
+    scanAktiv = false;
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; $('kameraAn').classList.remove('hide'); $('rahmen').classList.add('hide');
+  }
+  function scannen() {
+    if (!scanAktiv) return;
+    const v = $('video');
+    if (!pause && v.readyState === v.HAVE_ENOUGH_DATA && v.videoWidth) {
+      const w = 480, h = Math.round(480 * v.videoHeight / v.videoWidth);
+      canvas.width = w; canvas.height = h; ctx.drawImage(v, 0, 0, w, h);
+      const qr = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+      if (qr && /ARAS:|K=/i.test(qr.data)) stempeln(Aras.codeSauber(qr.data));
+    }
+    requestAnimationFrame(scannen);
+  }
+  $('bKamera').onclick = () => { tonBereit(); wachHalten(); kameraStart(); };
+
+  /* ---- Anzahl wählen ---- */
+  let anzahl = 1;
+  function anzahlSetzen(n) {
+    anzahl = Math.max(1, Math.min(10, n));
+    document.querySelectorAll('#anzahl [data-n]').forEach(b => b.classList.toggle('an', +b.dataset.n === anzahl));
+    $('bMehr').textContent = anzahl > 5 ? anzahl : '+';
+    $('bMehr').classList.toggle('an', anzahl > 5);
+  }
+  $('anzahl').addEventListener('click', ev => {
+    tonBereit();
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.id === 'bMehr') anzahlSetzen(anzahl < 5 ? 6 : anzahl + 1);
+    else anzahlSetzen(+b.dataset.n);
+  });
+
+  /* ---- Stempeln: Scannen genügt ---- */
+  let timer = null, letzteKarte = null;
+  function uebersetzen(f) {
+    if (/gerade erst gestempelt/.test(f)) return ['Schon gestempelt', 'Zaten damga vuruldu', 'Bitte in ein paar Minuten nochmal.'];
+    if (/Karte ist voll/.test(f)) return null;
+    if (/nicht gefunden/.test(f)) return ['Karte unbekannt', 'Kart bulunamadı', ''];
+    if (/eigene Karte/.test(f)) return ['Eigene Karte', 'Kendi kartın', 'Die eigene Karte kann man nicht stempeln.'];
+    if (/Kein Zugang|nicht mehr angemeldet|JWT|permission/i.test(f)) return ['Bitte neu anmelden', 'Tekrar giriş yap', 'Ibrahim fragen.'];
+    if (/Internet|fetch|network/i.test(f)) return ['Kein Internet', 'İnternet yok', 'WLAN prüfen.'];
+    return ['Fehler', 'Hata', f];
+  }
+  let zuletzt = { code: '', zeit: 0 };
+  async function stempeln(code) {
+    if (pause || !code) return;
+    // dieselbe Karte, die noch vor der Kamera liegt, nicht sofort nochmal auswerten
+    if (code === zuletzt.code && Date.now() - zuletzt.zeit < 20000) return;
+    zuletzt = { code, zeit: Date.now() };
+    pause = true;
+    const r = await Aras.rpc('team_stempeln_anzahl', { p_code: code, p_anzahl: anzahl });
+    if (!r.fehler) {
+      letzteKarte = r.daten;
+      const g = r.daten.gegeben, rest = r.daten.rest;
+      anzahlSetzen(1);
+      if (rest > 0) {
+        ton([660, 880, 1100]);
+        zeigeErgebnis('geschenk', '🎁', 'Karte voll!', 'Kart dolu!', r.daten, [
+          ['riesig gruen', '🎁 Döner gratis geben', 'Bedava döner ver', () => einloesen(rest)],
+          ['knopf-klein', 'Später einlösen', 'Sonra', weiter]], 0,
+          null, 'Danach kommen ' + rest + ' Stempel auf die neue Karte · ' + rest + ' damga yeni karta');
+        return;
+      }
+      const voll = r.daten.stempel >= r.daten.ziel;
+      ton(voll ? [660, 880, 1100] : [880, 1320]);
+      zeigeErgebnis('ok', '✓', g === 1 ? 'Stempel gegeben' : g + ' Stempel gegeben', g === 1 ? 'Damga verildi' : g + ' damga verildi', r.daten, voll
+        ? [['riesig gruen', '🎁 Nächstes Mal gratis!', 'Bir dahaki sefere bedava!', weiter]]
+        : [['knopf-klein', '↩︎ Rückgängig', 'Geri al', () => rueckgaengig(g)]], voll ? 8000 : 4000);
+      return;
+    }
+    // Karte voll: Prämie geben?
+    if (/Karte ist voll/.test(r.fehler)) {
+      const k = await Aras.rpc('team_karte', { p_code: code });
+      letzteKarte = k.daten || { code };
+      ton([660, 880, 1100]);
+      zeigeErgebnis('geschenk', '🎁', 'Karte voll!', 'Kart dolu!', k.daten, [
+        ['riesig gruen', '🎁 Döner gratis geben', 'Bedava döner ver', () => einloesen(0)],
+        ['knopf-klein', 'Abbrechen', 'İptal', weiter]], 0);
+      anzahlSetzen(1);
+      return;
+    }
+    const t = uebersetzen(r.fehler);
+    ton([220]);
+    zeigeErgebnis('fehler', '✕', t[0], t[1], null, [['knopf-klein', 'OK', 'Tamam', weiter]], 5000, t[2]);
+    if (/neu anmelden/.test(t[0])) { clearTimeout(timer); timer = setTimeout(async () => { await sb.auth.signOut({ scope: 'local' }); ausblenden(); start(); }, 4000); }
+  }
+
+  function zeigeErgebnis(art, zeichen, de, tr, k, knoepfe, ms, text, unterzeile) {
+    clearTimeout(timer);
+    const e = $('vErgebnis');
+    e.className = 'ergebnis ' + art;
+    $('eZeichen').textContent = zeichen;
+    $('eTitel').innerHTML = de + '<span class="tr">' + tr + '</span>';
+    $('eName').textContent = k ? k.name : (text || '');
+    $('eName').insertAdjacentHTML('beforeend', unterzeile ? '<span class="tr" style="font-size:22px;margin-top:10px">' + unterzeile + '</span>' : '');
+    $('eStand').textContent = k ? k.stempel + ' / ' + k.ziel : '';
+    if (k) Aras.stempelBauen($('eStamps'), k.stempel, k.ziel); else $('eStamps').innerHTML = '';
+    $('eUnten').innerHTML = '';
+    knoepfe.forEach(([cls, d, t, fn]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = cls;
+      b.innerHTML = d + '<span class="tr">' + t + '</span>';
+      b.onclick = async () => { clearTimeout(timer); b.disabled = true; await fn(); };
+      $('eUnten').appendChild(b);
+    });
+    if (ms) timer = setTimeout(weiter, ms);
+  }
+  function ausblenden() { $('vErgebnis').className = 'ergebnis hide'; }
+  function weiter() { clearTimeout(timer); ausblenden(); setTimeout(() => { pause = false; }, 1200); }
+
+  async function rueckgaengig(n) {
+    if (!letzteKarte) return weiter();
+    let r;
+    for (let i = 0; i < (n || 1); i++) { r = await Aras.rpc('team_zuruecknehmen', { p_code: letzteKarte.code }); if (r.fehler) break; }
+    if (r.fehler) { zeigeErgebnis('fehler', '✕', 'Fehler', 'Hata', null, [['knopf-klein', 'OK', 'Tamam', weiter]], 5000, r.fehler); return; }
+    zeigeErgebnis('fehler', '↩︎', 'Zurückgenommen', 'Geri alındı', r.daten, [['knopf-klein', 'OK', 'Tamam', weiter]], 3000);
+  }
+  async function einloesen(rest) {
+    let r = await Aras.rpc('team_einloesen', { p_code: letzteKarte.code });
+    if (r.fehler) { zeigeErgebnis('fehler', '✕', 'Fehler', 'Hata', null, [['knopf-klein', 'OK', 'Tamam', weiter]], 5000, r.fehler); return; }
+    if (rest > 0) {
+      const r2 = await Aras.rpc('team_rest_stempeln', { p_code: letzteKarte.code, p_anzahl: rest });
+      if (!r2.fehler) r = r2;
+    }
+    ton([880, 1100, 1320]); Aras.konfetti();
+    zeigeErgebnis('ok', '🎉', 'Döner gratis!', 'Döner bedava!', r.daten, [['knopf-klein', 'OK', 'Tamam', weiter]], 5000);
+  }
+
+  /* ---- Menü (versteckt, für Ibrahim) ---- */
+  $('bMenue').onclick = async () => {
+    const { data } = await sb.auth.getUser();
+    $('wer').textContent = data.user ? 'Angemeldet als ' + data.user.email : '';
+    zeige('vMenue');
+  };
+  $('bZurueck').onclick = () => { zeige('vScan'); kameraStart(); };
+  $('bAbmelden').onclick = async () => { kameraStopp(); await sb.auth.signOut({ scope: 'local' }); start(); };
+
+  /* ---- Anmeldung ---- */
+  $('fLogin').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    tonBereit();
+    const email = $('iMail').value.trim(), pw = $('iPw').value;
+    if (!email || !pw) return Aras.meldung($('mLogin'), 'Bitte E-Mail und Passwort eingeben.', 'fehler');
+    await Aras.laedt($('bLogin'), async () => {
+      const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+      if (error) return Aras.meldung($('mLogin'), Aras.fehlerText(error), 'fehler');
+      $('iPw').value = '';
+      await start();
+    });
+  });
+
+  async function start() {
+    if (!sb) return zeige('vBald');
+    const { data } = await sb.auth.getSession();
+    if (!data.session) return zeige('vLogin');
+    const r = await Aras.rpc('ist_team');
+    if (r.daten !== true) {
+      await sb.auth.signOut({ scope: 'local' });
+      zeige('vLogin');
+      return Aras.meldung($('mLogin'), r.fehler || 'Dieses Konto ist nicht für den Tresen freigeschaltet.', 'fehler');
+    }
+    Aras.meldung($('mLogin'), '', '');
+    zeige('vScan');
+    wachHalten();
+    kameraStart();
+  }
+  start();
+}
+</script>
+</body>
+</html>
