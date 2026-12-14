@@ -92,6 +92,7 @@ h2.abschnitt{font-size:22px;margin:30px 0 6px}
   <div class="reiter hide" id="reiter">
     <button type="button" id="tStempeln" class="an">Stempeln</button>
     <button type="button" id="tKunden">Kunden</button>
+    <button type="button" id="tLiefer" onclick="location.href='../lieferservice/'">Lieferung</button>
   </div>
 
   <section id="vBald" class="hide">
@@ -446,7 +447,7 @@ h2.abschnitt{font-size:22px;margin:30px 0 6px}
   (async () => {
     if (!sb) return zeige('vBald');
     const { data } = await sb.auth.getSession();
-    if (data.session && await teamPruefen()) istChef ? kundenLaden() : zurScan();
+    if (data.session && await teamPruefen()) istChef && location.hash !== '#stempeln' ? kundenLaden() : zurScan();
     else if (!data.session) zeige('vPin');
   })();
 }

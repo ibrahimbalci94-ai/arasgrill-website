@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lieferservice – Chef-Bereich – Aras Grill</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141414">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<link rel="stylesheet" href="../js/app.css">
+<style>
+body{background:#141414;color:#fff}
+.app{width:min(720px,100% - 32px)}
+.top .brand{color:#fff}
+.top .brand small{background:#222;border-color:#333;color:#bbb}
+.link-btn{color:#aaa}
+p.sub,.klein{color:#aaa}
+.field input{background:#1f1f1f;border-color:#333;color:#fff}
+.meldung.info{background:#1f1f1f;border-color:#333;color:#ddd}
+.btn-hell{background:#262626;color:#fff;border-color:#333}
+.reiter{display:flex;gap:6px;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:16px;padding:5px;margin:-4px 0 18px}
+.reiter a{flex:1;text-align:center;text-decoration:none;font:700 16px Outfit,sans-serif;color:#aaa;border-radius:12px;padding:12px 8px}
+.reiter a.an{background:#fff;color:#141414}
+.schalter{border-radius:24px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #2c2c2c;background:#1f1f1f}
+.schalter.an{background:#12351f;border-color:#1f6b3a}
+.schalter b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.schalter span{color:#aaa;font-size:15px}
+.schalter.an span{color:#9fe3b6}
+.schalter .btn{width:auto;flex:none;min-height:54px;padding:0 22px}
+.zahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.zahlen div{background:#1f1f1f;border:1px solid #2c2c2c;border-radius:18px;padding:12px 14px}
+.zahlen b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.zahlen span{color:#999;font-size:13px}
+.block{background:#1f1f1f;border:1px solid #2c2c2c;border-radius:22px;padding:18px;margin-top:16px}
+.block h2{font-size:20px;margin-bottom:4px}
+.block>p{color:#aaa;font-size:15px}
+.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;margin-top:14px}
+.f input,.f textarea,.f select{font:500 18px Outfit,sans-serif;padding:13px 15px;border-radius:14px;border:1.5px solid #333;background:#141414;color:#fff;outline:none;width:100%}
+.f textarea{min-height:70px;resize:vertical}
+.f input:focus,.f textarea:focus{border-color:var(--rot)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.art{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.art label{display:flex;gap:12px;align-items:flex-start;background:#141414;border:1.5px solid #333;border-radius:14px;padding:12px 14px;cursor:pointer}
+.art label:has(input:checked){border-color:var(--rot)}
+.art input{accent-color:var(--rot);width:20px;height:20px;margin-top:2px;flex:none}
+.art small{display:block;color:#999;font-size:14px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{display:flex;align-items:center;gap:8px;background:#2a2a2a;border-radius:99px;padding:7px 8px 7px 14px;font-weight:700}
+.chips button{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;background:#3a3a3a;display:grid;place-items:center;font-size:14px}
+.plzneu{display:flex;gap:10px;margin-top:10px}
+.plzneu input{flex:1;font:500 18px Outfit,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid #333;background:#141414;color:#fff;outline:none;min-width:0}
+.plzneu button,.klein-btn{all:unset;cursor:pointer;font:700 15px Outfit,sans-serif;background:#2a2a2a;border:1px solid #3a3a3a;border-radius:12px;padding:12px 16px;text-align:center}
+.tage{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tag{display:grid;grid-template-columns:130px 1fr 1fr;gap:8px;align-items:center}
+.tag label{display:flex;gap:10px;align-items:center;font-weight:600}
+.tag input[type=checkbox]{accent-color:var(--rot);width:20px;height:20px}
+.tag input[type=time]{font:500 17px Outfit,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid #333;background:#141414;color:#fff;width:100%;color-scheme:dark}
+.tag input:disabled{opacity:.35}
+.zahlarten{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zahlarten label{display:flex;gap:8px;align-items:center;background:#141414;border:1.5px solid #333;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+.zahlarten input{accent-color:var(--rot);width:18px;height:18px}
+.standort{margin-top:12px;background:#141414;border:1px solid #333;border-radius:14px;padding:12px 14px;font-size:15px;color:#ccc}
+.standort a{color:#fff}
+.speichern{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#141414 35%);margin-top:10px}
+.test{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.test input{flex:1 1 220px;font:500 17px Outfit,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid #333;background:#141414;color:#fff;outline:none;min-width:0}
+@media (max-width:600px){.zahlen{grid-template-columns:repeat(2,1fr)}.tag{grid-template-columns:110px 1fr 1fr}.schalter{flex-direction:column;align-items:stretch}.schalter .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <span class="brand"><span id="markTop"></span>Aras Grill <small>Chef</small></span>
+    <button class="link-btn hide" id="bAbmelden">Abmelden</button>
+  </div>
+
+  <div class="reiter hide" id="reiter">
+    <a href="../tresen/#stempeln">Stempeln</a>
+    <a href="../tresen/#kunden">Kunden</a>
+    <a href="./" class="an">Lieferung</a>
+  </div>
+
+  <section id="vBald" class="hide">
+    <h1>Noch nicht eingerichtet</h1>
+    <p class="sub">Die Zugangsdaten der Datenbank fehlen noch in der Website.</p>
+  </section>
+
+  <section id="vLogin" class="hide">
+    <h1>Lieferservice</h1>
+    <p class="sub">Nur für Chefs. Melde dich mit deinem Konto an.</p>
+    <form id="fLogin" novalidate>
+      <label class="field">E-Mail<input id="iMail" type="email" autocomplete="username" inputmode="email" required></label>
+      <label class="field">Passwort<input id="iPw" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-rot" id="bLogin" type="submit">Anmelden</button>
+    </form>
+    <div id="mLogin"></div>
+  </section>
+
+  <section id="vChef" class="hide">
+    <div class="schalter" id="schalter">
+      <div><b id="sTitel">Lieferservice ist AUS</b><span id="sText">Kunden können gerade nicht bestellen.</span></div>
+      <button class="btn btn-rot" id="bSchalten" type="button">Einschalten</button>
+    </div>
+    <div id="mSchalter"></div>
+
+    <div class="zahlen" id="zahlen"></div>
+    <p class="klein" id="plzStat"></p>
+
+    <a class="btn btn-hell" style="margin-top:14px" id="lVorschau" href="/bestellen/?vorschau=1" target="_blank" rel="noopener">Bestellseite ansehen und testen</a>
+
+    <form id="fEinst" novalidate>
+      <div class="block">
+        <h2>WhatsApp-Nummer</h2>
+        <p>An diese Nummer gehen die Bestellungen. Am besten ein Handy mit WhatsApp Business, das im Laden liegt.</p>
+        <label class="f">Handynummer<input id="eWa" type="tel" inputmode="tel" placeholder="z. B. 0176 12345678"></label>
+      </div>
+
+      <div class="block">
+        <h2>Liefergebiet</h2>
+        <p>Wohin liefert ihr? Der Kunde muss als Erstes seine Adresse eingeben.</p>
+        <div class="art" id="eArt">
+          <label><input type="radio" name="art" value="plz"><span>Nur Postleitzahlen<small>Alle Adressen in den erlaubten PLZ.</small></span></label>
+          <label><input type="radio" name="art" value="radius"><span>Nur Umkreis<small>Alle Adressen bis X km Luftlinie vom Laden.</small></span></label>
+          <label><input type="radio" name="art" value="beides"><span>Postleitzahl UND Umkreis<small>Nur Adressen in den erlaubten PLZ, die auch im Umkreis liegen.</small></span></label>
+        </div>
+
+        <div id="boxPlz">
+          <label class="f" style="margin-bottom:0">Erlaubte Postleitzahlen</label>
+          <div class="chips" id="plzChips"></div>
+          <div class="plzneu"><input id="ePlzNeu" inputmode="numeric" maxlength="5" placeholder="PLZ, z. B. 44536"><button type="button" id="bPlzNeu">Hinzufügen</button></div>
+        </div>
+
+        <div id="boxRadius">
+          <label class="f">Umkreis in Kilometern (Luftlinie)<input id="eRadius" inputmode="decimal" placeholder="3"></label>
+          <div class="standort" id="standort"></div>
+          <button type="button" class="klein-btn" style="margin-top:10px" id="bStandort">Standort aus Ladenadresse bestimmen</button>
+        </div>
+
+        <label class="f" style="margin-top:18px">Adresse testen</label>
+        <div class="test"><input id="tAdr" placeholder="Straße Nr., PLZ Ort"><button type="button" class="klein-btn" id="bTest">Prüfen</button></div>
+        <div id="mTest"></div>
+      </div>
+
+      <div class="block">
+        <h2>Geld</h2>
+        <div class="zwei">
+          <label class="f">Mindestbestellwert (€)<input id="eMin" inputmode="decimal" placeholder="15"></label>
+          <label class="f">Liefergebühr (€)<input id="eGeb" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <label class="f" style="margin-bottom:0">Bezahlung bei Lieferung</label>
+        <div class="zahlarten" id="eZahl"></div>
+      </div>
+
+      <div class="block">
+        <h2>Bestellzeiten</h2>
+        <p>Nur in diesen Zeiten kann man bestellen. Tipp: etwas früher als Ladenschluss enden lassen.</p>
+        <div class="tage" id="eTage"></div>
+        <label class="f">Lieferzeit, die Kunden sehen<input id="eZeit" maxlength="80" placeholder="ca. 30–45 Minuten"></label>
+      </div>
+
+      <div class="block">
+        <h2>Texte für Kunden</h2>
+        <label class="f">Hinweis auf der Bestellseite (freiwillig)<textarea id="eHinweis" maxlength="300" placeholder="z. B. Wir liefern bis zur Haustür."></textarea></label>
+        <label class="f">Text, wenn der Lieferservice aus ist (freiwillig)<textarea id="ePause" maxlength="300" placeholder="z. B. Heute keine Lieferung, Abholung geht wie immer."></textarea></label>
+      </div>
+
+      <div class="speichern">
+        <button class="btn btn-rot" id="bSpeichern" type="submit">Einstellungen speichern</button>
+        <div id="mSpeichern"></div>
+      </div>
+    </form>
+  </section>
+
+  <div id="vLaden" style="text-align:center;padding:60px 0"><span class="lade"></span></div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/supabase.min.js"></script>
+<script src="../js/app.js"></script>
+<script src="/bestellen/lieferung.js"></script>
+<script>
+{
+  const LADEN = 'aras-grill';
+  const ZAHLARTEN = ['Bar', 'EC-Karte', 'PayPal'];
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const meldung = Aras.meldung;
+  $('markTop').innerHTML = Aras.MARK;
+  const sb = Aras.sb();
+  let daten = null, plz = [], lat = null, lng = null;
+
+  const ansichten = ['vBald', 'vLogin', 'vChef', 'vLaden'];
+  const zeige = v => {
+    ansichten.forEach(a => $(a).classList.toggle('hide', a !== v));
+    $('bAbmelden').classList.toggle('hide', v !== 'vChef');
+    $('reiter').classList.toggle('hide', v !== 'vChef');
+  };
+
+  /* ---- Anmelden ---- */
+  async function laden() {
+    const r = await Aras.rpc('admin_lieferservice', { p_laden: LADEN });
+    if (r.fehler) {
+      if (/function .* does not exist|Could not find the function/i.test(r.fehler)) {
+        zeige('vLogin'); return meldung($('mLogin'), 'Der Lieferservice ist in der Datenbank noch nicht eingerichtet (SQL-Update 3 fehlt).', 'fehler');
+      }
+      await sb.auth.signOut({ scope: 'local' });
+      zeige('vLogin'); return meldung($('mLogin'), r.fehler, 'fehler');
+    }
+    daten = r.daten; zeichnen(); zeige('vChef');
+  }
+  $('fLogin').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const email = $('iMail').value.trim(), pw = $('iPw').value;
+    if (!email || !pw) return meldung($('mLogin'), 'Bitte E-Mail und Passwort eingeben.', 'fehler');
+    await Aras.laedt($('bLogin'), async () => {
+      const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+      if (error) return meldung($('mLogin'), Aras.fehlerText(error), 'fehler');
+      $('iPw').value = ''; meldung($('mLogin'), '', '');
+      await laden();
+    });
+  });
+  $('bAbmelden').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); zeige('vLogin'); };
+
+  /* ---- Anzeigen ---- */
+  const komma = n => String(Number(n)).replace('.', ',');
+  const zahl = v => Number(String(v).replace(',', '.').trim());
+  function schalterZeichnen() {
+    const i = daten.info;
+    $('schalter').classList.toggle('an', i.aktiv);
+    $('sTitel').textContent = i.aktiv ? 'Lieferservice ist AN' : 'Lieferservice ist AUS';
+    const bz = Liefer.bestellzeit(i.zeiten);
+    $('sText').textContent = i.aktiv
+      ? (bz.offen ? 'Kunden können jetzt bestellen (bis ' + bz.bis + ' Uhr).' : 'Eingeschaltet. Bestellen geht wieder ' + (bz.wieder || 'zu den Bestellzeiten') + '.')
+      : 'Kunden können gerade nicht bestellen.';
+    $('bSchalten').textContent = i.aktiv ? 'Ausschalten' : 'Einschalten';
+    $('bSchalten').className = 'btn ' + (i.aktiv ? 'btn-hell' : 'btn-rot');
+    $('zahlen').innerHTML =
+      '<div><b>' + daten.klicks_heute + '</b><span>Bestellungen heute</span></div>' +
+      '<div><b>' + daten.klicks_7 + '</b><span>letzte 7 Tage</span></div>' +
+      '<div><b>' + daten.klicks_30 + '</b><span>letzte 30 Tage</span></div>' +
+      '<div><b>' + Liefer.euro(Math.round(daten.summe_30 * 100)).replace(',00', '') + '</b><span>Umsatz 30 Tage</span></div>';
+    $('plzStat').textContent = (daten.plz_30 && daten.plz_30.length
+      ? 'Nach PLZ (30 Tage): ' + daten.plz_30.map(x => x.plz + ' (' + x.n + ')').join(', ') + '. '
+      : '') + 'Gezählt wird jeder Druck auf den WhatsApp-Knopf, auch wenn der Kunde danach nicht sendet.';
+  }
+  function zeichnen() {
+    const i = daten.info;
+    schalterZeichnen();
+    $('eWa').value = i.whatsapp ? '+' + i.whatsapp : '';
+    document.querySelectorAll('input[name=art]').forEach(r => { r.checked = r.value === i.gebiet_art; });
+    plz = (i.plz_liste || []).slice(); plzZeichnen();
+    $('eRadius').value = komma(i.radius_km);
+    lat = i.lat; lng = i.lng; standortZeichnen();
+    $('eMin').value = komma(i.mindestwert); $('eGeb').value = komma(i.liefergebuehr);
+    const za = i.zahlarten || [];
+    $('eZahl').innerHTML = Array.from(new Set(ZAHLARTEN.concat(za))).map(z =>
+      '<label><input type="checkbox" value="' + esc(z) + '"' + (za.includes(z) ? ' checked' : '') + '>' + esc(z) + '</label>').join('');
+    $('eTage').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(t => {
+      const v = String((i.zeiten || {})[t] || ''), vb = v ? v.split('-') : ['12:00', '20:30'];
+      return '<div class="tag" data-tag="' + t + '"><label><input type="checkbox"' + (v ? ' checked' : '') + '>' + Liefer.TAGE[t] + '</label>' +
+        '<input type="time" value="' + vb[0] + '"' + (v ? '' : ' disabled') + ' aria-label="von"><input type="time" value="' + vb[1] + '"' + (v ? '' : ' disabled') + ' aria-label="bis"></div>';
+    }).join('');
+    $('eZeit').value = i.lieferzeit_text || ''; $('eHinweis').value = i.hinweis || ''; $('ePause').value = i.pause_text || '';
+    artUmschalten();
+  }
+  $('eTage').addEventListener('change', e => {
+    if (e.target.type !== 'checkbox') return;
+    e.target.closest('.tag').querySelectorAll('input[type=time]').forEach(x => { x.disabled = !e.target.checked; });
+  });
+  function art() { const r = document.querySelector('input[name=art]:checked'); return r ? r.value : 'plz'; }
+  function artUmschalten() {
+    $('boxPlz').classList.toggle('hide', art() === 'radius');
+    $('boxRadius').classList.toggle('hide', art() === 'plz');
+  }
+  $('eArt').addEventListener('change', artUmschalten);
+
+  function plzZeichnen() {
+    $('plzChips').innerHTML = plz.length ? plz.map(p => '<span>' + esc(p) + '<button type="button" data-weg="' + esc(p) + '" aria-label="' + esc(p) + ' entfernen">✕</button></span>').join('')
+      : '<span style="background:none;color:#999;padding-left:0">Noch keine PLZ eingetragen.</span>';
+  }
+  $('plzChips').addEventListener('click', e => { const b = e.target.closest('[data-weg]'); if (b) { plz = plz.filter(p => p !== b.dataset.weg); plzZeichnen(); } });
+  function plzDazu() {
+    const v = $('ePlzNeu').value.trim();
+    if (!/^\d{5}$/.test(v)) return meldung($('mSpeichern'), 'Bitte eine fünfstellige PLZ eingeben.', 'fehler');
+    if (!plz.includes(v)) plz.push(v);
+    plz.sort(); $('ePlzNeu').value = ''; plzZeichnen(); meldung($('mSpeichern'), 'PLZ ' + v + ' hinzugefügt. Bitte unten speichern.', 'info');
+  }
+  $('bPlzNeu').onclick = plzDazu;
+  $('ePlzNeu').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); plzDazu(); } });
+
+  function standortZeichnen() {
+    const l = daten.info.laden;
+    $('standort').innerHTML = lat != null
+      ? 'Mittelpunkt: ' + esc(l.strasse + ', ' + l.plz + ' ' + l.ort) + ' (' + lat.toFixed(5) + ', ' + lng.toFixed(5) + ') · <a href="https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lng + '#map=15/' + lat + '/' + lng + '" target="_blank" rel="noopener">auf Karte ansehen</a>'
+      : 'Der Standort des Ladens ist noch nicht bestimmt. Bitte auf den Knopf darunter drücken.';
+  }
+  async function standortBestimmen(knopf) {
+    const l = daten.info.laden;
+    await Aras.laedt(knopf, async () => {
+      try {
+        const g = await Liefer.geocode(l.strasse, l.plz, l.ort);
+        if (!g) return meldung($('mSpeichern'), 'Ladenadresse wurde nicht gefunden.', 'fehler');
+        lat = g.lat; lng = g.lng; standortZeichnen();
+        meldung($('mSpeichern'), 'Standort gefunden. Bitte unten speichern.', 'info');
+      } catch (e) { meldung($('mSpeichern'), 'Standort konnte gerade nicht bestimmt werden. Bitte nochmal versuchen.', 'fehler'); }
+    });
+  }
+  $('bStandort').onclick = () => standortBestimmen($('bStandort'));
+
+  /* ---- Adresse testen (mit den Werten im Formular, auch ungespeichert) ---- */
+  $('bTest').onclick = async () => {
+    const t = $('tAdr').value.trim(), m = t.match(/^(.*?),?\s*(\d{5})\s*(.*)$/);
+    if (!m) return meldung($('mTest'), 'Bitte so eingeben: Straße Nr., PLZ Ort', 'fehler');
+    const info = { gebiet_art: art(), plz_liste: plz, radius_km: zahl($('eRadius').value), lat, lng };
+    await Aras.laedt($('bTest'), async () => {
+      const r = await Liefer.gebietPruefen(info, m[1].trim(), m[2], m[3].trim());
+      const entf = r.km != null ? ' (' + komma(r.km.toFixed(1)) + ' km Luftlinie)' : '';
+      if (r.ok) return meldung($('mTest'), '✓ Ja, dorthin wird geliefert' + entf + '.', 'ok');
+      meldung($('mTest'), {
+        plz: '✕ Nein: PLZ ' + m[2] + ' ist nicht freigegeben.',
+        radius: '✕ Nein: außerhalb des Umkreises' + entf + '.',
+        nicht_gefunden: 'Adresse nicht gefunden.',
+        fehler: 'Prüfung hat nicht geklappt (Standort des Ladens fehlt oder keine Verbindung).'
+      }[r.grund], 'fehler');
+    });
+  };
+
+  /* ---- Speichern ---- */
+  function formular(aktiv) {
+    const zeiten = {};
+    document.querySelectorAll('#eTage .tag').forEach(d => {
+      const [c, von, bis] = d.querySelectorAll('input');
+      zeiten[d.dataset.tag] = c.checked && von.value && bis.value ? von.value + '-' + bis.value : '';
+    });
+    return {
+      aktiv, whatsapp: $('eWa').value, gebiet_art: art(), plz_liste: plz, radius_km: zahl($('eRadius').value) || 3, lat, lng,
+      mindestwert: zahl($('eMin').value) || 0, liefergebuehr: zahl($('eGeb').value) || 0,
+      zahlarten: [...document.querySelectorAll('#eZahl input:checked')].map(x => x.value),
+      zeiten, lieferzeit_text: $('eZeit').value, hinweis: $('eHinweis').value, pause_text: $('ePause').value
+    };
+  }
+  $('fEinst').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    for (const d of document.querySelectorAll('#eTage .tag')) {
+      const [c, von, bis] = d.querySelectorAll('input');
+      if (c.checked && von.value >= bis.value) return meldung($('mSpeichern'), Liefer.TAGE[d.dataset.tag] + ': „bis“ muss nach „von“ liegen.', 'fehler');
+    }
+    if (art() !== 'plz' && lat == null) await standortBestimmen($('bStandort'));
+    const r = await Aras.laedt($('bSpeichern'), () => Aras.rpc('admin_lieferservice_setzen', { p_laden: LADEN, p: formular(daten.info.aktiv) }));
+    if (r.fehler) return meldung($('mSpeichern'), r.fehler, 'fehler');
+    daten = r.daten; zeichnen();
+    meldung($('mSpeichern'), '✓ Gespeichert.', 'ok');
+    setTimeout(() => meldung($('mSpeichern'), '', ''), 4000);
+    Aras.toast('Gespeichert');
+  });
+
+  $('bSchalten').onclick = async () => {
+    const an = !daten.info.aktiv;
+    if (!an && !confirm('Lieferservice wirklich ausschalten? Kunden können dann nicht mehr bestellen.')) return;
+    const r = await Aras.laedt($('bSchalten'), () => Aras.rpc('admin_lieferservice_schalten', { p_laden: LADEN, p_an: an }));
+    if (r.fehler) return meldung($('mSchalter'), r.fehler, 'fehler');
+    meldung($('mSchalter'), '', '');
+    daten = r.daten; schalterZeichnen();
+    Aras.toast(an ? 'Lieferservice ist AN' : 'Lieferservice ist AUS');
+  };
+
+  (async () => {
+    if (!sb) return zeige('vBald');
+    const { data } = await sb.auth.getSession();
+    if (data.session) await laden(); else zeige('vLogin');
+  })();
+}
+</script>
+</body>
+</html>
