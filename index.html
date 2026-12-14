@@ -82,6 +82,7 @@ header.kopf { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19;
 .buehne h1 em { font-style: normal; color: var(--rot); }
 .buehne p.lead { font-size: clamp(18px, 2vw, 21px); color: var(--auf-dunkel-leise); margin: 0 0 34px; max-width: 36ch; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+[hidden] { display: none !important; }
 .knopf { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 14px; transition: background .15s, transform .15s; }
 .knopf svg { width: 20px; height: 20px; flex: none; }
 .knopf.voll { background: var(--rot); color: #fff; }
@@ -294,6 +295,7 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
         <h1>Döner und <em>Steinofen-Pizza</em> aus Lünen.</h1>
         <p class="lead">Frisch vom Spieß und heiß aus dem Ofen. Halal, handgemacht und seit 25 Jahren für unsere Gäste da.</p>
         <div class="knoepfe">
+          <a class="knopf voll" href="/bestellen/" data-liefer hidden>Jetzt liefern lassen</a>
           <a class="knopf voll" href="#speisekarte">Speisekarte ansehen</a>
           <a class="knopf hell" href="tel:+492306965404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>02306 96 54 04</a>
         </div>
@@ -459,6 +461,17 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
 (function(){var d=document.getElementById("foto-gross");if(!d||!d.showModal)return;var im=d.querySelector("img"),t=d.querySelector("span");
 document.addEventListener("click",function(e){var b=e.target.closest(".mini");if(b){im.src=b.dataset.gross;im.alt=b.dataset.alt;t.textContent=b.dataset.alt;d.showModal();return;}
 if(e.target===d||e.target.closest("dialog.foto-gross button"))d.close();});})();
+</script>
+<script src="/kunden/js/config.js"></script>
+<script>
+/* Lieferservice-Knopf nur zeigen, wenn der Lieferservice eingeschaltet ist */
+(function () {
+  if (!window.ARAS_SUPABASE_URL || !window.fetch) return;
+  fetch(window.ARAS_SUPABASE_URL + '/rest/v1/rpc/lieferservice_info', { method: 'POST', headers: { apikey: window.ARAS_SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{"p_laden":"aras-grill"}' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (i) { if (i && i.aktiv) document.querySelectorAll('[data-liefer]').forEach(function (a) { a.hidden = false; }); })
+    .catch(function () {});
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lieferservice – Aras Grill</title>
+<meta name="description" content="Aras Grill liefert: Döner, Steinofen-Pizza, Lahmacun und mehr. Adresse eingeben, Warenkorb füllen, per WhatsApp bestellen.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(/kunden/fonts/outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(/kunden/fonts/outfit-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(/kunden/fonts/outfit-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(/kunden/fonts/outfit-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:800;font-display:swap;src:url(/kunden/fonts/outfit-latin-800-normal.woff2) format('woff2')}
+:root{--rot:#E4251E;--anth:#141414;--karte:#1d1d1d;--karte2:#252525;--linie:#2c2c2c;--text:#f4f1ec;--leise:#a9a49c;--gruen:#25D366;--gruen-d:#128C4B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:120px}
+body{background:var(--anth);color:var(--text);font-family:Outfit,system-ui,sans-serif;font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.hide{display:none!important}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.kopf{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;max-width:680px;margin:0 auto}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.marke img{width:22px;height:28px}
+.marke small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--leise);border:1.5px solid var(--linie);border-radius:99px;padding:3px 9px}
+.kopf a.tel{font-size:15px;font-weight:600;color:var(--leise);text-decoration:none}
+.vorschau{background:#5a4a12;color:#ffd666;font-weight:600;font-size:14px;text-align:center;padding:8px 12px}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:18px 0 8px}
+.sub{color:var(--leise)}
+.box{background:var(--karte);border:1px solid var(--linie);border-radius:22px;padding:18px;margin-top:16px}
+.feld{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;margin-top:14px}
+.feld input,.feld textarea,.feld select{font:500 18px Outfit,sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid #333;background:#141414;color:#fff;outline:none;width:100%}
+.feld textarea{min-height:76px;resize:vertical}
+.feld input:focus,.feld textarea:focus{border-color:var(--rot)}
+.reihe2{display:grid;grid-template-columns:130px 1fr;gap:10px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;font:700 18px/1 Outfit,sans-serif;min-height:58px;padding:0 20px;border-radius:16px;border:0;cursor:pointer;text-decoration:none;margin-top:16px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-rot{background:var(--rot);color:#fff}
+.btn-hell{background:var(--karte2);color:#fff;border:1px solid #333}
+.btn-wa{background:var(--gruen);color:#06301a;font-size:19px}
+.btn-wa svg{width:24px;height:24px}
+.meldung{border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600;font-size:16px}
+.meldung.ok{background:#12351f;color:#8ff0b0}
+.meldung.fehler{background:#3a1311;color:#ffb4ae}
+.meldung.info{background:var(--karte2);color:var(--text)}
+.klein{font-size:13px;color:var(--leise);margin-top:10px}
+.klein a{color:var(--leise)}
+.lade{display:inline-block;width:22px;height:22px;border:3px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:dreh .8s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+/* Adresse bestätigt */
+.adr{display:flex;align-items:center;gap:12px;background:var(--karte);border:1px solid var(--linie);border-radius:16px;padding:12px 14px;margin-top:8px}
+.adr .punkt{width:34px;height:34px;border-radius:50%;background:#12351f;color:#8ff0b0;display:grid;place-items:center;flex:none;font-weight:800}
+.adr div{flex:1;min-width:0;font-size:15px}
+.adr b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adr span{color:var(--leise)}
+.adr button{all:unset;cursor:pointer;color:var(--leise);text-decoration:underline;font-size:14px}
+.infos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.infos span{font-size:13px;font-weight:600;color:var(--leise);border:1.5px solid var(--linie);border-radius:99px;padding:4px 10px}
+.infos b{color:var(--text)}
+/* Speisekarte */
+nav.chips{position:sticky;top:0;z-index:5;background:var(--anth);border-bottom:1px solid var(--linie);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;margin-top:14px}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:none;color:var(--text);text-decoration:none;font-weight:500;font-size:15px;padding:7px 14px;border-radius:99px;background:var(--karte)}
+nav.chips a.on{background:var(--rot)}
+section.kat{padding-top:26px}
+section.kat h2{font-weight:800;font-size:26px;display:flex;align-items:center;gap:10px}
+section.kat h2::before{content:"";width:6px;height:22px;background:var(--rot);border-radius:2px}
+section.kat .sub{font-size:15px;margin-top:2px}
+.art{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linie)}
+.art .bild{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--linie);background:#111}
+.art .bild img{width:100%;height:100%;object-fit:cover;display:block}
+.art .txt{flex:1;min-width:0}
+.art .txt h3{font-weight:600;font-size:18px;line-height:1.25}
+.art .txt h3 .nr{color:var(--leise);font-weight:500;font-size:14px;margin-right:6px}
+.art .txt p{color:var(--leise);font-size:14px;margin-top:2px}
+.art .veg{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7fd18b;border:1px solid #2f5a36;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.knoepfe{display:flex;gap:6px;flex:none}
+.plus{all:unset;box-sizing:border-box;cursor:pointer;min-width:52px;height:46px;padding:0 12px;border-radius:14px;background:var(--karte2);border:1.5px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;text-align:center;position:relative}
+.plus:active{transform:scale(.96)}
+.plus .p{font-weight:700;font-size:15px;white-space:nowrap}
+.plus .g{font-size:11px;color:var(--leise);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.plus .zahl{position:absolute;top:-8px;right:-8px;background:var(--rot);color:#fff;font-weight:800;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 5px}
+/* Leiste unten */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#141414 30%)}
+.leiste button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:648px;margin:0 auto;background:var(--rot);color:#fff;border-radius:18px;padding:16px 20px;font-weight:700;font-size:18px;box-shadow:0 14px 30px -12px #e4251eaa}
+.leiste .anz{background:#ffffff2e;border-radius:10px;padding:2px 10px;font-size:15px}
+/* Warenkorb */
+.posten{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--linie)}
+.posten:first-child{padding-top:4px}
+.posten .n{font-weight:600}
+.posten .n small{display:block;color:var(--leise);font-weight:500;font-size:14px}
+.posten .pr{font-weight:700;text-align:right;white-space:nowrap}
+.menge{display:flex;align-items:center;gap:4px}
+.menge button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:12px;background:var(--karte2);border:1px solid #333;display:grid;place-items:center;font-size:22px;font-weight:700}
+.menge span{min-width:30px;text-align:center;font-weight:700}
+.posten input{grid-column:1/-1;font:500 15px Outfit,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid #333;background:#141414;color:#fff;outline:none;width:100%}
+.summe{display:flex;justify-content:space-between;padding:6px 0;color:var(--leise)}
+.summe.gesamt{color:var(--text);font-weight:800;font-size:21px;border-top:1px solid var(--linie);margin-top:6px;padding-top:12px}
+.fehlt{background:#3a2a0f;color:#ffd27a;border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:600;font-size:15px}
+.wahl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.wahl label{display:flex;align-items:center;gap:8px;background:#141414;border:1.5px solid #333;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+.wahl input{accent-color:var(--rot);width:18px;height:18px}
+.leer{text-align:center;color:var(--leise);padding:30px 0}
+.fertig{text-align:center;padding:30px 0}
+.fertig .gross{font-size:64px}
+footer{max-width:680px;margin:40px auto 0;padding:0 16px;color:var(--leise);font-size:13px;text-align:center}
+footer a{color:var(--leise)}
+</style>
+</head>
+<body>
+<div class="vorschau hide" id="vorschau">Vorschau für den Chef – Kunden sehen diese Seite erst, wenn der Lieferservice eingeschaltet ist.</div>
+<header class="kopf">
+  <a class="marke" href="/"><img src="/app/zeichen.svg" alt="">Aras Grill <small>Lieferservice</small></a>
+  <a class="tel" id="telKopf" href="tel:+492306965404">Anrufen</a>
+</header>
+
+<!-- Laden -->
+<div class="wrap" id="vLaden" style="text-align:center;padding-top:80px"><span class="lade"></span></div>
+
+<!-- Geschlossen -->
+<div class="wrap hide" id="vZu">
+  <h1 id="zuTitel">Lieferservice gerade geschlossen</h1>
+  <p class="sub" id="zuText"></p>
+  <a class="btn btn-hell" href="/speisekarte/">Speisekarte ansehen</a>
+  <a class="btn btn-rot" id="zuTel" href="tel:+492306965404">Anrufen &amp; abholen</a>
+</div>
+
+<!-- Schritt 1: Adresse -->
+<div class="wrap hide" id="vAdresse">
+  <h1>Wohin sollen wir liefern?</h1>
+  <p class="sub">Gib zuerst deine Adresse ein. Dann siehst du sofort, ob wir zu dir liefern.</p>
+  <form class="box" id="fAdresse" novalidate>
+    <label class="feld">Straße und Hausnummer<input id="aStrasse" autocomplete="address-line1" placeholder="z. B. Münsterstraße 12" required></label>
+    <div class="reihe2">
+      <label class="feld">PLZ<input id="aPlz" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="44534" required></label>
+      <label class="feld">Ort<input id="aOrt" autocomplete="address-level2" placeholder="Lünen" required></label>
+    </div>
+    <button class="btn btn-rot" id="bPruefen" type="submit">Liefergebiet prüfen</button>
+    <div id="mAdresse"></div>
+    <p class="klein" id="osmHinweis">Zur Prüfung des Liefergebiets wird die Adresse an OpenStreetMap (Nominatim) übermittelt. Adresssuche © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>. <a href="/datenschutz/#lieferservice">Datenschutz</a></p>
+  </form>
+</div>
+
+<!-- Schritt 2: Speisekarte -->
+<div class="hide" id="vKarte">
+  <div class="wrap">
+    <div class="adr"><span class="punkt">✓</span><div><b id="adrText"></b><span>Wir liefern zu dir</span></div><button type="button" data-adresse-aendern>Ändern</button></div>
+    <div class="infos" id="infos"></div>
+    <p class="klein" id="hinweis"></p>
+  </div>
+  <nav class="chips" id="chips" aria-label="Kategorien"></nav>
+  <main class="wrap" id="karte"></main>
+</div>
+
+<!-- Schritt 3: Warenkorb -->
+<div class="wrap hide" id="vKorb">
+  <h1>Dein Warenkorb</h1>
+  <div class="box" id="posten"></div>
+  <div class="box">
+    <div class="summe"><span>Zwischensumme</span><span id="sZwischen"></span></div>
+    <div class="summe"><span>Liefergebühr</span><span id="sGebuehr"></span></div>
+    <div class="summe gesamt"><span>Gesamt</span><span id="sGesamt"></span></div>
+    <div class="fehlt hide" id="sFehlt"></div>
+  </div>
+  <form class="box" id="fKunde" novalidate>
+    <h2 style="font-size:20px">Deine Angaben</h2>
+    <div class="adr" style="margin-top:12px"><span class="punkt">✓</span><div><b id="adrText2"></b><span>Lieferadresse</span></div><button type="button" data-adresse-aendern>Ändern</button></div>
+    <label class="feld">Name<input id="kName" autocomplete="name" required></label>
+    <label class="feld">Telefon (für Rückfragen)<input id="kTel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    <label class="feld">Klingel, Etage, Hinterhaus (freiwillig)<input id="kKlingel" maxlength="80"></label>
+    <div class="feld">Bezahlung bei Lieferung<div class="wahl" id="kZahl"></div></div>
+    <label class="feld">Anmerkung zur Bestellung (freiwillig)<textarea id="kNotiz" maxlength="300" placeholder="z. B. Besteck dazu, bitte nicht klingeln (Baby schläft)"></textarea></label>
+  </form>
+  <button class="btn btn-wa" id="bWhatsapp" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1A11.7 11.7 0 0 0 12 .3C5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></svg>Per WhatsApp bestellen</button>
+  <div id="mKorb"></div>
+  <p class="klein">Es öffnet sich WhatsApp mit deiner fertigen Bestellung. Erst wenn du dort auf <b>Senden</b> drückst, ist die Bestellung bei uns. Wir antworten dir mit der Lieferzeit. Mit dem Senden gelten die Angaben in unserer <a href="/datenschutz/#lieferservice">Datenschutzerklärung</a>.</p>
+  <button class="btn btn-hell" type="button" id="bWeiterEssen">Weiter aussuchen</button>
+</div>
+
+<!-- Schritt 4: Gesendet -->
+<div class="wrap hide" id="vFertig">
+  <div class="fertig">
+    <div class="gross">📲</div>
+    <h1>Fast geschafft!</h1>
+    <p class="sub">Drück jetzt in WhatsApp auf <b>Senden</b>. Wir melden uns dort mit der Lieferzeit.</p>
+    <p class="sub" style="margin-top:14px">WhatsApp hat sich nicht geöffnet?</p>
+    <a class="btn btn-wa" id="bNochmal" href="#">WhatsApp nochmal öffnen</a>
+    <button class="btn btn-hell" type="button" id="bNeu">Neue Bestellung beginnen</button>
+  </div>
+</div>
+
+<div class="leiste hide" id="leiste"><button type="button" id="bKorb"><span><span class="anz" id="lAnz">0</span> Warenkorb</span><span id="lSumme">0,00 €</span></button></div>
+
+<footer>
+  <p>Aras Grill · Münsterstraße 60 · 44534 Lünen · <a href="tel:+492306965404">02306 96 54 04</a></p>
+  <p style="margin-top:6px">Alle Preise in Euro inkl. MwSt. · <a href="/speisekarte/">Speisekarte</a> · <a href="/datenschutz/">Datenschutz &amp; Impressum</a></p>
+</footer>
+
+<script src="/kunden/js/config.js"></script>
+<script src="lieferung.js"></script>
+<script>
+(function () {
+  /* ====== Einstellungen dieser Seite (pro Laden) ====== */
+  var LADEN = 'aras-grill';          // Kennung des Ladens in der Datenbank
+  var KARTE_URL = '/speisekarte/';   // Speisekarte, aus der die Gerichte gelesen werden
+  var NAMEN_PRAEFIX = { pizza: 'Pizza ' };  // Kategorie-Vorsatz in der WhatsApp-Nachricht
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var euro = Liefer.euro;
+  var VORSCHAU = /[?&]vorschau=1/.test(location.search);
+  var SPEICHER = 'aras-lieferung-' + LADEN;
+
+  var info = null, karte = [], artikelNachId = {};
+  var zustand = { adresse: null, korb: [], kunde: {} };
+  try { var s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s) zustand = Object.assign(zustand, s); } catch (e) {}
+  function merken() { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
+
+  var ansichten = ['vLaden', 'vZu', 'vAdresse', 'vKarte', 'vKorb', 'vFertig'];
+  function zeige(v) {
+    ansichten.forEach(function (a) { $(a).classList.toggle('hide', a !== v); });
+    $('leiste').classList.toggle('hide', v !== 'vKarte' || !anzahl());
+    window.scrollTo(0, 0);
+  }
+  function meldung(el, text, art) { el.innerHTML = text ? '<div class="meldung ' + art + '" role="' + (art === 'fehler' ? 'alert' : 'status') + '">' + esc(text) + '</div>' : ''; }
+
+  /* ====== Speisekarte aus /speisekarte/ lesen ====== */
+  function cent(t) { var m = String(t).replace(/\s/g, '').match(/(\d+),(\d{2})/); return m ? +m[1] * 100 + +m[2] : null; }
+  function karteLaden() {
+    return fetch(KARTE_URL).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      karte = [];
+      doc.querySelectorAll('main section[id]').forEach(function (sek) {
+        var h = sek.querySelector('h2'), sub = sek.querySelector('.sub');
+        var spalten = [].slice.call(sek.querySelectorAll('.colhead span')).map(function (x) { return x.textContent.trim(); }).filter(Boolean);
+        var kat = { id: sek.id, titel: h ? h.textContent.trim() : sek.id, sub: sub ? sub.textContent.trim() : '', artikel: [] };
+        sek.querySelectorAll('li.item').forEach(function (li, i) {
+          var nr = li.querySelector('.nr'), h3 = li.querySelector('h3'), d = li.querySelector('.desc'), b = li.querySelector('.mini');
+          var preise = [].slice.call(li.querySelectorAll('.price'));
+          var varianten = preise.map(function (p, j) {
+            var label = preise.length > 1 ? (spalten[j] || '') : '';
+            return { label: label, cent: cent(p.textContent) };
+          }).filter(function (v) { return v.cent != null; });
+          if (!h3 || !varianten.length) return;
+          var a = {
+            id: sek.id + '-' + (nr && nr.textContent.trim() ? nr.textContent.trim() : 'x' + i),
+            nr: nr ? nr.textContent.trim() : '', name: h3.textContent.trim(), desc: d ? d.textContent.trim() : '',
+            veg: !!li.querySelector('.tag.veg'), bild: b ? b.getAttribute('data-gross') : null,
+            varianten: varianten, kat: sek.id
+          };
+          if (a.bild) a.bild = new URL(a.bild, new URL(KARTE_URL, location.href)).href;
+          kat.artikel.push(a); artikelNachId[a.id] = a;
+        });
+        if (kat.artikel.length) karte.push(kat);
+      });
+      if (!karte.length) throw 0;
+    });
+  }
+
+  function karteZeichnen() {
+    $('chips').innerHTML = karte.map(function (k) { return '<a href="#' + k.id + '">' + esc(k.titel.replace('Steinofen-', '')) + '</a>'; }).join('');
+    $('karte').innerHTML = karte.map(function (k) {
+      return '<section class="kat" id="' + k.id + '"><h2>' + esc(k.titel) + '</h2>' + (k.sub ? '<p class="sub">' + esc(k.sub) + '</p>' : '') +
+        k.artikel.map(function (a) {
+          return '<div class="art">' + (a.bild ? '<span class="bild"><img src="' + esc(a.bild) + '" alt="" loading="lazy"></span>' : '') +
+            '<div class="txt"><h3>' + (a.nr ? '<span class="nr">' + esc(a.nr) + '</span>' : '') + esc(a.name) + (a.veg ? '<span class="veg">veg</span>' : '') + '</h3>' +
+            (a.desc ? '<p>' + esc(a.desc) + '</p>' : '') + '</div><div class="knoepfe">' +
+            a.varianten.map(function (v, j) {
+              return '<button type="button" class="plus" data-add="' + esc(a.id) + '" data-v="' + j + '" aria-label="' + esc(a.name + (v.label ? ' ' + v.label : '') + ' in den Warenkorb') + '">' +
+                (v.label ? '<span class="g">' + esc(v.label) + '</span>' : '') + '<span class="p">+ ' + euro(v.cent) + '</span><span class="zahl hide"></span></button>';
+            }).join('') + '</div></div>';
+        }).join('') + '</section>';
+    }).join('');
+    zahlenAktualisieren();
+    chipsBeobachten();
+  }
+  function chipsBeobachten() {
+    var links = [].slice.call($('chips').querySelectorAll('a'));
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('on', l.hash === '#' + e.target.id); });
+        var a = $('chips').querySelector('a.on');
+        if (a) $('chips').scrollTo({ left: a.offsetLeft - ($('chips').clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('section.kat').forEach(function (s) { io.observe(s); });
+  }
+
+  /* ====== Warenkorb ====== */
+  function anzahl() { return zustand.korb.reduce(function (s, p) { return s + p.menge; }, 0); }
+  function zwischensumme() { return zustand.korb.reduce(function (s, p) { return s + p.menge * p.cent; }, 0); }
+  function gebuehr() { return Math.round(Number(info.liefergebuehr || 0) * 100); }
+  function mindest() { return Math.round(Number(info.mindestwert || 0) * 100); }
+
+  function hinzufuegen(id, v) {
+    var a = artikelNachId[id]; if (!a) return;
+    var vari = a.varianten[v];
+    var p = zustand.korb.find(function (x) { return x.id === id && x.v === v && !x.wunsch; });
+    if (p) p.menge++;
+    else zustand.korb.push({ id: id, v: +v, menge: 1, cent: vari.cent, nr: a.nr, name: (NAMEN_PRAEFIX[a.kat] || '') + a.name, label: vari.label, wunsch: '' });
+    merken(); zahlenAktualisieren();
+    if (navigator.vibrate) navigator.vibrate(20);
+  }
+  function zahlenAktualisieren() {
+    document.querySelectorAll('[data-add]').forEach(function (b) {
+      var n = zustand.korb.filter(function (p) { return p.id === b.dataset.add && p.v === +b.dataset.v; }).reduce(function (s, p) { return s + p.menge; }, 0);
+      var z = b.querySelector('.zahl'); z.textContent = n; z.classList.toggle('hide', !n);
+    });
+    $('lAnz').textContent = anzahl();
+    $('lSumme').textContent = euro(zwischensumme());
+    $('leiste').classList.toggle('hide', $('vKarte').classList.contains('hide') || !anzahl());
+  }
+  $('karte').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-add]'); if (b) hinzufuegen(b.dataset.add, +b.dataset.v);
+  });
+
+  function korbZeichnen() {
+    var k = zustand.korb;
+    $('posten').innerHTML = k.length ? k.map(function (p, i) {
+      return '<div class="posten"><div class="n">' + esc(p.name) + (p.label ? ' (' + esc(p.label) + ')' : '') +
+        '<small>' + (p.nr ? 'Nr. ' + esc(p.nr) + ' · ' : '') + euro(p.cent) + ' pro Stück</small></div>' +
+        '<div class="pr">' + euro(p.cent * p.menge) + '</div>' +
+        '<input data-wunsch="' + i + '" maxlength="80" placeholder="Wunsch, z. B. ohne Zwiebeln, scharf" value="' + esc(p.wunsch) + '">' +
+        '<div class="menge" style="grid-column:1/-1"><button type="button" data-minus="' + i + '" aria-label="weniger">−</button><span>' + p.menge + '</span><button type="button" data-mehr="' + i + '" aria-label="mehr">+</button></div></div>';
+    }).join('') : '<p class="leer">Noch nichts im Warenkorb.</p>';
+    var z = zwischensumme(), g = gebuehr(), m = mindest();
+    $('sZwischen').textContent = euro(z);
+    $('sGebuehr').textContent = g ? euro(g) : 'kostenlos';
+    $('sGesamt').textContent = euro(z + g);
+    var fehlt = m - z;
+    $('sFehlt').classList.toggle('hide', fehlt <= 0);
+    $('sFehlt').textContent = 'Mindestbestellwert ' + euro(m) + ': Es fehlen noch ' + euro(fehlt) + '.';
+    $('bWhatsapp').disabled = !k.length || fehlt > 0;
+  }
+  $('posten').addEventListener('click', function (e) {
+    var m = e.target.closest('[data-minus]'), p = e.target.closest('[data-mehr]');
+    if (m) { var i = +m.dataset.minus; zustand.korb[i].menge--; if (zustand.korb[i].menge <= 0) zustand.korb.splice(i, 1); }
+    else if (p) zustand.korb[+p.dataset.mehr].menge++;
+    else return;
+    merken(); korbZeichnen(); zahlenAktualisieren();
+  });
+  $('posten').addEventListener('input', function (e) {
+    var w = e.target.closest('[data-wunsch]'); if (!w) return;
+    zustand.korb[+w.dataset.wunsch].wunsch = w.value; merken();
+  });
+
+  /* ====== Adresse ====== */
+  function adresseText(a) { return a.strasse + ', ' + a.plz + ' ' + a.ort; }
+  $('fAdresse').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = { strasse: $('aStrasse').value.trim(), plz: $('aPlz').value.trim(), ort: $('aOrt').value.trim() };
+    if (!a.strasse || !/\d/.test(a.strasse)) return meldung($('mAdresse'), 'Bitte Straße mit Hausnummer eingeben.', 'fehler');
+    if (!/^\d{5}$/.test(a.plz)) return meldung($('mAdresse'), 'Bitte eine fünfstellige Postleitzahl eingeben.', 'fehler');
+    if (!a.ort) return meldung($('mAdresse'), 'Bitte den Ort eingeben.', 'fehler');
+    var knopf = $('bPruefen'), alt = knopf.innerHTML;
+    knopf.disabled = true; knopf.innerHTML = '<span class="lade"></span>';
+    Liefer.gebietPruefen(info, a.strasse, a.plz, a.ort).then(function (r) {
+      knopf.disabled = false; knopf.innerHTML = alt;
+      if (r.ok) {
+        zustand.adresse = a; merken(); meldung($('mAdresse'), '', '');
+        zurKarte();
+        return;
+      }
+      var tel = info.laden.telefon || '';
+      var text = {
+        plz: 'Leider liefern wir (noch) nicht in die PLZ ' + a.plz + '. Du kannst aber gerne anrufen und abholen: ' + tel,
+        radius: 'Leider liegt deine Adresse außerhalb unseres Liefergebiets (bis ' + String(info.radius_km).replace('.', ',') + ' km). Du kannst gerne anrufen und abholen: ' + tel,
+        nicht_gefunden: 'Wir konnten diese Adresse nicht finden. Bitte Schreibweise prüfen, oder ruf uns an: ' + tel,
+        fehler: 'Die Prüfung hat gerade nicht geklappt. Bitte nochmal versuchen oder anrufen: ' + tel
+      }[r.grund] || 'Leider nicht möglich.';
+      meldung($('mAdresse'), text, 'fehler');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-adresse-aendern]')) return;
+    var a = zustand.adresse || {};
+    $('aStrasse').value = a.strasse || ''; $('aPlz').value = a.plz || ''; $('aOrt').value = a.ort || '';
+    zeige('vAdresse');
+  });
+
+  function zurKarte() {
+    $('adrText').textContent = adresseText(zustand.adresse);
+    zeige('vKarte');
+    zahlenAktualisieren();
+  }
+
+  /* ====== Kunde & WhatsApp ====== */
+  function kundeLaden() {
+    var k = zustand.kunde || {};
+    $('kName').value = k.name || ''; $('kTel').value = k.tel || ''; $('kKlingel').value = k.klingel || ''; $('kNotiz').value = k.notiz || '';
+    var za = info.zahlarten && info.zahlarten.length ? info.zahlarten : ['Bar'];
+    $('kZahl').innerHTML = za.map(function (z, i) {
+      return '<label><input type="radio" name="zahl" value="' + esc(z) + '"' + ((k.zahl ? k.zahl === z : i === 0) ? ' checked' : '') + '>' + esc(z) + '</label>';
+    }).join('');
+  }
+  function kundeLesen() {
+    var z = document.querySelector('input[name=zahl]:checked');
+    zustand.kunde = { name: $('kName').value, tel: $('kTel').value, klingel: $('kKlingel').value, notiz: $('kNotiz').value, zahl: z ? z.value : '' };
+    merken();
+  }
+  $('fKunde').addEventListener('input', function () { kundeLesen(); meldung($('mKorb'), '', ''); });
+  $('fKunde').addEventListener('change', kundeLesen);
+  $('bKorb').onclick = function () { korbZeichnen(); kundeLaden(); $('adrText2').textContent = adresseText(zustand.adresse); meldung($('mKorb'), '', ''); zeige('vKorb'); };
+  $('bWeiterEssen').onclick = zurKarte;
+
+  function nachricht() {
+    var k = zustand.kunde, a = zustand.adresse, z = zwischensumme(), g = gebuehr();
+    var zeilen = ['*Neue Lieferbestellung – ' + info.laden.name + '*', ''];
+    zustand.korb.forEach(function (p) {
+      zeilen.push('*' + p.menge + 'x ' + (p.nr ? 'Nr. ' + p.nr + ' ' : '') + p.name + (p.label ? ' (' + p.label + ')' : '') + '* – ' + euro(p.cent * p.menge));
+      if (p.wunsch && p.wunsch.trim()) zeilen.push('   ↳ ' + p.wunsch.trim());
+    });
+    zeilen.push('', 'Zwischensumme: ' + euro(z));
+    if (g) zeilen.push('Liefergebühr: ' + euro(g));
+    zeilen.push('*Gesamt: ' + euro(z + g) + '*', 'Zahlung: ' + (k.zahl || 'Bar'), '');
+    zeilen.push('*Lieferadresse*', k.name.trim(), a.strasse, a.plz + ' ' + a.ort);
+    if (k.klingel && k.klingel.trim()) zeilen.push('Klingel/Etage: ' + k.klingel.trim());
+    zeilen.push('Tel.: ' + k.tel.trim());
+    if (k.notiz && k.notiz.trim()) zeilen.push('', 'Anmerkung: ' + k.notiz.trim());
+    return zeilen.join('\n');
+  }
+  var waLink = '';
+  $('bWhatsapp').onclick = function () {
+    kundeLesen();
+    var k = zustand.kunde;
+    if (!k.name || !k.name.trim()) { meldung($('mKorb'), 'Bitte deinen Namen eintragen.', 'fehler'); $('kName').focus(); return; }
+    if (!k.tel || k.tel.replace(/\D/g, '').length < 6) { meldung($('mKorb'), 'Bitte deine Telefonnummer eintragen.', 'fehler'); $('kTel').focus(); return; }
+    if (!info.whatsapp) { meldung($('mKorb'), 'Die WhatsApp-Nummer des Ladens fehlt noch. Bitte im Chef-Bereich eintragen.', 'fehler'); return; }
+    if (zwischensumme() < mindest()) return;
+    waLink = 'https://wa.me/' + info.whatsapp + '?text=' + encodeURIComponent(nachricht());
+    if (!VORSCHAU) Liefer.rpc('lieferklick_melden', { p_laden: LADEN, p_plz: zustand.adresse.plz, p_summe: (zwischensumme() + gebuehr()) / 100, p_artikel: anzahl() }).catch(function () {});
+    $('bNochmal').href = waLink;
+    zeige('vFertig');
+    window.location.href = waLink;
+  };
+  $('bNeu').onclick = function () { zustand.korb = []; merken(); zahlenAktualisieren(); zurKarte(); };
+
+  /* ====== Start ====== */
+  function infosZeichnen() {
+    var t = [];
+    t.push('Mindestbestellwert <b>' + euro(mindest()) + '</b>');
+    t.push('Lieferung <b>' + (gebuehr() ? euro(gebuehr()) : 'kostenlos') + '</b>');
+    if (info.lieferzeit_text) t.push('<b>' + esc(info.lieferzeit_text) + '</b>');
+    $('infos').innerHTML = t.map(function (x) { return '<span>' + x + '</span>'; }).join('');
+    $('hinweis').textContent = info.hinweis || '';
+    $('osmHinweis').classList.toggle('hide', info.gebiet_art === 'plz');
+  }
+  function geschlossen(titel, text) {
+    $('zuTitel').textContent = titel; $('zuText').textContent = text; zeige('vZu');
+  }
+
+  Liefer.rpc('lieferservice_info', { p_laden: LADEN }).then(function (i) {
+    if (!i) throw 0;
+    info = i;
+    if (info.laden.telefon) {
+      var t = 'tel:+49' + info.laden.telefon.replace(/\D/g, '').replace(/^0/, '');
+      $('telKopf').href = t; $('zuTel').href = t;
+    }
+    if (VORSCHAU) $('vorschau').classList.remove('hide');
+    if (!info.aktiv && !VORSCHAU) return geschlossen('Lieferservice gerade geschlossen', info.pause_text || 'Im Moment nehmen wir keine Lieferbestellungen an. Du kannst gerne anrufen und abholen.');
+    var bz = Liefer.bestellzeit(info.zeiten);
+    if (!bz.offen && !VORSCHAU) return geschlossen('Gerade keine Lieferung', bz.wieder ? 'Lieferbestellungen sind wieder ' + bz.wieder + ' möglich.' : 'Im Moment nehmen wir keine Lieferbestellungen an.');
+    return karteLaden().then(function () {
+      karteZeichnen(); infosZeichnen();
+      // Warenkorb aufräumen, falls sich die Speisekarte geändert hat
+      zustand.korb = zustand.korb.filter(function (p) { var a = artikelNachId[p.id]; return a && a.varianten[p.v] && (p.cent = a.varianten[p.v].cent); });
+      merken(); zahlenAktualisieren();
+      if (zustand.adresse) {
+        // gespeicherte Adresse neu prüfen (Liefergebiet kann sich geändert haben)
+        var a = zustand.adresse;
+        return Liefer.gebietPruefen(info, a.strasse, a.plz, a.ort).then(function (r) {
+          if (r.ok) zurKarte();
+          else { $('aStrasse').value = a.strasse; $('aPlz').value = a.plz; $('aOrt').value = a.ort; zeige('vAdresse'); }
+        });
+      }
+      zeige('vAdresse');
+    });
+  }).catch(function () {
+    geschlossen('Gerade nicht erreichbar', 'Der Lieferservice konnte nicht geladen werden. Bitte versuch es gleich nochmal oder ruf uns an.');
+  });
+})();
+</script>
+</body>
+</html>
