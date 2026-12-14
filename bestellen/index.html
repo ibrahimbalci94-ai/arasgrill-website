@@ -102,6 +102,22 @@ section.kat .sub{font-size:15px;margin-top:2px}
 .wahl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .wahl label{display:flex;align-items:center;gap:8px;background:#141414;border:1.5px solid #333;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
 .wahl input{accent-color:var(--rot);width:18px;height:18px}
+.belag{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;background:var(--karte);color:var(--text);border-radius:24px 24px 0 0;max-height:92vh}
+.belag::backdrop{background:#000000b0}
+.belag form{padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;max-height:92vh}
+.belag .kopfz{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.belag h2{font-size:22px;font-weight:800;line-height:1.2}
+.belag .zu{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:var(--karte2);display:grid;place-items:center;font-size:18px;flex:none}
+.belag .inhalt{overflow:auto;margin:6px -4px 0;padding:0 4px}
+.belag h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--leise);margin:18px 0 8px;display:flex;justify-content:space-between}
+.belag h3 button{all:unset;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--text);text-decoration:underline;font-size:14px;font-weight:600}
+.belag .opt{display:flex;flex-wrap:wrap;gap:8px}
+.belag .opt label{display:flex;align-items:center;gap:8px;background:#141414;border:1.5px solid #333;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+.belag .opt label:has(input:checked){border-color:var(--rot);background:#2a1514}
+.belag .opt input{accent-color:var(--rot);width:18px;height:18px}
+.belag .opt small{color:var(--leise);font-weight:500}
+.belag .hinw{font-size:14px;color:#ffd27a;margin-top:10px}
+.belag .btn{flex:none}
 .leer{text-align:center;color:var(--leise);padding:30px 0}
 .fertig{text-align:center;padding:30px 0}
 .fertig .gross{font-size:64px}
@@ -191,6 +207,18 @@ footer a{color:var(--leise)}
   </div>
 </div>
 
+<dialog class="belag" id="belag">
+  <form method="dialog" id="fBelag">
+    <div class="kopfz"><h2 id="bTitel"></h2><button class="zu" type="button" id="bZu" aria-label="Schließen">✕</button></div>
+    <div class="inhalt">
+      <h3>Salat <button type="button" id="bAlle">alle / keinen</button></h3><div class="opt" id="bSalate"></div>
+      <h3>Soße</h3><div class="opt" id="bSossen"></div>
+      <p class="hinw hide" id="bHinw"></p>
+    </div>
+    <button class="btn btn-rot" type="submit" id="bRein">In den Warenkorb</button>
+  </form>
+</dialog>
+
 <div class="leiste hide" id="leiste"><button type="button" id="bKorb"><span><span class="anz" id="lAnz">0</span> Warenkorb</span><span id="lSumme">0,00 €</span></button></div>
 
 <footer>
@@ -206,6 +234,16 @@ footer a{color:var(--leise)}
   var LADEN = 'aras-grill';          // Kennung des Ladens in der Datenbank
   var KARTE_URL = '/speisekarte/';   // Speisekarte, aus der die Gerichte gelesen werden
   var NAMEN_PRAEFIX = { pizza: 'Pizza ' };  // Kategorie-Vorsatz in der WhatsApp-Nachricht
+  /* Salate und Soßen zum Auswählen (pro Laden einstellbar) */
+  var BELAG = {
+    kategorien: ['pizza', 'doener', 'lahmacun'],          // bei diesen Kategorien öffnet sich die Auswahl
+    salate: ['Rotkohl', 'Eisberg', 'Tomate', 'Weißkraut', 'Zwiebel'],
+    extras: [{ name: 'Weißkäse', cent: 50 }],             // kosten extra
+    sossen: ['Cocktail', 'Tzatziki', 'Scharf'],
+    salateVorausgewaehlt: { doener: true, lahmacun: true }, // "mit allem" als Start
+    // Pizza: Aufpreis, sobald Salat oder Soße drauf soll (je Größe: Mittel, Groß)
+    aufpreisBeiSalatOderSosse: { pizza: [50, 100] }
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -295,14 +333,77 @@ footer a{color:var(--leise)}
   function gebuehr() { return Math.round(Number(info.liefergebuehr || 0) * 100); }
   function mindest() { return Math.round(Number(info.mindestwert || 0) * 100); }
 
-  function hinzufuegen(id, v) {
+  function belagAufpreis(kat, v, salate, sossen) {
+    var cent = 0;
+    salate.forEach(function (n) { var x = BELAG.extras.find(function (e) { return e.name === n; }); if (x) cent += x.cent; });
+    var ap = BELAG.aufpreisBeiSalatOderSosse[kat];
+    if (ap && (salate.length || sossen.length)) cent += ap[Math.min(v, ap.length - 1)] || 0;
+    return cent;
+  }
+  function belagText(p) {
+    if (!p.belag) return '';
+    var t = [];
+    t.push('Salat: ' + (p.belag.salate.length ? p.belag.salate.join(', ') : 'ohne'));
+    t.push('Soße: ' + (p.belag.sossen.length ? p.belag.sossen.join(', ') : 'ohne'));
+    return t.join(' · ');
+  }
+  function hinzufuegen(id, v, belag) {
     var a = artikelNachId[id]; if (!a) return;
     var vari = a.varianten[v];
-    var p = zustand.korb.find(function (x) { return x.id === id && x.v === v && !x.wunsch; });
+    var aufpreis = belag ? belagAufpreis(a.kat, v, belag.salate, belag.sossen) : 0;
+    var schluessel = belag ? JSON.stringify(belag) : '';
+    var p = zustand.korb.find(function (x) { return x.id === id && x.v === v && !x.wunsch && (x.belag ? JSON.stringify(x.belag) : '') === schluessel; });
     if (p) p.menge++;
-    else zustand.korb.push({ id: id, v: +v, menge: 1, cent: vari.cent, nr: a.nr, name: (NAMEN_PRAEFIX[a.kat] || '') + a.name, label: vari.label, wunsch: '' });
+    else zustand.korb.push({ id: id, v: +v, menge: 1, cent: vari.cent + aufpreis, aufpreis: aufpreis, belag: belag || null, nr: a.nr, name: (NAMEN_PRAEFIX[a.kat] || '') + a.name, label: vari.label, wunsch: '' });
     merken(); zahlenAktualisieren();
     if (navigator.vibrate) navigator.vibrate(20);
+    if (belag) toast((NAMEN_PRAEFIX[a.kat] || '') + a.name + ' liegt im Warenkorb');
+  }
+  /* Auswahlfenster für Salat und Soße */
+  var belagZiel = null;
+  function belagOeffnen(id, v) {
+    var a = artikelNachId[id], d = $('belag');
+    if (!d.showModal) return hinzufuegen(id, v, { salate: [], sossen: [] });
+    belagZiel = { id: id, v: v, kat: a.kat };
+    var vari = a.varianten[v];
+    $('bTitel').textContent = (NAMEN_PRAEFIX[a.kat] || '') + a.name + (vari.label ? ' (' + vari.label + ')' : '');
+    var vor = !!BELAG.salateVorausgewaehlt[a.kat];
+    $('bSalate').innerHTML = BELAG.salate.map(function (n) { return '<label><input type="checkbox" name="salat" value="' + esc(n) + '"' + (vor ? ' checked' : '') + '>' + esc(n) + '</label>'; }).join('') +
+      BELAG.extras.map(function (e) { return '<label><input type="checkbox" name="salat" value="' + esc(e.name) + '">' + esc(e.name) + ' <small>+' + euro(e.cent) + '</small></label>'; }).join('');
+    $('bSossen').innerHTML = BELAG.sossen.map(function (n) { return '<label><input type="checkbox" name="sosse" value="' + esc(n) + '">' + esc(n) + '</label>'; }).join('');
+    belagPreis();
+    d.showModal();
+  }
+  function belagWahl() {
+    var w = function (n) { return [].slice.call(document.querySelectorAll('#belag input[name=' + n + ']:checked')).map(function (x) { return x.value; }); };
+    return { salate: w('salat'), sossen: w('sosse') };
+  }
+  function belagPreis() {
+    var a = artikelNachId[belagZiel.id], b = belagWahl(), ap = BELAG.aufpreisBeiSalatOderSosse[a.kat];
+    var preis = a.varianten[belagZiel.v].cent + belagAufpreis(a.kat, belagZiel.v, b.salate, b.sossen);
+    $('bRein').textContent = 'In den Warenkorb · ' + euro(preis);
+    $('bHinw').classList.toggle('hide', !ap);
+    if (ap) $('bHinw').textContent = 'Salat oder Soße auf der Pizza: +' + euro(ap[Math.min(belagZiel.v, ap.length - 1)]) + ' Aufpreis.';
+  }
+  $('belag').addEventListener('change', belagPreis);
+  $('bAlle').onclick = function () {
+    var boxen = [].slice.call(document.querySelectorAll('#bSalate input')).filter(function (x) { return BELAG.salate.indexOf(x.value) > -1; });
+    var alle = boxen.every(function (x) { return x.checked; });
+    boxen.forEach(function (x) { x.checked = !alle; }); belagPreis();
+  };
+  $('bZu').onclick = function () { $('belag').close(); };
+  $('belag').addEventListener('click', function (e) { if (e.target === $('belag')) $('belag').close(); });
+  $('fBelag').addEventListener('submit', function (e) {
+    e.preventDefault();
+    hinzufuegen(belagZiel.id, belagZiel.v, belagWahl());
+    $('belag').close();
+  });
+  var toastT;
+  function toast(t) {
+    var el = $('toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); el.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#141414;font-weight:700;padding:12px 18px;border-radius:14px;z-index:50;box-shadow:0 10px 30px #0008;transition:opacity .3s'; document.body.appendChild(el); }
+    el.textContent = '✓ ' + t; el.style.opacity = 1;
+    clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = 0; }, 1800);
   }
   function zahlenAktualisieren() {
     document.querySelectorAll('[data-add]').forEach(function (b) {
@@ -314,16 +415,20 @@ footer a{color:var(--leise)}
     $('leiste').classList.toggle('hide', $('vKarte').classList.contains('hide') || !anzahl());
   }
   $('karte').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-add]'); if (b) hinzufuegen(b.dataset.add, +b.dataset.v);
+    var b = e.target.closest('[data-add]'); if (!b) return;
+    var a = artikelNachId[b.dataset.add];
+    if (a && BELAG.kategorien.indexOf(a.kat) > -1) belagOeffnen(b.dataset.add, +b.dataset.v);
+    else hinzufuegen(b.dataset.add, +b.dataset.v);
   });
 
   function korbZeichnen() {
     var k = zustand.korb;
     $('posten').innerHTML = k.length ? k.map(function (p, i) {
       return '<div class="posten"><div class="n">' + esc(p.name) + (p.label ? ' (' + esc(p.label) + ')' : '') +
-        '<small>' + (p.nr ? 'Nr. ' + esc(p.nr) + ' · ' : '') + euro(p.cent) + ' pro Stück</small></div>' +
+        (p.belag ? '<small>' + esc(belagText(p)) + '</small>' : '') +
+        '<small>' + (p.nr ? 'Nr. ' + esc(p.nr) + ' · ' : '') + euro(p.cent) + ' pro Stück' + (p.aufpreis ? ' (inkl. ' + euro(p.aufpreis) + ' Extras)' : '') + '</small></div>' +
         '<div class="pr">' + euro(p.cent * p.menge) + '</div>' +
-        '<input data-wunsch="' + i + '" maxlength="80" placeholder="Wunsch, z. B. ohne Zwiebeln, scharf" value="' + esc(p.wunsch) + '">' +
+        '<input data-wunsch="' + i + '" maxlength="80" placeholder="Weiterer Wunsch (freiwillig)" value="' + esc(p.wunsch) + '">' +
         '<div class="menge" style="grid-column:1/-1"><button type="button" data-minus="' + i + '" aria-label="weniger">−</button><span>' + p.menge + '</span><button type="button" data-mehr="' + i + '" aria-label="mehr">+</button></div></div>';
     }).join('') : '<p class="leer">Noch nichts im Warenkorb.</p>';
     var z = zwischensumme(), g = gebuehr(), m = mindest();
@@ -411,6 +516,7 @@ footer a{color:var(--leise)}
     var zeilen = ['*Neue Lieferbestellung – ' + info.laden.name + '*', ''];
     zustand.korb.forEach(function (p) {
       zeilen.push('*' + p.menge + 'x ' + (p.nr ? 'Nr. ' + p.nr + ' ' : '') + p.name + (p.label ? ' (' + p.label + ')' : '') + '* – ' + euro(p.cent * p.menge));
+      if (p.belag) zeilen.push('   ↳ ' + belagText(p));
       if (p.wunsch && p.wunsch.trim()) zeilen.push('   ↳ ' + p.wunsch.trim());
     });
     zeilen.push('', 'Zwischensumme: ' + euro(z));
@@ -466,7 +572,7 @@ footer a{color:var(--leise)}
     return karteLaden().then(function () {
       karteZeichnen(); infosZeichnen();
       // Warenkorb aufräumen, falls sich die Speisekarte geändert hat
-      zustand.korb = zustand.korb.filter(function (p) { var a = artikelNachId[p.id]; return a && a.varianten[p.v] && (p.cent = a.varianten[p.v].cent); });
+      zustand.korb = zustand.korb.filter(function (p) { var a = artikelNachId[p.id]; if (!a || !a.varianten[p.v]) return false; p.aufpreis = p.belag ? belagAufpreis(a.kat, p.v, p.belag.salate, p.belag.sossen) : 0; p.cent = a.varianten[p.v].cent + p.aufpreis; return true; });
       merken(); zahlenAktualisieren();
       if (zustand.adresse) {
         // gespeicherte Adresse neu prüfen (Liefergebiet kann sich geändert haben)
