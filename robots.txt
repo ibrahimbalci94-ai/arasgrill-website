@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arasgrill.de/sitemap.xml
