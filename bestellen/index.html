@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#141414">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-192.png">
+<link rel="stylesheet" href="/js/effekte.css">
 <style>
 @font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(/kunden/fonts/outfit-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(/kunden/fonts/outfit-latin-500-normal.woff2) format('woff2')}
@@ -65,10 +66,10 @@ nav.chips{position:sticky;top:0;z-index:5;background:var(--anth);border-bottom:1
 nav.chips::-webkit-scrollbar{display:none}
 nav.chips a{flex:none;color:var(--text);text-decoration:none;font-weight:500;font-size:15px;padding:7px 14px;border-radius:99px;background:var(--karte)}
 nav.chips a.on{background:var(--rot)}
-section.kat{padding-top:26px}
-section.kat h2{font-weight:800;font-size:26px;display:flex;align-items:center;gap:10px}
-section.kat h2::before{content:"";width:6px;height:22px;background:var(--rot);border-radius:2px}
-section.kat .sub{font-size:15px;margin-top:2px}
+.kat{padding-top:26px}
+.kat h2{font-weight:800;font-size:26px;display:flex;align-items:center;gap:10px}
+.kat h2::before{content:"";width:6px;height:22px;background:var(--rot);border-radius:2px}
+.kat .sub{font-size:15px;margin-top:2px}
 .art{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linie)}
 .art .bild{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--linie);background:#111}
 .art .bild img{width:100%;height:100%;object-fit:cover;display:block}
@@ -88,8 +89,15 @@ section.kat .sub{font-size:15px;margin-top:2px}
 .leiste button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:648px;margin:0 auto;background:var(--rot);color:#fff;border-radius:18px;padding:16px 20px;font-weight:700;font-size:18px;box-shadow:0 14px 30px -12px #e4251eaa}
 .leiste .anz{background:#ffffff2e;border-radius:10px;padding:2px 10px;font-size:15px}
 /* Warenkorb */
-.posten{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--linie)}
-.posten:first-child{padding-top:4px}
+.eff-wisch{margin:0 -18px;border-bottom:1px solid var(--linie)}
+.eff-wisch:last-of-type{border-bottom:0}
+.posten{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 18px;background:var(--karte)}
+.eff-wisch:first-child .posten{padding-top:4px}
+.wisch-tipp{font-size:13px;color:var(--leise);text-align:center;margin-top:10px}
+.btn.eff-grau{opacity:.45}
+.fav-h2::before{background:#ff4d6d!important}
+.art .eff-herz{margin:0 -6px 0 -4px}
+#toast button{all:unset;cursor:pointer;margin-left:12px;color:var(--rot);text-decoration:underline;font-weight:800}
 .posten .n{font-weight:600}
 .posten .n small{display:block;color:var(--leise);font-weight:500;font-size:14px}
 .posten .pr{font-weight:700;text-align:right;white-space:nowrap}
@@ -194,6 +202,7 @@ footer a{color:var(--leise)}
   <div id="mKorb"></div>
   <p class="klein">Es öffnet sich WhatsApp mit deiner fertigen Bestellung. Erst wenn du dort auf <b>Senden</b> drückst, ist die Bestellung bei uns. Wir antworten dir mit der Lieferzeit. Mit dem Senden gelten die Angaben in unserer <a href="/datenschutz/#lieferservice">Datenschutzerklärung</a>.</p>
   <button class="btn btn-hell" type="button" id="bWeiterEssen">Weiter aussuchen</button>
+  <button class="btn btn-hell" type="button" id="bLeeren" style="--eff-fuell-farbe:#E4251E">Warenkorb leeren · gedrückt halten</button>
 </div>
 
 <!-- Schritt 4: Gesendet -->
@@ -229,6 +238,7 @@ footer a{color:var(--leise)}
 
 <script src="/kunden/js/config.js"></script>
 <script src="lieferung.js"></script>
+<script src="/js/effekte.js"></script>
 <script>
 (function () {
   /* ====== Einstellungen dieser Seite (pro Laden) ====== */
@@ -253,8 +263,9 @@ footer a{color:var(--leise)}
   var SPEICHER = 'aras-lieferung-' + LADEN;
 
   var info = null, karte = [], artikelNachId = {};
-  var zustand = { adresse: null, korb: [], kunde: {} };
+  var zustand = { adresse: null, korb: [], kunde: {}, favs: [] };
   try { var s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s) zustand = Object.assign(zustand, s); } catch (e) {}
+  if (!Array.isArray(zustand.favs)) zustand.favs = [];
   function merken() { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
 
   var ansichten = ['vLaden', 'vZu', 'vAdresse', 'vKarte', 'vKorb', 'vFertig'];
@@ -300,20 +311,41 @@ footer a{color:var(--leise)}
 
   function karteZeichnen() {
     $('chips').innerHTML = karte.map(function (k) { return '<a href="#' + k.id + '">' + esc(k.titel.replace('Steinofen-', '')) + '</a>'; }).join('');
-    $('karte').innerHTML = karte.map(function (k) {
+    $('karte').innerHTML = '<div id="favs"></div>' + karte.map(function (k) {
       return '<section class="kat" id="' + k.id + '"><h2>' + esc(k.titel) + '</h2>' + (k.sub ? '<p class="sub">' + esc(k.sub) + '</p>' : '') +
-        k.artikel.map(function (a) {
-          return '<div class="art">' + (a.bild ? '<span class="bild"><img src="' + esc(a.bild) + '" alt="" loading="lazy"></span>' : '') +
-            '<div class="txt"><h3>' + (a.nr ? '<span class="nr">' + esc(a.nr) + '</span>' : '') + esc(a.name) + (a.veg ? '<span class="veg">veg</span>' : '') + '</h3>' +
-            (a.desc ? '<p>' + esc(a.desc) + '</p>' : '') + '</div><div class="knoepfe">' +
-            a.varianten.map(function (v, j) {
-              return '<button type="button" class="plus" data-add="' + esc(a.id) + '" data-v="' + j + '" aria-label="' + esc(a.name + (v.label ? ' ' + v.label : '') + ' in den Warenkorb') + '">' +
-                (v.label ? '<span class="g">' + esc(v.label) + '</span>' : '') + '<span class="p">+ ' + euro(v.cent) + '</span><span class="zahl hide"></span></button>';
-            }).join('') + '</div></div>';
-        }).join('') + '</section>';
+        k.artikel.map(artHtml).join('') + '</section>';
     }).join('');
+    favsZeichnen();
     zahlenAktualisieren();
     chipsBeobachten();
+  }
+  function artHtml(a) {
+    var fav = zustand.favs.indexOf(a.id) > -1;
+    return '<div class="art">' + (a.bild ? '<span class="bild"><img src="' + esc(a.bild) + '" alt="" loading="lazy"></span>' : '') +
+      '<div class="txt"><h3>' + (a.nr ? '<span class="nr">' + esc(a.nr) + '</span>' : '') + esc(a.name) + (a.veg ? '<span class="veg">veg</span>' : '') + '</h3>' +
+      (a.desc ? '<p>' + esc(a.desc) + '</p>' : '') + '</div>' +
+      '<button type="button" class="eff-herz" data-fav="' + esc(a.id) + '" aria-pressed="' + fav + '" aria-label="' + esc(a.name) + ' als Favorit merken">' + Effekt.HERZ + '</button>' +
+      '<div class="knoepfe">' +
+      a.varianten.map(function (v, j) {
+        return '<button type="button" class="plus" data-add="' + esc(a.id) + '" data-v="' + j + '" aria-label="' + esc(a.name + (v.label ? ' ' + v.label : '') + ' in den Warenkorb') + '">' +
+          (v.label ? '<span class="g">' + esc(v.label) + '</span>' : '') + '<span class="p">+ ' + euro(v.cent) + '</span><span class="zahl hide"></span></button>';
+      }).join('') + '</div></div>';
+  }
+  /* Favoriten (Herz) – werden nur auf diesem Handy gespeichert */
+  function favsZeichnen() {
+    var liste = zustand.favs.map(function (id) { return artikelNachId[id]; }).filter(Boolean);
+    $('favs').innerHTML = liste.length ? '<div class="kat"><h2 class="fav-h2">Deine Favoriten</h2><p class="sub">Mit dem Herz gemerkt, nur auf diesem Gerät gespeichert.</p>' + liste.map(artHtml).join('') + '</div>' : '';
+  }
+  function favUmschalten(knopf) {
+    var id = knopf.dataset.fav, i = zustand.favs.indexOf(id), an = i < 0;
+    if (an) zustand.favs.push(id); else zustand.favs.splice(i, 1);
+    merken();
+    document.querySelectorAll('[data-fav="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]').forEach(function (h) { h.setAttribute('aria-pressed', an); });
+    if (an) Effekt.herzPop(knopf);
+    var inFavs = knopf.closest('#favs');
+    if (inFavs && !an) { favsZeichnen(); zahlenAktualisieren(); }
+    else if (!inFavs) { favsZeichnen(); zahlenAktualisieren(); }
+    toast(an ? 'Als Favorit gemerkt' : 'Aus Favoriten entfernt');
   }
   function chipsBeobachten() {
     var links = [].slice.call($('chips').querySelectorAll('a'));
@@ -357,6 +389,8 @@ footer a{color:var(--leise)}
     if (p) p.menge++;
     else zustand.korb.push({ id: id, v: +v, menge: 1, cent: vari.cent + aufpreis, aufpreis: aufpreis, belag: belag || null, nr: a.nr, name: (NAMEN_PRAEFIX[a.kat] || '') + a.name, label: vari.label, wunsch: '' });
     merken(); zahlenAktualisieren();
+    document.querySelectorAll('[data-add="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"][data-v="' + v + '"] .zahl').forEach(Effekt.huepf);
+    Effekt.huepf($('lAnz'));
     if (navigator.vibrate) navigator.vibrate(20);
     if (belag) toast((NAMEN_PRAEFIX[a.kat] || '') + a.name + ' liegt im Warenkorb');
   }
@@ -400,11 +434,16 @@ footer a{color:var(--leise)}
     $('belag').close();
   });
   var toastT;
-  function toast(t) {
+  function toast(t, aktion) {
     var el = $('toast');
     if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); el.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#141414;font-weight:700;padding:12px 18px;border-radius:14px;z-index:50;box-shadow:0 10px 30px #0008;transition:opacity .3s'; document.body.appendChild(el); }
-    el.textContent = '✓ ' + t; el.style.opacity = 1;
-    clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = 0; }, 1800);
+    el.textContent = '✓ ' + t; el.style.opacity = 1; el.style.pointerEvents = 'auto';
+    if (aktion) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = aktion.text;
+      b.onclick = function () { el.style.opacity = 0; el.style.pointerEvents = 'none'; aktion.fn(); };
+      el.appendChild(b);
+    }
+    clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = 0; el.style.pointerEvents = 'none'; }, aktion ? 4500 : 1800);
   }
   function zahlenAktualisieren() {
     document.querySelectorAll('[data-add]').forEach(function (b) {
@@ -416,6 +455,7 @@ footer a{color:var(--leise)}
     $('leiste').classList.toggle('hide', $('vKarte').classList.contains('hide') || !anzahl());
   }
   $('karte').addEventListener('click', function (e) {
+    var h = e.target.closest('[data-fav]'); if (h) return favUmschalten(h);
     var b = e.target.closest('[data-add]'); if (!b) return;
     var a = artikelNachId[b.dataset.add];
     if (a && BELAG.kategorien.indexOf(a.kat) > -1) belagOeffnen(b.dataset.add, +b.dataset.v);
@@ -425,13 +465,14 @@ footer a{color:var(--leise)}
   function korbZeichnen() {
     var k = zustand.korb;
     $('posten').innerHTML = k.length ? k.map(function (p, i) {
-      return '<div class="posten"><div class="n">' + esc(p.name) + (p.label ? ' (' + esc(p.label) + ')' : '') +
+      return '<div class="eff-wisch" data-i="' + i + '"><div class="eff-wisch-weg" aria-hidden="true">Entfernen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div><div class="eff-wisch-innen posten"><div class="n">' + esc(p.name) + (p.label ? ' (' + esc(p.label) + ')' : '') +
         (p.belag ? '<small>' + esc(belagText(p)) + '</small>' : '') +
         '<small>' + (p.nr ? 'Nr. ' + esc(p.nr) + ' · ' : '') + euro(p.cent) + ' pro Stück' + (p.aufpreis ? ' (inkl. ' + euro(p.aufpreis) + ' Extras)' : '') + '</small></div>' +
         '<div class="pr">' + euro(p.cent * p.menge) + '</div>' +
         '<input data-wunsch="' + i + '" maxlength="80" placeholder="Weiterer Wunsch (freiwillig)" value="' + esc(p.wunsch) + '">' +
-        '<div class="menge" style="grid-column:1/-1"><button type="button" data-minus="' + i + '" aria-label="weniger">−</button><span>' + p.menge + '</span><button type="button" data-mehr="' + i + '" aria-label="mehr">+</button></div></div>';
-    }).join('') : '<p class="leer">Noch nichts im Warenkorb.</p>';
+        '<div class="menge" style="grid-column:1/-1"><button type="button" data-minus="' + i + '" aria-label="weniger">−</button><span>' + p.menge + '</span><button type="button" data-mehr="' + i + '" aria-label="mehr">+</button></div></div></div>';
+    }).join('') + '<p class="wisch-tipp">Tipp: Gericht nach links wischen zum Entfernen</p>' : '<p class="leer">Noch nichts im Warenkorb.</p>';
+    $('bLeeren').classList.toggle('hide', !k.length);
     var z = zwischensumme(), g = gebuehr(), m = mindest();
     $('sZwischen').textContent = euro(z);
     $('sGebuehr').textContent = g ? euro(g) : 'kostenlos';
@@ -439,8 +480,18 @@ footer a{color:var(--leise)}
     var fehlt = m - z;
     $('sFehlt').classList.toggle('hide', fehlt <= 0);
     $('sFehlt').textContent = 'Mindestbestellwert ' + euro(m) + ': Es fehlen noch ' + euro(fehlt) + '.';
-    $('bWhatsapp').disabled = !k.length || fehlt > 0;
+    waPruefen();
   }
+  Effekt.wischen($('posten'), function (zeile) {
+    var i = +zeile.dataset.i, weg = zustand.korb.splice(i, 1)[0];
+    merken(); korbZeichnen(); zahlenAktualisieren();
+    if (weg) toast(weg.name + ' entfernt', { text: 'Rückgängig', fn: function () { zustand.korb.splice(Math.min(i, zustand.korb.length), 0, weg); merken(); korbZeichnen(); zahlenAktualisieren(); } });
+  });
+  Effekt.halten($('bLeeren'), 1200, function () {
+    var alt = zustand.korb.slice();
+    zustand.korb = []; merken(); korbZeichnen(); zahlenAktualisieren();
+    toast('Warenkorb geleert', { text: 'Rückgängig', fn: function () { zustand.korb = alt; merken(); korbZeichnen(); zahlenAktualisieren(); } });
+  });
   $('posten').addEventListener('click', function (e) {
     var m = e.target.closest('[data-minus]'), p = e.target.closest('[data-mehr]');
     if (m) { var i = +m.dataset.minus; zustand.korb[i].menge--; if (zustand.korb[i].menge <= 0) zustand.korb.splice(i, 1); }
@@ -458,18 +509,18 @@ footer a{color:var(--leise)}
   $('fAdresse').addEventListener('submit', function (e) {
     e.preventDefault();
     var a = { strasse: $('aStrasse').value.trim(), plz: $('aPlz').value.trim(), ort: $('aOrt').value.trim() };
-    if (!a.strasse || !/\d/.test(a.strasse)) return meldung($('mAdresse'), 'Bitte Straße mit Hausnummer eingeben.', 'fehler');
-    if (!/^\d{5}$/.test(a.plz)) return meldung($('mAdresse'), 'Bitte eine fünfstellige Postleitzahl eingeben.', 'fehler');
-    if (!a.ort) return meldung($('mAdresse'), 'Bitte den Ort eingeben.', 'fehler');
-    var knopf = $('bPruefen'), alt = knopf.innerHTML;
-    knopf.disabled = true; knopf.innerHTML = '<span class="lade"></span>';
+    if (!a.strasse || !/\d/.test(a.strasse)) { Effekt.wackeln($('aStrasse')); return meldung($('mAdresse'), 'Bitte Straße mit Hausnummer eingeben.', 'fehler'); }
+    if (!/^\d{5}$/.test(a.plz)) { Effekt.wackeln($('aPlz')); return meldung($('mAdresse'), 'Bitte eine fünfstellige Postleitzahl eingeben.', 'fehler'); }
+    if (!a.ort) { Effekt.wackeln($('aOrt')); return meldung($('mAdresse'), 'Bitte den Ort eingeben.', 'fehler'); }
+    var knopf = $('bPruefen'), lade = Effekt.laden(knopf);
+    meldung($('mAdresse'), '', '');
     Liefer.gebietPruefen(info, a.strasse, a.plz, a.ort).then(function (r) {
-      knopf.disabled = false; knopf.innerHTML = alt;
       if (r.ok) {
-        zustand.adresse = a; merken(); meldung($('mAdresse'), '', '');
-        zurKarte();
+        zustand.adresse = a; merken();
+        lade.fertig().then(zurKarte);
         return;
       }
+      lade.zurueck(); Effekt.wackeln(knopf);
       var tel = info.laden.telefon || '';
       var text = {
         plz: 'Leider liefern wir (noch) nicht in die PLZ ' + a.plz + '. Du kannst aber gerne anrufen und abholen: ' + tel,
@@ -507,7 +558,22 @@ footer a{color:var(--leise)}
     zustand.kunde = { name: $('kName').value, tel: $('kTel').value, klingel: $('kKlingel').value, notiz: $('kNotiz').value, zahl: z ? z.value : '' };
     merken();
   }
-  $('fKunde').addEventListener('input', function () { kundeLesen(); meldung($('mKorb'), '', ''); });
+  $('fKunde').addEventListener('input', function () { kundeLesen(); meldung($('mKorb'), '', ''); waPruefen(); });
+  /* WhatsApp-Knopf: grau, solange etwas fehlt – beim Antippen sagt er, was */
+  function waGrund() {
+    if (!info) return '';
+    var k = zustand.kunde || {}, z = zwischensumme();
+    if (!zustand.korb.length) return 'Dein Warenkorb ist noch leer.';
+    if (z < mindest()) return 'Es fehlen noch ' + euro(mindest() - z) + ' bis zum Mindestbestellwert von ' + euro(mindest()) + '.';
+    if (!k.name || !k.name.trim()) return 'Bitte trag noch deinen Namen ein.';
+    if (!k.tel || k.tel.replace(/\D/g, '').length < 6) return 'Bitte trag noch deine Telefonnummer ein.';
+    return '';
+  }
+  var waPruefen = Effekt.warumGrau($('bWhatsapp'), waGrund, function (g) {
+    var feld = /Namen/.test(g) ? $('kName') : /Telefon/.test(g) ? $('kTel') : null;
+    if (feld) { feld.focus({ preventScroll: true }); feld.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { Effekt.wackeln(feld); }, 250); }
+    else if (!$('sFehlt').classList.contains('hide')) Effekt.wackeln($('sFehlt'));
+  });
   $('fKunde').addEventListener('change', kundeLesen);
   $('bKorb').onclick = function () { korbZeichnen(); kundeLaden(); $('adrText2').textContent = adresseText(zustand.adresse); meldung($('mKorb'), '', ''); zeige('vKorb'); };
   $('bWeiterEssen').onclick = zurKarte;
@@ -533,10 +599,8 @@ footer a{color:var(--leise)}
   $('bWhatsapp').onclick = function () {
     kundeLesen();
     var k = zustand.kunde;
-    if (!k.name || !k.name.trim()) { meldung($('mKorb'), 'Bitte deinen Namen eintragen.', 'fehler'); $('kName').focus(); return; }
-    if (!k.tel || k.tel.replace(/\D/g, '').length < 6) { meldung($('mKorb'), 'Bitte deine Telefonnummer eintragen.', 'fehler'); $('kTel').focus(); return; }
+    if (waGrund()) return;
     if (!info.whatsapp) { meldung($('mKorb'), 'Die WhatsApp-Nummer des Ladens fehlt noch. Bitte im Chef-Bereich eintragen.', 'fehler'); return; }
-    if (zwischensumme() < mindest()) return;
     waLink = 'https://wa.me/' + info.whatsapp + '?text=' + encodeURIComponent(nachricht());
     if (!VORSCHAU) Liefer.rpc('lieferklick_melden', { p_laden: LADEN, p_plz: zustand.adresse.plz, p_summe: (zwischensumme() + gebuehr()) / 100, p_artikel: anzahl() }).catch(function () {});
     $('bNochmal').href = waLink;

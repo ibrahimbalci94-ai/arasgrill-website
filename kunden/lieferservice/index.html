@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-192.png">
 <link rel="stylesheet" href="../js/app.css">
+<link rel="stylesheet" href="/js/effekte.css">
 <style>
 body{background:#141414;color:#fff}
 .app{width:min(720px,100% - 32px)}
@@ -65,7 +66,7 @@ p.sub,.klein{color:#aaa}
 .speichern{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#141414 35%);margin-top:10px}
 .test{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .test input{flex:1 1 220px;font:500 17px Outfit,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid #333;background:#141414;color:#fff;outline:none;min-width:0}
-@media (max-width:600px){.zahlen{grid-template-columns:repeat(2,1fr)}.tag{grid-template-columns:110px 1fr 1fr}.schalter{flex-direction:column;align-items:stretch}.schalter .btn{width:100%}}
+@media (max-width:600px){.zahlen{grid-template-columns:repeat(2,1fr)}.tag{grid-template-columns:110px 1fr 1fr}.schalter{padding:18px}.schalter b{font-size:21px}}
 </style>
 </head>
 <body>
@@ -100,7 +101,7 @@ p.sub,.klein{color:#aaa}
   <section id="vChef" class="hide">
     <div class="schalter" id="schalter">
       <div><b id="sTitel">Lieferservice ist AUS</b><span id="sText">Kunden können gerade nicht bestellen.</span></div>
-      <button class="btn btn-rot" id="bSchalten" type="button">Einschalten</button>
+      <button class="eff-schalter" id="bSchalten" type="button" role="switch" aria-checked="false" aria-label="Lieferservice an oder aus"></button>
     </div>
     <div id="mSchalter"></div>
 
@@ -179,6 +180,7 @@ p.sub,.klein{color:#aaa}
 <script src="../js/supabase.min.js"></script>
 <script src="../js/app.js"></script>
 <script src="/bestellen/lieferung.js"></script>
+<script src="/js/effekte.js"></script>
 <script>
 {
   const LADEN = 'aras-grill';
@@ -233,8 +235,7 @@ p.sub,.klein{color:#aaa}
     $('sText').textContent = i.aktiv
       ? (bz.offen ? 'Kunden können jetzt bestellen (bis ' + bz.bis + ' Uhr).' : 'Eingeschaltet. Bestellen geht wieder ' + (bz.wieder || 'zu den Bestellzeiten') + '.')
       : 'Kunden können gerade nicht bestellen.';
-    $('bSchalten').textContent = i.aktiv ? 'Ausschalten' : 'Einschalten';
-    $('bSchalten').className = 'btn ' + (i.aktiv ? 'btn-hell' : 'btn-rot');
+    Effekt.schalter($('bSchalten'), i.aktiv);
     $('zahlen').innerHTML =
       '<div><b>' + daten.klicks_heute + '</b><span>Bestellungen heute</span></div>' +
       '<div><b>' + daten.klicks_7 + '</b><span>letzte 7 Tage</span></div>' +
@@ -358,8 +359,13 @@ p.sub,.klein{color:#aaa}
   $('bSchalten').onclick = async () => {
     const an = !daten.info.aktiv;
     if (!an && !confirm('Lieferservice wirklich ausschalten? Kunden können dann nicht mehr bestellen.')) return;
-    const r = await Aras.laedt($('bSchalten'), () => Aras.rpc('admin_lieferservice_schalten', { p_laden: LADEN, p_an: an }));
-    if (r.fehler) return meldung($('mSchalter'), r.fehler, 'fehler');
+    const k = $('bSchalten');
+    if (k.getAttribute('aria-busy') === 'true') return;
+    Effekt.schalter(k, an); Effekt.vibrieren(15); k.setAttribute('aria-busy', 'true');
+    let r;
+    try { r = await Aras.rpc('admin_lieferservice_schalten', { p_laden: LADEN, p_an: an }); }
+    finally { k.removeAttribute('aria-busy'); }
+    if (r.fehler) { Effekt.schalter(k, !an); Effekt.wackeln(k); return meldung($('mSchalter'), r.fehler, 'fehler'); }
     meldung($('mSchalter'), '', '');
     daten = r.daten; schalterZeichnen();
     Aras.toast(an ? 'Lieferservice ist AN' : 'Lieferservice ist AUS');
