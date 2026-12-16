@@ -46,6 +46,7 @@
   "foundingDate": "1999"
 }
 </script>
+<link rel="stylesheet" href="/js/effekte.css">
 <meta name="description" content="Aras Grill in Lünen – Döner, Steinofen-Pizza, Lahmacun und Pide. Halal und handgemacht. Speisekarte mit allen Preisen, Vorbestellung per Telefon.">
 <style>
 @font-face{font-family:Outfit;font-style:normal;font-weight:400;font-display:swap;src:url(/kunden/fonts/outfit-latin-400-normal.woff2) format('woff2')}
@@ -263,6 +264,17 @@ footer.fuss p { margin: 0; }
 footer.fuss a { color: var(--auf-dunkel); }
 footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; padding-top: 20px; font-size: 14px; }
 
+/* Kopieren-Knöpfe und Plus-Menü (Effekte in /js/effekte.css) */
+.kopier-reihe { margin: 12px 0 4px; }
+.karte-box .eff-kopier { color: var(--text); border-color: var(--linie); }
+.anruf-box .eff-kopier { color: #fff; border-color: #ffffff80; }
+.eff-plus { display: none; }
+@media (max-width: 820px) {
+  .eff-plus { display: flex; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .eff-plus-knopf { width: 54px; height: 54px; }
+  .leiste { padding-right: 78px !important; }
+}
+
 /* Leiste unten am Handy */
 .leiste { display: none; }
 
@@ -383,6 +395,7 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
         <div>
           <p class="box-titel">Adresse</p>
           <address class="adr">Münsterstraße 60<br>44534 Lünen</address>
+          <div class="kopier-reihe"><button type="button" data-kopieren="Aras Grill, Münsterstraße 60, 44534 Lünen">Adresse kopieren</button></div>
           <a class="zeilen-link" href="https://www.google.com/maps/search/?api=1&amp;query=Aras+Grill+M%C3%BCnsterstra%C3%9Fe+60+44534+L%C3%BCnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Route in Google Maps</a>
         </div>
         <div>
@@ -402,6 +415,7 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
         <div>
           <p class="box-titel">Vorbestellen per Telefon</p>
           <a class="tel" href="tel:+492306965404">02306 96 54 04</a>
+          <div class="kopier-reihe"><button type="button" data-kopieren="02306 96 54 04">Nummer kopieren</button></div>
         </div>
         <p>Ruf einfach an und nenn uns die Nummer deines Gerichts. Wir sagen dir, wann es fertig ist.</p>
         <a class="knopf" href="tel:+492306965404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Jetzt anrufen</a>
@@ -456,6 +470,16 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
   <a class="knopf voll" href="tel:+492306965404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
   <a class="knopf hell" href="#speisekarte">Speisekarte</a>
 </div>
+<div class="eff-plus" id="plus">
+  <ul class="eff-plus-liste" id="plus-liste">
+    <li data-liefer hidden><a href="/bestellen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Liefern lassen</a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Aras+Grill+M%C3%BCnsterstra%C3%9Fe+60+44534+L%C3%BCnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Route planen</a></li>
+    <li><a href="/kunden/karte/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Treuekarte</a></li>
+    <li><a href="/app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App aufs Handy</a></li>
+    <li><a href="#kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Öffnungszeiten</a></li>
+  </ul>
+  <button type="button" class="eff-plus-knopf" aria-label="Mehr Möglichkeiten" aria-controls="plus-liste" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
 
 <script>
 (function () {
@@ -495,11 +519,8 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
 </script>
 
 <dialog class="foto-gross" id="foto-gross"><img src="" alt=""><p><span></span><button type="button">Schließen</button></p></dialog>
-<script>
-(function(){var d=document.getElementById("foto-gross");if(!d||!d.showModal)return;var im=d.querySelector("img"),t=d.querySelector("span");
-document.addEventListener("click",function(e){var b=e.target.closest(".mini");if(b){im.src=b.dataset.gross;im.alt=b.dataset.alt;t.textContent=b.dataset.alt;d.showModal();return;}
-if(e.target===d||e.target.closest("dialog.foto-gross button"))d.close();});})();
-</script>
+<script src="/js/effekte.js"></script>
+<script>Effekt.fotoGross(document.getElementById("foto-gross")); Effekt.kopierKnoepfe(); Effekt.plusMenue(document.getElementById("plus"));</script>
 <script src="/kunden/js/config.js"></script>
 <script>
 /* Lieferservice-Knopf nur zeigen, wenn der Lieferservice eingeschaltet ist */
