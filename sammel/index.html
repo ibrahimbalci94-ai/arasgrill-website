@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sammelbestellung für Firmen – Aras Grill Lünen</title>
+<link rel="canonical" href="https://arasgrill.de/sammel/">
+<meta name="description" content="Gemeinsam fürs ganze Team bestellen: Link in die Kollegen-Gruppe schicken, jeder trägt sein Essen ein, Aras Grill liefert alles zusammen. Lieferung ab 40 €.">
+<meta property="og:title" content="Sammelbestellung bei Aras Grill">
+<meta property="og:description" content="Trag dein Essen ein. Wir liefern alles zusammen in die Firma.">
+<meta property="og:image" content="https://arasgrill.de/favicon-192.png">
+<meta name="theme-color" content="#141414">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<link rel="stylesheet" href="/js/effekte.css">
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(/kunden/fonts/outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(/kunden/fonts/outfit-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(/kunden/fonts/outfit-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(/kunden/fonts/outfit-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:800;font-display:swap;src:url(/kunden/fonts/outfit-latin-800-normal.woff2) format('woff2')}
+:root{--rot:#E4251E;--anth:#141414;--karte:#1d1d1d;--karte2:#252525;--linie:#2c2c2c;--text:#f4f1ec;--leise:#a9a49c;--gruen:#25D366;--gelb:#f9c623}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:120px}
+body{background:var(--anth);color:var(--text);font-family:Outfit,system-ui,sans-serif;font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.hide{display:none!important}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.kopf{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;max-width:680px;margin:0 auto}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.marke img{width:22px;height:28px}
+.marke small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--leise);border:1.5px solid var(--linie);border-radius:99px;padding:3px 9px}
+.kopf a.tel{font-size:15px;font-weight:600;color:var(--leise);text-decoration:none}
+.vorschau{background:#5a4a12;color:#ffd666;font-weight:600;font-size:14px;text-align:center;padding:8px 12px}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:18px 0 8px}
+h2.t{font-size:21px;font-weight:800;line-height:1.2}
+.sub{color:var(--leise)}
+.box{background:var(--karte);border:1px solid var(--linie);border-radius:22px;padding:18px;margin-top:16px}
+.feld{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;margin-top:14px}
+.feld input,.feld textarea,.feld select{font:500 18px Outfit,sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid #333;background:#141414;color:#fff;outline:none;width:100%;min-height:54px}
+.feld select{appearance:none;-webkit-appearance:none}
+.feld textarea{min-height:76px;resize:vertical}
+.feld input:focus,.feld textarea:focus,.feld select:focus{border-color:var(--rot)}
+.feld small{font-weight:500;color:var(--leise);font-size:13px}
+.reihe2{display:grid;grid-template-columns:130px 1fr;gap:10px}
+.reihe2g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;font:700 18px/1.1 Outfit,sans-serif;min-height:58px;padding:0 20px;border-radius:16px;border:0;cursor:pointer;text-decoration:none;margin-top:16px;text-align:center}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-rot{background:var(--rot);color:#fff}
+.btn-hell{background:var(--karte2);color:#fff;border:1px solid #333}
+.btn-wa{background:var(--gruen);color:#06301a;font-size:19px}
+.btn-wa svg{width:24px;height:24px;flex:none}
+.btn.eff-grau{opacity:.45}
+.meldung{border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600;font-size:16px}
+.meldung.ok{background:#12351f;color:#8ff0b0}
+.meldung.fehler{background:#3a1311;color:#ffb4ae}
+.meldung.info{background:var(--karte2);color:var(--text)}
+.klein{font-size:13px;color:var(--leise);margin-top:10px}
+.klein a{color:var(--leise)}
+.lade{display:inline-block;width:22px;height:22px;border:3px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:dreh .8s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.wahl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.wahl label{display:flex;align-items:center;gap:8px;background:#141414;border:1.5px solid #333;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+.wahl input{accent-color:var(--rot);width:18px;height:18px}
+/* So geht's */
+.schritte{list-style:none;display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.schritte li{display:flex;gap:14px;align-items:flex-start;background:var(--karte);border:1px solid var(--linie);border-radius:18px;padding:14px 16px;counter-increment:s}
+.schritte li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--rot);color:#fff;font-weight:800;display:grid;place-items:center}
+.schritte b{display:block}
+.schritte span{color:var(--leise);font-size:15px}
+/* Gruppen-Kopf */
+.gkopf{background:linear-gradient(160deg,#2a1514,#1d1d1d 60%);border:1px solid #3a2220;border-radius:24px;padding:20px 18px;margin-top:14px}
+.gkopf .firma{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.gkopf .zeile{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{font-size:14px;font-weight:700;border-radius:99px;padding:6px 12px;background:#ffffff14;color:var(--text)}
+.pill.gelb{background:var(--gelb);color:#2a1510}
+.pill.rot{background:var(--rot);color:#fff}
+.pill.grau{background:#ffffff10;color:var(--leise)}
+.frist{margin-top:14px;font-weight:700;font-size:18px}
+.frist small{display:block;color:var(--leise);font-weight:500;font-size:14px}
+.balken{height:10px;border-radius:5px;background:#ffffff14;overflow:hidden;margin-top:10px}
+.balken i{display:block;height:100%;background:var(--gelb);border-radius:5px;transition:width .4s}
+.balken.voll i{background:var(--gruen)}
+/* Einträge */
+.eintrag{padding:14px 0;border-bottom:1px solid var(--linie)}
+.eintrag:last-child{border-bottom:0;padding-bottom:0}
+.eintrag:first-child{padding-top:4px}
+.eintrag .ek{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.eintrag .ek b{font-size:18px}
+.eintrag .ek .du{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--rot);color:#fff;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.eintrag ul{list-style:none;margin-top:4px;color:var(--leise);font-size:15px}
+.eintrag ul small{display:block;font-size:13px;padding-left:22px}
+.eintrag .akt{display:flex;gap:16px;margin-top:8px}
+.eintrag .akt button{all:unset;cursor:pointer;color:var(--text);text-decoration:underline;font-size:15px;font-weight:600}
+.leer{text-align:center;color:var(--leise);padding:20px 0}
+/* Organisator */
+.orga{border-color:#5a4a12;background:#1f1c12}
+.orga h2{display:flex;align-items:center;gap:8px}
+.orga .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--gelb);color:#2a1510;border-radius:6px;padding:3px 8px}
+.linkfeld{display:flex;gap:8px;margin-top:12px;align-items:stretch}
+.linkfeld input{flex:1;min-width:0;font:500 15px Outfit,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #333;background:#141414;color:#fff}
+.linkfeld button{flex:none;font:700 15px Outfit,sans-serif;border-radius:12px;border:1px solid #333;background:var(--karte2);color:#fff;padding:0 14px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.eff-kopier .eff-ico svg{width:18px;height:18px}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.zahlen div{background:#ffffff0c;border-radius:14px;padding:10px 12px}
+.zahlen b{display:block;font-size:20px;white-space:nowrap}
+.zahlen span{font-size:13px;color:var(--leise)}
+details.mehr{margin-top:14px}
+details.mehr summary{cursor:pointer;font-weight:700;color:var(--leise)}
+/* Speisekarte */
+nav.chips{position:sticky;top:0;z-index:5;background:var(--anth);border-bottom:1px solid var(--linie);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;margin-top:14px}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:none;color:var(--text);text-decoration:none;font-weight:500;font-size:15px;padding:7px 14px;border-radius:99px;background:var(--karte)}
+nav.chips a.on{background:var(--rot)}
+.kat{padding-top:26px}
+.kat h2{font-weight:800;font-size:26px;display:flex;align-items:center;gap:10px}
+.kat h2::before{content:"";width:6px;height:22px;background:var(--rot);border-radius:2px}
+.kat .sub{font-size:15px;margin-top:2px}
+.art{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linie)}
+.art .bild{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--linie);background:#111}
+.art .bild img{width:100%;height:100%;object-fit:cover;display:block}
+.art .txt{flex:1;min-width:0}
+.art .txt h3{font-weight:600;font-size:18px;line-height:1.25}
+.art .txt h3 .nr{color:var(--leise);font-weight:500;font-size:14px;margin-right:6px}
+.art .txt p{color:var(--leise);font-size:14px;margin-top:2px}
+.knoepfe{display:flex;gap:6px;flex:none}
+.plus{all:unset;box-sizing:border-box;cursor:pointer;min-width:52px;height:46px;padding:0 12px;border-radius:14px;background:var(--karte2);border:1.5px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;text-align:center;position:relative}
+.plus:active{transform:scale(.96)}
+.plus .p{font-weight:700;font-size:15px;white-space:nowrap}
+.plus .g{font-size:11px;color:var(--leise);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.plus .zahl{position:absolute;top:-8px;right:-8px;background:var(--rot);color:#fff;font-weight:800;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 5px}
+.namebox{position:relative}
+/* Leiste unten */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#141414 30%)}
+.leiste button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:648px;margin:0 auto;background:var(--rot);color:#fff;border-radius:18px;padding:16px 20px;font-weight:700;font-size:18px;box-shadow:0 14px 30px -12px #e4251eaa}
+.leiste .anz{background:#ffffff2e;border-radius:10px;padding:2px 10px;font-size:15px}
+/* Mein Essen */
+.posten{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--linie)}
+.posten:first-child{padding-top:0}
+.posten:last-child{border-bottom:0}
+.posten .n{font-weight:600}
+.posten .n small{display:block;color:var(--leise);font-weight:500;font-size:14px}
+.posten .pr{font-weight:700;text-align:right;white-space:nowrap}
+.menge{display:flex;align-items:center;gap:4px;grid-column:1/-1}
+.menge button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:12px;background:var(--karte2);border:1px solid #333;display:grid;place-items:center;font-size:22px;font-weight:700}
+.menge span{min-width:30px;text-align:center;font-weight:700}
+.posten input{grid-column:1/-1;font:500 15px Outfit,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid #333;background:#141414;color:#fff;outline:none;width:100%}
+.summe{display:flex;justify-content:space-between;padding:6px 0;color:var(--leise)}
+.summe.gesamt{color:var(--text);font-weight:800;font-size:21px;border-top:1px solid var(--linie);margin-top:6px;padding-top:12px}
+/* Salat-/Soßen-Auswahl */
+.belag{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;background:var(--karte);color:var(--text);border-radius:24px 24px 0 0;max-height:92vh}
+.belag::backdrop{background:#000000b0}
+.belag form{padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;max-height:92vh}
+.belag .kopfz{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.belag h2{font-size:22px;font-weight:800;line-height:1.2}
+.belag .zu{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:var(--karte2);display:grid;place-items:center;font-size:18px;flex:none}
+.belag .inhalt{overflow:auto;margin:6px -4px 0;padding:0 4px}
+.belag h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--leise);margin:18px 0 8px;display:flex;justify-content:space-between}
+.belag h3 button{all:unset;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--text);text-decoration:underline;font-size:14px;font-weight:600}
+.belag .opt{display:flex;flex-wrap:wrap;gap:8px}
+.belag .opt label{display:flex;align-items:center;gap:8px;background:#141414;border:1.5px solid #333;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+.belag .opt label:has(input:checked){border-color:var(--rot);background:#2a1514}
+.belag .opt input{accent-color:var(--rot);width:18px;height:18px}
+.belag .opt small{color:var(--leise);font-weight:500}
+.belag .hinw{font-size:14px;color:#ffd27a;margin-top:10px}
+.belag .btn{flex:none}
+#toast button{all:unset;cursor:pointer;margin-left:12px;color:var(--rot);text-decoration:underline;font-weight:800}
+footer{max-width:680px;margin:40px auto 0;padding:0 16px;color:var(--leise);font-size:13px;text-align:center}
+footer a{color:var(--leise)}
+</style>
+</head>
+<body>
+<div class="vorschau hide" id="vorschau">Vorschau für den Chef – Kunden können Sammelbestellungen erst starten, wenn der Lieferservice eingeschaltet ist.</div>
+<header class="kopf">
+  <a class="marke" href="/"><img src="/app/zeichen.svg" alt="">Aras Grill <small>Sammelbestellung</small></a>
+  <a class="tel" id="telKopf" href="tel:+492306965404">Anrufen</a>
+</header>
+
+<!-- Laden -->
+<div class="wrap" id="vLaden" style="text-align:center;padding-top:80px"><span class="lade"></span></div>
+
+<!-- Nicht möglich -->
+<div class="wrap hide" id="vZu">
+  <h1 id="zuTitel">Gerade nicht möglich</h1>
+  <p class="sub" id="zuText"></p>
+  <a class="btn btn-hell" href="/speisekarte/">Speisekarte ansehen</a>
+  <a class="btn btn-rot" id="zuTel" href="tel:+492306965404">Anrufen</a>
+</div>
+
+<!-- Neue Sammelbestellung starten (Organisator) -->
+<div class="wrap hide" id="vStart">
+  <h1>Sammelbestellung für eure Firma</h1>
+  <p class="sub">Einer startet, alle tragen ihr Essen ein, wir liefern alles zusammen. Lieferung ab <b id="startMindest">40 €</b> Bestellwert.</p>
+  <ol class="schritte">
+    <li><div><b>Du startest die Bestellung</b><span>Firma, Adresse und Uhrzeit eintragen. Dauert 1 Minute.</span></div></li>
+    <li><div><b>Link in die Kollegen-Gruppe</b><span>Jeder trägt bis zur Frist selbst sein Essen ein, mit Namen.</span></div></li>
+    <li><div><b>Ein Klick, alles an uns</b><span>Du schickst die fertige Liste per WhatsApp. Wir liefern, jede Tüte mit Namen.</span></div></li>
+  </ol>
+  <form class="box" id="fStart" novalidate>
+    <h2 class="t">Wohin liefern wir?</h2>
+    <label class="feld">Firma<input id="sFirma" maxlength="80" autocomplete="organization" placeholder="z. B. Muster GmbH" required></label>
+    <label class="feld">Straße und Hausnummer<input id="sStrasse" maxlength="100" autocomplete="address-line1" placeholder="z. B. Industriestraße 1" required></label>
+    <div class="reihe2">
+      <label class="feld">PLZ<input id="sPlz" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="44532" required></label>
+      <label class="feld">Ort<input id="sOrt" maxlength="60" autocomplete="address-level2" placeholder="Lünen" required></label>
+    </div>
+    <label class="feld">Wo genau? (freiwillig)<input id="sHinweis" maxlength="120" placeholder="z. B. Pforte Tor 2, Halle 3, Pausenraum"></label>
+
+    <h2 class="t" style="margin-top:26px">Wann?</h2>
+    <div class="reihe2g">
+      <label class="feld">Tag<select id="sTag"></select></label>
+      <label class="feld">Lieferung um<input id="sLiefer" type="time" step="300" required></label>
+    </div>
+    <label class="feld">Kollegen können eintragen bis<input id="sFrist" type="time" step="300" required><small id="sFristTipp">Danach ist die Liste zu und du schickst sie ab.</small></label>
+
+    <h2 class="t" style="margin-top:26px">Du als Organisator</h2>
+    <label class="feld">Dein Name<input id="sName" maxlength="60" autocomplete="name" required></label>
+    <label class="feld">Deine Telefonnummer (für Rückfragen)<input id="sTel" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" required><small>Sieht nur Aras Grill, nicht deine Kollegen.</small></label>
+    <div class="feld">Bezahlung bei Lieferung<div class="wahl" id="sZahl"></div></div>
+
+    <button class="btn btn-rot" id="bStarten" type="submit">Sammelbestellung starten</button>
+    <div id="mStart"></div>
+    <p class="klein" id="osmHinweis">Zur Prüfung des Liefergebiets wird die Adresse an OpenStreetMap (Nominatim) übermittelt. Adresssuche © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>.</p>
+    <p class="klein">Namen und Essen der Sammelbestellung speichern wir nur, damit alle gemeinsam bestellen können, und löschen sie nach 14 Tagen automatisch. <a href="/datenschutz/#sammelbestellung">Datenschutz</a></p>
+  </form>
+  <a class="btn btn-hell" href="/bestellen/">Nur für mich bestellen</a>
+</div>
+
+<!-- Sammelbestellung ansehen -->
+<div class="wrap hide" id="vGruppe">
+  <div class="gkopf">
+    <div class="sub" style="font-weight:600">Sammelbestellung bei Aras Grill</div>
+    <div class="firma" id="gFirma"></div>
+    <div class="zeile" id="gPills"></div>
+    <div class="frist" id="gFrist"></div>
+    <div class="balken" id="gBalken"><i></i></div>
+    <p class="klein" id="gBalkenText" style="margin-top:6px"></p>
+  </div>
+
+  <!-- Organisator-Bereich -->
+  <div class="box orga hide" id="gOrga">
+    <h2 class="t"><span class="tag">Nur für dich</span> Organisator</h2>
+    <p class="sub" style="margin-top:6px;font-size:15px">Schick diesen Link in eure WhatsApp-Gruppe. Jeder trägt sich selbst ein.</p>
+    <a class="btn btn-wa" id="bTeilen" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Link in die Gruppe schicken</a>
+    <div class="linkfeld"><input id="gLink" readonly aria-label="Link für die Kollegen"><button type="button" id="bLinkKopieren">Kopieren</button></div>
+    <div class="zahlen"><div><b id="zPers">0</b><span>Personen</span></div><div><b id="zGer">0</b><span>Gerichte</span></div><div><b id="zSum">0 €</b><span>Summe</span></div></div>
+    <button class="btn btn-wa" id="bAbschicken" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Alles an Aras Grill schicken</button>
+    <div id="mOrga"></div>
+    <p class="klein">Es öffnet sich WhatsApp mit der fertigen Liste: erst alles zusammen für die Küche, dann jede Person einzeln. Danach ist die Liste geschlossen.</p>
+    <details class="mehr">
+      <summary>Mehr: Frist ändern, Liste schließen, auf anderem Handy öffnen</summary>
+      <label class="feld">Neue Frist (Uhrzeit)<input id="gNeueFrist" type="time" step="300"></label>
+      <button class="btn btn-hell" type="button" id="bFrist">Frist speichern</button>
+      <button class="btn btn-hell" type="button" id="bSchliessen">Liste jetzt schließen</button>
+      <button class="btn btn-hell hide" type="button" id="bWiederAuf">Liste wieder öffnen</button>
+      <p class="sub" style="margin-top:18px;font-size:15px">Dein geheimer Organisator-Link. Damit kannst du die Bestellung auch auf einem anderen Gerät verwalten. <b>Nicht in die Gruppe schicken!</b></p>
+      <div class="linkfeld"><input id="gVLink" readonly aria-label="Organisator-Link"><button type="button" id="bVLinkKopieren">Kopieren</button></div>
+    </details>
+  </div>
+
+  <button class="btn btn-rot" id="bEintragen" type="button">Mein Essen eintragen</button>
+  <div id="mGruppe"></div>
+
+  <div class="box">
+    <h2 class="t" id="gListeTitel">Schon eingetragen</h2>
+    <div id="gListe" style="margin-top:12px"></div>
+  </div>
+  <p class="klein" style="text-align:center" id="gAktual">Die Liste aktualisiert sich von selbst.</p>
+</div>
+
+<!-- Essen aussuchen -->
+<div class="hide" id="vWahl">
+  <div class="wrap">
+    <h1 id="wTitel">Was möchtest du essen?</h1>
+    <div class="box" style="padding-top:4px">
+      <label class="feld">Dein Name (steht auf deiner Tüte)<input id="wName" maxlength="40" autocomplete="given-name" placeholder="z. B. Mehmet K."></label>
+    </div>
+    <button class="btn btn-hell" type="button" id="bZurueck1">Zurück zur Liste</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Kategorien"></nav>
+  <main class="wrap" id="karte"></main>
+</div>
+
+<!-- Mein Essen prüfen -->
+<div class="wrap hide" id="vMein">
+  <h1>Dein Essen</h1>
+  <div class="box" id="mPosten"></div>
+  <div class="box">
+    <div class="summe gesamt" style="border:0;margin:0;padding:0"><span>Du zahlst</span><span id="mSumme"></span></div>
+    <p class="klein" id="mZahlText"></p>
+  </div>
+  <form class="box" id="fMein" novalidate>
+    <label class="feld">Dein Name (steht auf deiner Tüte)<input id="mName" maxlength="40" autocomplete="given-name" required></label>
+    <label class="feld">Anmerkung (freiwillig)<input id="mNotiz" maxlength="120" placeholder="z. B. extra scharf, ohne Besteck"></label>
+  </form>
+  <button class="btn btn-rot" id="bSenden" type="button">Jetzt eintragen</button>
+  <div id="mMein"></div>
+  <button class="btn btn-hell" type="button" id="bWeiter">Noch etwas aussuchen</button>
+  <button class="btn btn-hell" type="button" id="bZurueck2">Abbrechen</button>
+</div>
+
+<dialog class="belag" id="belag">
+  <form method="dialog" id="fBelag">
+    <div class="kopfz"><h2 id="bTitel"></h2><button class="zu" type="button" id="bZu" aria-label="Schließen">✕</button></div>
+    <div class="inhalt">
+      <h3>Salat <button type="button" id="bAlle">alle / keinen</button></h3><div class="opt" id="bSalate"></div>
+      <h3>Soße</h3><div class="opt" id="bSossen"></div>
+      <p class="hinw hide" id="bHinw"></p>
+    </div>
+    <button class="btn btn-rot" type="submit" id="bRein">Hinzufügen</button>
+  </form>
+</dialog>
+
+<div class="leiste hide" id="leiste"><button type="button" id="bMein"><span><span class="anz" id="lAnz">0</span> Mein Essen</span><span id="lSumme">0,00 €</span></button></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1A11.7 11.7 0 0 0 12 .3C5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></symbol></svg>
+
+<footer>
+  <p>Aras Grill · Münsterstraße 60 · 44534 Lünen · <a href="tel:+492306965404">02306 96 54 04</a></p>
+  <p style="margin-top:6px">Alle Preise in Euro inkl. MwSt. · <a href="/speisekarte/">Speisekarte</a> · <a href="/datenschutz/">Datenschutz &amp; Impressum</a></p>
+</footer>
+
+<script src="/kunden/js/config.js"></script>
+<script src="/bestellen/lieferung.js"></script>
+<script src="/js/effekte.js"></script>
+<script>
+(function () {
+  /* ====== Einstellungen dieser Seite (pro Laden) ====== */
+  var LADEN = 'aras-grill';
+  var KARTE_URL = '/speisekarte/';
+  var MINDEST_CENT = 4000;        // Firmen-Lieferung ab 40 €
+  var VORLAUF_MIN = 30;           // Frist mindestens so viele Minuten vor der Lieferung
+  /* Sortiment für Firmen: Kategorie -> Nummern (leer = alle), in dieser Reihenfolge */
+  var SORTIMENT = [
+    { kat: 'doener', nr: ['13', '18', '17'] },   // Döner Tasche, Döner Box, Döner Teller
+    { kat: 'pizza', nr: [] },
+    { kat: 'pide', nr: [] },
+    { kat: 'lahmacun', nr: [] },
+    { kat: 'beilagen', nr: ['38'], titel: 'Pommes' },
+    { kat: 'getraenke', nr: [] }
+  ];
+  var NAMEN_PRAEFIX = { pizza: 'Pizza ' };
+  var BELAG = {
+    kategorien: ['pizza', 'doener', 'lahmacun'],
+    salate: ['Rotkohl', 'Eisberg', 'Tomate', 'Weißkraut', 'Zwiebel'],
+    extras: [{ name: 'Weißkäse', cent: 50 }],
+    sossen: ['Cocktail', 'Tzatziki', 'Scharf'],
+    salateVorausgewaehlt: { doener: true, lahmacun: true },
+    aufpreisBeiSalatOderSosse: { pizza: [50, 100] }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var euro = Liefer.euro;
+  var VORSCHAU = /[?&]vorschau=1/.test(location.search);
+  var GID = (location.search.match(/[?&]g=([a-z0-9]{8,16})/) || [])[1] || null;
+  var SPEICHER = 'aras-sammel-' + LADEN;
+
+  /* Gemerktes auf diesem Gerät: Name, Organisator-Schlüssel, eigene Einträge */
+  var lokal = { name: '', orga: {}, gruppen: {} };
+  try { var s0 = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s0) lokal = Object.assign(lokal, s0); } catch (e) {}
+  function merken() { try { localStorage.setItem(SPEICHER, JSON.stringify(lokal)); } catch (e) {} }
+  function g() { if (!lokal.gruppen[GID]) lokal.gruppen[GID] = { eigene: {}, korb: [], bearbeite: null }; return lokal.gruppen[GID]; }
+
+  /* Organisator-Link: #v=SCHLUESSEL merken und aus der Adresszeile entfernen */
+  var vm = location.hash.match(/v=([a-f0-9]{32,64})/);
+  if (GID && vm) {
+    lokal.orga[GID] = vm[1]; merken();
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  function orgaToken() { return GID ? lokal.orga[GID] || null : null; }
+
+  var info = null, gruppe = null, karte = [], artikelNachId = {};
+
+  var ansichten = ['vLaden', 'vZu', 'vStart', 'vGruppe', 'vWahl', 'vMein'];
+  function zeige(v) {
+    ansichten.forEach(function (a) { $(a).classList.toggle('hide', a !== v); });
+    leisteAktualisieren();
+    window.scrollTo(0, 0);
+  }
+  function meldung(el, text, art) { el.innerHTML = text ? '<div class="meldung ' + art + '" role="' + (art === 'fehler' ? 'alert' : 'status') + '">' + esc(text) + '</div>' : ''; }
+  function fehlerText(e, ersatz) {
+    var m = e && e.nachricht;
+    return m || ersatz || 'Das hat gerade nicht geklappt. Bitte nochmal versuchen.';
+  }
+  /* RPC mit lesbarer Fehlermeldung aus der Datenbank */
+  function rpc(name, args) {
+    return fetch(window.ARAS_SUPABASE_URL + '/rest/v1/rpc/' + name, {
+      method: 'POST', headers: { apikey: window.ARAS_SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {})
+    }).then(function (r) {
+      if (r.ok) return r.status === 204 ? null : r.json();
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        var e = new Error('HTTP ' + r.status); e.nachricht = j && j.code === 'P0001' ? j.message : null; throw e;
+      });
+    });
+  }
+
+  var toastT;
+  function toast(t) {
+    var el = $('toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); el.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#141414;font-weight:700;padding:12px 18px;border-radius:14px;z-index:50;box-shadow:0 10px 30px #0008;transition:opacity .3s;max-width:90vw'; document.body.appendChild(el); }
+    el.textContent = '✓ ' + t; el.style.opacity = 1;
+    clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = 0; }, 2200);
+  }
+
+  /* ====== Zeit (immer Lünen / Europe/Berlin) ====== */
+  function berlinTeile(d) {
+    var p = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    return p;
+  }
+  /* Tag (0 = heute) + "HH:MM" in Lünen -> Date */
+  function berlinDatum(tagPlus, hhmm) {
+    var heute = berlinTeile(new Date(Date.now() + tagPlus * 864e5));
+    var hm = hhmm.split(':');
+    var annahme = Date.UTC(+heute.year, +heute.month - 1, +heute.day, +hm[0], +hm[1]);
+    var p = berlinTeile(new Date(annahme));
+    var versatz = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - annahme;
+    return new Date(annahme - versatz);
+  }
+  function uhrzeit(d) { var p = berlinTeile(d); return p.hour + ':' + p.minute; }
+  function tagText(d) {
+    var a = berlinTeile(d), h = berlinTeile(new Date()), m = berlinTeile(new Date(Date.now() + 864e5));
+    if (a.year + a.month + a.day === h.year + h.month + h.day) return 'heute';
+    if (a.year + a.month + a.day === m.year + m.month + m.day) return 'morgen';
+    return new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', day: 'numeric', month: 'numeric' }).format(d);
+  }
+  function datumKurz(d) { return new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', day: '2-digit', month: '2-digit' }).format(d); }
+  function zeitbis(ms) {
+    var min = Math.max(0, Math.round(ms / 60000));
+    if (min < 1) return 'weniger als 1 Minute';
+    if (min < 60) return min + ' Min.';
+    var h = Math.floor(min / 60), r = min % 60;
+    return h + ' Std.' + (r ? ' ' + r + ' Min.' : '');
+  }
+  function minuten(hhmm) { var a = hhmm.split(':'); return +a[0] * 60 + +a[1]; }
+  function hhmm(min) { min = ((min % 1440) + 1440) % 1440; return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
+
+  /* ====== Speisekarte aus /speisekarte/ lesen (nur Firmen-Sortiment) ====== */
+  function cent(t) { var m = String(t).replace(/\s/g, '').match(/(\d+),(\d{2})/); return m ? +m[1] * 100 + +m[2] : null; }
+  function karteLaden() {
+    return fetch(KARTE_URL).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      karte = [];
+      SORTIMENT.forEach(function (s) {
+        var sek = doc.querySelector('main section[id="' + s.kat + '"]'); if (!sek) return;
+        var h = sek.querySelector('h2'), sub = sek.querySelector('.sub');
+        var spalten = [].slice.call(sek.querySelectorAll('.colhead span')).map(function (x) { return x.textContent.trim(); }).filter(Boolean);
+        var kat = { id: s.kat, titel: s.titel || (h ? h.textContent.trim() : s.kat), sub: s.titel ? '' : (sub ? sub.textContent.trim() : ''), artikel: [] };
+        sek.querySelectorAll('li.item').forEach(function (li, i) {
+          var nr = li.querySelector('.nr'), h3 = li.querySelector('h3'), d = li.querySelector('.desc'), b = li.querySelector('.mini');
+          var nrText = nr ? nr.textContent.trim() : '';
+          if (s.nr.length && s.nr.indexOf(nrText) < 0) return;
+          var preise = [].slice.call(li.querySelectorAll('.price'));
+          var varianten = preise.map(function (p, j) {
+            return { label: preise.length > 1 ? (spalten[j] || '') : '', cent: cent(p.textContent) };
+          }).filter(function (v) { return v.cent != null; });
+          if (!h3 || !varianten.length) return;
+          var a = {
+            id: s.kat + '-' + (nrText || 'x' + i), nr: nrText, name: h3.textContent.trim(), desc: d ? d.textContent.trim() : '',
+            bild: b ? new URL(b.getAttribute('data-gross'), new URL(KARTE_URL, location.href)).href : null,
+            varianten: varianten, kat: s.kat
+          };
+          kat.artikel.push(a); artikelNachId[a.id] = a;
+        });
+        if (s.nr.length) kat.artikel.sort(function (x, y) { return s.nr.indexOf(x.nr) - s.nr.indexOf(y.nr); });
+        if (kat.artikel.length) karte.push(kat);
+      });
+      if (!karte.length) throw 0;
+    });
+  }
+  function karteZeichnen() {
+    $('chips').innerHTML = karte.map(function (k) { return '<a href="#k-' + k.id + '">' + esc(k.titel.replace('Steinofen-', '').replace(' & Co.', '')) + '</a>'; }).join('');
+    $('karte').innerHTML = karte.map(function (k) {
+      return '<section class="kat" id="k-' + k.id + '"><h2>' + esc(k.titel) + '</h2>' + (k.sub ? '<p class="sub">' + esc(k.sub) + '</p>' : '') +
+        k.artikel.map(function (a) {
+          return '<div class="art">' + (a.bild ? '<span class="bild"><img src="' + esc(a.bild) + '" alt="" loading="lazy"></span>' : '') +
+            '<div class="txt"><h3>' + (a.nr ? '<span class="nr">' + esc(a.nr) + '</span>' : '') + esc(a.name) + '</h3>' + (a.desc ? '<p>' + esc(a.desc) + '</p>' : '') + '</div>' +
+            '<div class="knoepfe">' + a.varianten.map(function (v, j) {
+              return '<button type="button" class="plus" data-add="' + esc(a.id) + '" data-v="' + j + '" aria-label="' + esc(a.name + (v.label ? ' ' + v.label : '') + ' hinzufügen') + '">' +
+                (v.label ? '<span class="g">' + esc(v.label) + '</span>' : '') + '<span class="p">+ ' + euro(v.cent) + '</span><span class="zahl hide"></span></button>';
+            }).join('') + '</div></div>';
+        }).join('') + '</section>';
+    }).join('');
+    var links = [].slice.call($('chips').querySelectorAll('a'));
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle('on', l.hash === '#' + e.target.id); }); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('section.kat').forEach(function (s) { io.observe(s); });
+  }
+
+  /* ====== Mein Essen (Korb dieser Person) ====== */
+  function korb() { return g().korb; }
+  function anzahl() { return korb().reduce(function (s, p) { return s + p.menge; }, 0); }
+  function summe(liste) { return (liste || korb()).reduce(function (s, p) { return s + p.menge * p.cent; }, 0); }
+  function leisteAktualisieren() {
+    var an = GID && !$('vWahl').classList.contains('hide') && anzahl() > 0;
+    $('leiste').classList.toggle('hide', !an);
+    if (!GID) return;
+    $('lAnz').textContent = anzahl(); $('lSumme').textContent = euro(summe());
+    document.querySelectorAll('[data-add]').forEach(function (b) {
+      var n = korb().filter(function (p) { return p.id === b.dataset.add && p.v === +b.dataset.v; }).reduce(function (s, p) { return s + p.menge; }, 0);
+      var z = b.querySelector('.zahl'); z.textContent = n; z.classList.toggle('hide', !n);
+    });
+  }
+  function belagAufpreis(kat, v, salate, sossen) {
+    var c = 0;
+    salate.forEach(function (n) { var x = BELAG.extras.find(function (e) { return e.name === n; }); if (x) c += x.cent; });
+    var ap = BELAG.aufpreisBeiSalatOderSosse[kat];
+    if (ap && (salate.length || sossen.length)) c += ap[Math.min(v, ap.length - 1)] || 0;
+    return c;
+  }
+  /* Kurz und klar für die Küche: "alles", "ohne Zwiebel", "nur Tomate" */
+  function belagText(b) {
+    var basis = b.salate.filter(function (n) { return BELAG.salate.indexOf(n) > -1; });
+    var extra = b.salate.filter(function (n) { return BELAG.salate.indexOf(n) < 0; });
+    var fehlt = BELAG.salate.filter(function (n) { return basis.indexOf(n) < 0; });
+    var sal;
+    if (!basis.length) sal = 'ohne';
+    else if (!fehlt.length) sal = 'alles';
+    else if (fehlt.length <= 2) sal = 'ohne ' + fehlt.join(', ');
+    else sal = 'nur ' + basis.join(', ');
+    if (extra.length) sal += ' + ' + extra.join(', ');
+    return 'Salat: ' + sal + ' · Soße: ' + (b.sossen.length ? b.sossen.join(', ') : 'ohne');
+  }
+  function hinzufuegen(id, v, belag) {
+    var a = artikelNachId[id]; if (!a) return;
+    var vari = a.varianten[v];
+    var aufpreis = belag ? belagAufpreis(a.kat, v, belag.salate, belag.sossen) : 0;
+    // Pizza ohne Salat und Soße ist normal, dann nichts dazuschreiben
+    var bt = belag && !(a.kat === 'pizza' && !belag.salate.length && !belag.sossen.length) ? belagText(belag) : '';
+    var p = korb().find(function (x) { return x.id === id && x.v === v && !x.wunsch && (x.belag || '') === bt; });
+    if (p) p.menge++;
+    else korb().push({ id: id, v: +v, nr: a.nr, name: (NAMEN_PRAEFIX[a.kat] || '') + a.name, label: vari.label, cent: vari.cent + aufpreis, belag: bt, wunsch: '', menge: 1 });
+    merken(); leisteAktualisieren();
+    document.querySelectorAll('[data-add="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"][data-v="' + v + '"] .zahl').forEach(Effekt.huepf);
+    Effekt.huepf($('lAnz'));
+    Effekt.vibrieren(20);
+    toast((NAMEN_PRAEFIX[a.kat] || '') + a.name + ' dazu');
+  }
+  var belagZiel = null;
+  function belagOeffnen(id, v) {
+    var a = artikelNachId[id], d = $('belag');
+    if (!d.showModal) return hinzufuegen(id, v, { salate: [], sossen: [] });
+    belagZiel = { id: id, v: v };
+    var vari = a.varianten[v];
+    $('bTitel').textContent = (NAMEN_PRAEFIX[a.kat] || '') + a.name + (vari.label ? ' (' + vari.label + ')' : '');
+    var vor = !!BELAG.salateVorausgewaehlt[a.kat];
+    $('bSalate').innerHTML = BELAG.salate.map(function (n) { return '<label><input type="checkbox" name="salat" value="' + esc(n) + '"' + (vor ? ' checked' : '') + '>' + esc(n) + '</label>'; }).join('') +
+      BELAG.extras.map(function (e) { return '<label><input type="checkbox" name="salat" value="' + esc(e.name) + '">' + esc(e.name) + ' <small>+' + euro(e.cent) + '</small></label>'; }).join('');
+    $('bSossen').innerHTML = BELAG.sossen.map(function (n) { return '<label><input type="checkbox" name="sosse" value="' + esc(n) + '">' + esc(n) + '</label>'; }).join('');
+    belagPreis();
+    d.showModal();
+  }
+  function belagWahl() {
+    var w = function (n) { return [].slice.call(document.querySelectorAll('#belag input[name=' + n + ']:checked')).map(function (x) { return x.value; }); };
+    return { salate: w('salat'), sossen: w('sosse') };
+  }
+  function belagPreis() {
+    var a = artikelNachId[belagZiel.id], b = belagWahl(), ap = BELAG.aufpreisBeiSalatOderSosse[a.kat];
+    $('bRein').textContent = 'Hinzufügen · ' + euro(a.varianten[belagZiel.v].cent + belagAufpreis(a.kat, belagZiel.v, b.salate, b.sossen));
+    $('bHinw').classList.toggle('hide', !ap);
+    if (ap) $('bHinw').textContent = 'Salat oder Soße auf der Pizza: +' + euro(ap[Math.min(belagZiel.v, ap.length - 1)]) + ' Aufpreis.';
+  }
+  $('belag').addEventListener('change', belagPreis);
+  $('bAlle').onclick = function () {
+    var boxen = [].slice.call(document.querySelectorAll('#bSalate input')).filter(function (x) { return BELAG.salate.indexOf(x.value) > -1; });
+    var alle = boxen.every(function (x) { return x.checked; });
+    boxen.forEach(function (x) { x.checked = !alle; }); belagPreis();
+  };
+  $('bZu').onclick = function () { $('belag').close(); };
+  $('belag').addEventListener('click', function (e) { if (e.target === $('belag')) $('belag').close(); });
+  $('fBelag').addEventListener('submit', function (e) { e.preventDefault(); hinzufuegen(belagZiel.id, belagZiel.v, belagWahl()); $('belag').close(); });
+  $('karte').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-add]'); if (!b) return;
+    var a = artikelNachId[b.dataset.add];
+    if (a && BELAG.kategorien.indexOf(a.kat) > -1) belagOeffnen(b.dataset.add, +b.dataset.v);
+    else hinzufuegen(b.dataset.add, +b.dataset.v);
+  });
+
+  function postenText(p) { return p.menge + '× ' + (p.nr ? p.nr + ' ' : '') + p.name + (p.label ? ' (' + p.label + ')' : ''); }
+  function meinZeichnen() {
+    var k = korb();
+    $('mPosten').innerHTML = k.length ? k.map(function (p, i) {
+      return '<div class="posten"><div class="n">' + esc(p.name) + (p.label ? ' (' + esc(p.label) + ')' : '') +
+        (p.belag ? '<small>' + esc(p.belag) + '</small>' : '') + '<small>' + euro(p.cent) + ' pro Stück</small></div>' +
+        '<div class="pr">' + euro(p.cent * p.menge) + '</div>' +
+        '<input data-wunsch="' + i + '" maxlength="80" placeholder="Extra-Wunsch (freiwillig)" value="' + esc(p.wunsch) + '">' +
+        '<div class="menge"><button type="button" data-minus="' + i + '" aria-label="weniger">−</button><span>' + p.menge + '</span><button type="button" data-mehr="' + i + '" aria-label="mehr">+</button></div></div>';
+    }).join('') : '<p class="leer">Noch nichts ausgesucht.</p>';
+    $('mSumme').textContent = euro(summe());
+    $('mZahlText').textContent = gruppe ? 'Bezahlung: ' + gruppe.zahlart + '. Am besten gibst du das Geld ' + gruppe.organisator + ', der Organisator bezahlt bei der Lieferung alles zusammen.' : '';
+    sendenPruefen();
+  }
+  $('mPosten').addEventListener('click', function (e) {
+    var m = e.target.closest('[data-minus]'), p = e.target.closest('[data-mehr]');
+    if (m) { var i = +m.dataset.minus; korb()[i].menge--; if (korb()[i].menge <= 0) korb().splice(i, 1); }
+    else if (p) { var j = +p.dataset.mehr; if (korb()[j].menge < 20) korb()[j].menge++; }
+    else return;
+    merken(); meinZeichnen(); leisteAktualisieren();
+  });
+  $('mPosten').addEventListener('input', function (e) {
+    var w = e.target.closest('[data-wunsch]'); if (!w) return;
+    korb()[+w.dataset.wunsch].wunsch = w.value; merken();
+  });
+  function sendenGrund() {
+    if (!korb().length) return 'Du hast noch nichts ausgesucht.';
+    if (!$('mName').value.trim()) return 'Bitte trag deinen Namen ein.';
+    return '';
+  }
+  var sendenPruefen = Effekt.warumGrau($('bSenden'), sendenGrund, function (gr) {
+    if (/Namen/.test(gr)) { $('mName').focus(); Effekt.wackeln($('mName')); }
+  });
+  $('mName').addEventListener('input', function () { lokal.name = $('mName').value; merken(); sendenPruefen(); });
+  $('wName').addEventListener('input', function () { lokal.name = $('wName').value; merken(); });
+
+  $('bMein').onclick = function () { $('mName').value = lokal.name || ''; $('mNotiz').value = g().notiz || ''; meinZeichnen(); meldung($('mMein'), '', ''); zeige('vMein'); };
+  $('bWeiter').onclick = function () { $('wName').value = lokal.name || ''; zeige('vWahl'); };
+  $('mNotiz').addEventListener('input', function () { g().notiz = $('mNotiz').value; merken(); });
+  function abbrechen() { var x = g(); x.korb = []; x.bearbeite = null; x.notiz = ''; merken(); gruppeZeigen(); }
+  $('bZurueck1').onclick = function () { gruppeZeigen(); };
+  $('bZurueck2').onclick = abbrechen;
+
+  $('bSenden').onclick = function () {
+    if (sendenGrund()) return;
+    var x = g(), knopf = $('bSenden'), lade = Effekt.laden(knopf);
+    meldung($('mMein'), '', '');
+    var posten = korb().map(function (p) { return { id: p.id, nr: p.nr, name: p.name, label: p.label, belag: p.belag, wunsch: (p.wunsch || '').trim(), menge: p.menge, cent: p.cent }; });
+    var b = x.bearbeite;
+    rpc('sammel_eintragen', {
+      p_id: GID, p_name: $('mName').value.trim(), p_posten: posten, p_notiz: $('mNotiz').value.trim() || null,
+      p_eintrag: b ? b.id : null, p_token: b ? (x.eigene[b.id] || orgaToken()) : orgaToken()
+    }).then(function (r) {
+      x.eigene[r.id] = r.token; x.korb = []; x.bearbeite = null; x.notiz = ''; merken();
+      return lade.fertig().then(function () { toast(b ? 'Geändert!' : 'Eingetragen! Guten Appetit'); return gruppeLaden(); }).then(gruppeZeigen);
+    }).catch(function (e) {
+      lade.zurueck(); Effekt.wackeln(knopf);
+      meldung($('mMein'), fehlerText(e), 'fehler');
+    });
+  };
+
+  /* ====== Sammelbestellung ansehen ====== */
+  function gruppeLaden() {
+    return rpc('sammel_info', { p_id: GID, p_token: orgaToken() }).then(function (r) { gruppe = r; return r; });
+  }
+  function alleEintraege() { return gruppe ? gruppe.eintraege : []; }
+  function gesamtCent() { return alleEintraege().reduce(function (s, e) { return s + e.summe_cent; }, 0); }
+  function gesamtGerichte() { return alleEintraege().reduce(function (s, e) { return s + e.posten.reduce(function (t, p) { return t + p.menge; }, 0); }, 0); }
+  function mindest() { return Math.max(MINDEST_CENT, Math.round(Number(info.mindestwert || 0) * 100)); }
+  function gebuehr() { return Math.round(Number(info.liefergebuehr || 0) * 100); }
+
+  function gruppeZeigen() {
+    if (!gruppe) return;
+    var gr = gruppe, liefer = new Date(gr.liefer_um), frist = new Date(gr.frist), jetzt = Date.now();
+    var istOrga = !!gr.verwalter, offen = gr.status === 'offen' && jetzt < frist.getTime();
+    document.title = 'Sammelbestellung ' + gr.firma + ' – Aras Grill';
+    $('gFirma').textContent = gr.firma;
+    $('gPills').innerHTML = [
+      '<span class="pill gelb">Lieferung ' + esc(tagText(liefer)) + ', ' + uhrzeit(liefer) + ' Uhr</span>',
+      '<span class="pill">' + esc(gr.strasse) + (gr.hinweis ? ' · ' + esc(gr.hinweis) : '') + '</span>',
+      '<span class="pill grau">Organisiert von ' + esc(gr.organisator) + '</span>'
+    ].join('');
+    if (gr.status === 'gesendet') {
+      $('gFrist').innerHTML = '✓ An Aras Grill geschickt<small>Die Liste ist geschlossen. Guten Appetit!</small>';
+    } else if (offen) {
+      $('gFrist').innerHTML = 'Eintragen noch ' + esc(zeitbis(frist - jetzt)) + '<small>bis ' + (tagText(frist) === 'heute' ? '' : esc(tagText(frist)) + ', ') + uhrzeit(frist) + ' Uhr</small>';
+    } else {
+      $('gFrist').innerHTML = 'Eintragen beendet<small>' + (istOrga ? 'Jetzt unten auf „Alles an Aras Grill schicken“ drücken.' : esc(gr.organisator) + ' schickt die Bestellung jetzt ab.') + '</small>';
+    }
+    var sum = gesamtCent(), m = mindest();
+    $('gBalken').classList.toggle('voll', sum >= m);
+    $('gBalken').querySelector('i').style.width = Math.min(100, m ? sum / m * 100 : 100) + '%';
+    $('gBalkenText').textContent = sum >= m ? 'Mindestbestellwert ' + euro(m) + ' erreicht – zusammen ' + euro(sum) + '.' : 'Zusammen ' + euro(sum) + ' · noch ' + euro(m - sum) + ' bis zur Lieferung ab ' + euro(m) + '.';
+
+    // Eintragen-Knopf
+    var darf = offen || (istOrga && gr.status === 'offen');
+    $('bEintragen').classList.toggle('hide', !darf);
+    var eigeneIds = Object.keys(g().eigene).map(Number);
+    var hatEigenen = alleEintraege().some(function (e) { return eigeneIds.indexOf(e.id) > -1; });
+    $('bEintragen').textContent = hatEigenen ? 'Noch jemanden eintragen' : 'Mein Essen eintragen';
+
+    // Liste
+    var es = alleEintraege();
+    $('gListeTitel').textContent = 'Schon eingetragen (' + es.length + ')';
+    $('gListe').innerHTML = es.length ? es.map(function (e) {
+      var eigen = eigeneIds.indexOf(e.id) > -1;
+      var aendern = gr.status === 'offen' && ((eigen && offen) || istOrga);
+      return '<div class="eintrag"><div class="ek"><span><b>' + esc(e.name) + '</b>' + (eigen ? '<span class="du">Du</span>' : '') + '</span><b>' + euro(e.summe_cent) + '</b></div><ul>' +
+        e.posten.map(function (p) {
+          return '<li>' + esc(postenText(p)) + (p.belag ? '<small>' + esc(p.belag) + '</small>' : '') + (p.wunsch ? '<small>' + esc(p.wunsch) + '</small>' : '') + '</li>';
+        }).join('') + (e.notiz ? '<li><small style="padding:0">Anmerkung: ' + esc(e.notiz) + '</small></li>' : '') + '</ul>' +
+        (aendern ? '<div class="akt">' + (eigen || istOrga ? '<button type="button" data-aendern="' + e.id + '">Ändern</button>' : '') + '<button type="button" data-loeschen="' + e.id + '">Löschen</button></div>' : '') + '</div>';
+    }).join('') : '<p class="leer">Noch niemand. Sei der Erste!</p>';
+
+    // Organisator
+    $('gOrga').classList.toggle('hide', !istOrga);
+    if (istOrga) orgaZeichnen(offen);
+    zeige('vGruppe');
+  }
+  function teilenLink() { return location.origin + '/sammel/?g=' + GID; }
+  function orgaZeichnen(offen) {
+    var gr = gruppe, frist = new Date(gr.frist);
+    var text = '🍽️ Sammelbestellung bei Aras Grill für ' + gr.firma + '!\nLieferung ' + tagText(new Date(gr.liefer_um)) + ' um ' + uhrzeit(new Date(gr.liefer_um)) + ' Uhr.\nTrag dein Essen bis ' + uhrzeit(frist) + ' Uhr hier ein:\n' + teilenLink();
+    $('bTeilen').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+    $('bTeilen').dataset.text = text;
+    $('gLink').value = teilenLink();
+    $('gVLink').value = teilenLink() + '#v=' + orgaToken();
+    $('zPers').textContent = alleEintraege().length;
+    $('zGer').textContent = gesamtGerichte();
+    $('zSum').textContent = euro(gesamtCent() + gebuehr()).replace(',00', '');
+    $('gNeueFrist').value = uhrzeit(frist);
+    $('bSchliessen').classList.toggle('hide', !offen);
+    $('bWiederAuf').classList.toggle('hide', gr.status !== 'gesendet');
+    $('bAbschicken').innerHTML = $('bAbschicken').innerHTML.replace(/(<\/svg>).*$/, '$1' + (gr.status === 'gesendet' ? 'WhatsApp nochmal öffnen' : 'Alles an Aras Grill schicken'));
+    abschickenPruefen();
+  }
+  function abschickenGrund() {
+    if (!gruppe || !info) return '';
+    if (!alleEintraege().length) return 'Es hat sich noch niemand eingetragen.';
+    if (gesamtCent() < mindest()) return 'Es fehlen noch ' + euro(mindest() - gesamtCent()) + ' bis zum Mindestbestellwert von ' + euro(mindest()) + '.';
+    return '';
+  }
+  var abschickenPruefen = Effekt.warumGrau($('bAbschicken'), abschickenGrund);
+
+  /* Teilen: auf dem Handy das Teilen-Menü, sonst WhatsApp */
+  $('bTeilen').addEventListener('click', function (e) {
+    if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      e.preventDefault();
+      navigator.share({ text: $('bTeilen').dataset.text }).catch(function () {});
+    }
+  });
+  function kopieren(knopf, wert) {
+    var fertig = function () { var t = knopf.textContent; knopf.textContent = 'Kopiert!'; Effekt.vibrieren(20); setTimeout(function () { knopf.textContent = t; }, 1600); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(wert).then(fertig, function () { Effekt.wackeln(knopf); });
+    else { var f = knopf.previousElementSibling; f.select(); try { document.execCommand('copy'); fertig(); } catch (x) { Effekt.wackeln(knopf); } }
+  }
+  $('bLinkKopieren').onclick = function () { kopieren(this, $('gLink').value); };
+  $('bVLinkKopieren').onclick = function () { kopieren(this, $('gVLink').value); };
+
+  $('bEintragen').onclick = function () {
+    var x = g(); x.bearbeite = null; x.korb = []; x.notiz = ''; merken();
+    $('wTitel').textContent = 'Was möchtest du essen?';
+    $('wName').value = lokal.name || '';
+    zeige('vWahl'); leisteAktualisieren();
+  };
+  $('gListe').addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-aendern]'), l = ev.target.closest('[data-loeschen]');
+    var x = g();
+    if (a) {
+      var e = alleEintraege().find(function (y) { return y.id === +a.dataset.aendern; }); if (!e) return;
+      x.bearbeite = { id: e.id }; x.notiz = e.notiz || '';
+      x.korb = e.posten.map(function (p) {
+        var art = artikelNachId[p.id], v = 0;
+        if (art) art.varianten.forEach(function (vv, j) { if ((vv.label || '') === (p.label || '')) v = j; });
+        return { id: p.id || '', v: v, nr: p.nr || '', name: p.name, label: p.label || '', cent: p.cent, belag: p.belag || '', wunsch: p.wunsch || '', menge: p.menge };
+      });
+      merken();
+      if (x.eigene[e.id]) { lokal.name = e.name; merken(); }
+      $('mName').value = e.name; $('mNotiz').value = x.notiz;
+      meinZeichnen(); meldung($('mMein'), '', ''); zeige('vMein');
+      $('wTitel').textContent = 'Essen ändern für ' + e.name;
+      return;
+    }
+    if (l) {
+      var id = +l.dataset.loeschen, e2 = alleEintraege().find(function (y) { return y.id === id; });
+      if (!e2) return;
+      if (l.dataset.sicher !== '1') { l.dataset.sicher = '1'; l.textContent = 'Wirklich löschen?'; setTimeout(function () { if (l.isConnected) { l.dataset.sicher = ''; l.textContent = 'Löschen'; } }, 3500); return; }
+      rpc('sammel_eintrag_loeschen', { p_id: GID, p_eintrag: id, p_token: x.eigene[id] || orgaToken() }).then(function () {
+        delete x.eigene[id]; merken(); toast(e2.name + ' gelöscht'); return gruppeLaden();
+      }).then(gruppeZeigen).catch(function (err) { meldung($('mGruppe'), fehlerText(err), 'fehler'); });
+    }
+  });
+
+  /* ====== Organisator: WhatsApp-Nachricht für Aras Grill ====== */
+  function nachricht() {
+    var gr = gruppe, es = alleEintraege(), liefer = new Date(gr.liefer_um), z = gesamtCent(), gb = gebuehr();
+    var L = ['*Sammelbestellung – ' + info.laden.name + '*', '',
+      '*Firma:* ' + gr.firma,
+      '*Lieferung:* ' + datumKurz(liefer) + ', ' + uhrzeit(liefer) + ' Uhr',
+      '*Adresse:* ' + gr.strasse + ', ' + gr.plz + ' ' + gr.ort];
+    if (gr.hinweis) L.push('*Wo genau:* ' + gr.hinweis);
+    L.push('*Ansprechpartner:* ' + gr.organisator + ', Tel. ' + gr.organisator_tel, '*Zahlung:* ' + gr.zahlart, '');
+
+    // 1) Alles zusammen für die Küche
+    var gruppen = [], nachSchl = {};
+    es.forEach(function (e) {
+      e.posten.forEach(function (p) {
+        var k = (p.nr || '') + '|' + p.name + '|' + (p.label || '');
+        var gg = nachSchl[k];
+        if (!gg) { gg = nachSchl[k] = { p: p, menge: 0, arten: {}, reihen: [] }; gruppen.push(gg); }
+        gg.menge += p.menge;
+        var art = [p.belag, p.wunsch].filter(Boolean).join(' · ');
+        if (art) { if (!(art in gg.arten)) { gg.arten[art] = 0; gg.reihen.push(art); } gg.arten[art] += p.menge; }
+      });
+    });
+    L.push('*KÜCHE – ALLES ZUSAMMEN (' + gesamtGerichte() + ' Stück)*');
+    gruppen.forEach(function (gg) {
+      L.push('*' + gg.menge + 'x ' + (gg.p.nr ? 'Nr. ' + gg.p.nr + ' ' : '') + gg.p.name + (gg.p.label ? ' (' + gg.p.label + ')' : '') + '*');
+      gg.reihen.forEach(function (art) { L.push('   ↳ ' + gg.arten[art] + 'x ' + art); });
+    });
+
+    // 2) Pro Person (Tüten beschriften)
+    L.push('', '*PRO PERSON (' + es.length + ' Tüten)*');
+    es.forEach(function (e, i) {
+      L.push((i + 1) + '. *' + e.name + '* – ' + euro(e.summe_cent));
+      e.posten.forEach(function (p) {
+        var art = [p.belag, p.wunsch].filter(Boolean).join(' · ');
+        L.push('   ' + p.menge + 'x ' + (p.nr ? p.nr + ' ' : '') + p.name + (p.label ? ' (' + p.label + ')' : '') + (art ? ' – ' + art : ''));
+      });
+      if (e.notiz) L.push('   Anmerkung: ' + e.notiz);
+    });
+
+    L.push('', 'Zwischensumme: ' + euro(z));
+    if (gb) L.push('Liefergebühr: ' + euro(gb));
+    L.push('*Gesamt: ' + euro(z + gb) + '*');
+    return L.join('\n');
+  }
+  $('bAbschicken').onclick = function () {
+    if (abschickenGrund()) return;
+    if (!info.whatsapp) { meldung($('mOrga'), 'Die WhatsApp-Nummer von Aras Grill fehlt noch. Bitte anrufen: ' + (info.laden.telefon || ''), 'fehler'); return; }
+    var link = 'https://wa.me/' + info.whatsapp + '?text=' + encodeURIComponent(nachricht());
+    if (gruppe.status !== 'gesendet') {
+      rpc('sammel_verwalten', { p_id: GID, p_token: orgaToken(), p_aktion: 'gesendet' }).then(function (r) { gruppe = r; gruppeZeigen(); }).catch(function () {});
+      if (!VORSCHAU) Liefer.rpc('lieferklick_melden', { p_laden: LADEN, p_plz: gruppe.plz, p_summe: (gesamtCent() + gebuehr()) / 100, p_artikel: gesamtGerichte() }).catch(function () {});
+    }
+    window.location.href = link;
+  };
+  function verwalten(aktion, wert, knopf, ok) {
+    var lade = knopf ? Effekt.laden(knopf) : null;
+    meldung($('mOrga'), '', '');
+    return rpc('sammel_verwalten', { p_id: GID, p_token: orgaToken(), p_aktion: aktion, p_wert: wert || null }).then(function (r) {
+      gruppe = r; (lade ? lade.fertig() : Promise.resolve()).then(function () { gruppeZeigen(); if (ok) toast(ok); });
+    }).catch(function (e) { if (lade) lade.zurueck(); meldung($('mOrga'), fehlerText(e), 'fehler'); });
+  }
+  $('bFrist').onclick = function () {
+    var v = $('gNeueFrist').value; if (!v) return Effekt.wackeln($('gNeueFrist'));
+    // gleicher Tag wie die Lieferung
+    var liefer = new Date(gruppe.liefer_um), tag = 0;
+    for (var t = 0; t < 4; t++) { if (berlinTeile(berlinDatum(t, '12:00')).day === berlinTeile(liefer).day) { tag = t; break; } }
+    var neu = berlinDatum(tag, v);
+    if (neu > liefer) { meldung($('mOrga'), 'Die Frist muss vor der Lieferzeit (' + uhrzeit(liefer) + ' Uhr) liegen.', 'fehler'); return; }
+    verwalten('frist', neu.toISOString(), this, 'Frist geändert: bis ' + v + ' Uhr');
+  };
+  $('bSchliessen').onclick = function () { verwalten('schliessen', null, this, 'Liste geschlossen'); };
+  $('bWiederAuf').onclick = function () { verwalten('wieder_oeffnen', null, this, 'Liste wieder offen'); };
+
+  /* Liste regelmäßig aktualisieren, solange man sie ansieht */
+  setInterval(function () {
+    if (document.hidden || $('vGruppe').classList.contains('hide') || !GID) return;
+    gruppeLaden().then(gruppeZeigen).catch(function () {});
+  }, 20000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && GID && !$('vGruppe').classList.contains('hide')) gruppeLaden().then(gruppeZeigen).catch(function () {});
+  });
+
+  /* ====== Neue Sammelbestellung starten ====== */
+  function startVorbereiten() {
+    $('startMindest').textContent = euro(mindest()).replace(',00', '');
+    $('osmHinweis').classList.toggle('hide', info.gebiet_art === 'plz');
+    var opt = [];
+    for (var t = 0; t < 3; t++) {
+      var d = berlinDatum(t, '12:00');
+      if (!zeitenAm(t)) continue;
+      if (t === 0 && minuten(Liefer.berlinJetzt().zeit) + VORLAUF_MIN + 15 > minuten(zeitenAm(0).split('-')[1])) continue;
+      opt.push('<option value="' + t + '">' + esc(t === 0 ? 'Heute' : t === 1 ? 'Morgen' : new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long' }).format(d)) + ', ' + datumKurz(d).replace(/^\w+\.?,?\s*/, '') + '</option>');
+    }
+    $('sTag').innerHTML = opt.join('') || '<option value="0">Heute</option>';
+    var za = info.zahlarten && info.zahlarten.length ? info.zahlarten : ['Bar'];
+    $('sZahl').innerHTML = za.map(function (z, i) { return '<label><input type="radio" name="zahl" value="' + esc(z) + '"' + (i === 0 ? ' checked' : '') + '>' + esc(z) + '</label>'; }).join('');
+    var m = lokal.start || {};
+    ['Firma', 'Strasse', 'Plz', 'Ort', 'Hinweis', 'Name', 'Tel'].forEach(function (k) { if (m[k]) $('s' + k).value = m[k]; });
+    tagGeaendert();
+  }
+  function zeitenAm(tagPlus) { return String((info.zeiten || {})[Liefer.berlinJetzt(berlinDatum(tagPlus, '12:00')).tag] || ''); }
+  function tagGeaendert() {
+    var t = +$('sTag').value || 0, z = zeitenAm(t);
+    if (!z) return;
+    var vb = z.split('-'), start = minuten(vb[0]);
+    // Vorschlag: 12:30 Uhr bzw. frühestmöglich
+    var vorschlag = Math.max(start + 30, 12 * 60 + 30);
+    if (t === 0) { var j = minuten(Liefer.berlinJetzt().zeit); vorschlag = Math.max(vorschlag, Math.ceil((j + 90) / 15) * 15); }
+    vorschlag = Math.min(vorschlag, minuten(vb[1]));
+    $('sLiefer').value = hhmm(vorschlag);
+    $('sFrist').value = hhmm(vorschlag - 60);
+    fristTipp();
+  }
+  function fristTipp() {
+    var z = zeitenAm(+$('sTag').value || 0);
+    $('sFristTipp').textContent = 'Danach ist die Liste zu und du schickst sie ab. Lieferung möglich ' + (z ? 'von ' + z.replace('-', ' bis ') + ' Uhr.' : 'nach Absprache.');
+  }
+  $('sTag').addEventListener('change', tagGeaendert);
+  $('sLiefer').addEventListener('change', function () {
+    if (!$('sLiefer').value) return;
+    $('sFrist').value = hhmm(minuten($('sLiefer').value) - 60);
+  });
+
+  $('fStart').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { return $(id).value.trim(); };
+    var feld = function (id, text) { Effekt.wackeln($(id)); $(id).focus(); meldung($('mStart'), text, 'fehler'); };
+    var d = { firma: v('sFirma'), strasse: v('sStrasse'), plz: v('sPlz'), ort: v('sOrt'), hinweis: v('sHinweis'), organisator: v('sName'), organisator_tel: v('sTel') };
+    lokal.start = { Firma: d.firma, Strasse: d.strasse, Plz: d.plz, Ort: d.ort, Hinweis: d.hinweis, Name: d.organisator, Tel: d.organisator_tel }; merken();
+    if (d.firma.length < 2) return feld('sFirma', 'Bitte den Namen der Firma eingeben.');
+    if (!/\d/.test(d.strasse)) return feld('sStrasse', 'Bitte Straße mit Hausnummer eingeben.');
+    if (!/^\d{5}$/.test(d.plz)) return feld('sPlz', 'Bitte eine fünfstellige Postleitzahl eingeben.');
+    if (!d.ort) return feld('sOrt', 'Bitte den Ort eingeben.');
+    if (!$('sLiefer').value) return feld('sLiefer', 'Bitte die Lieferzeit eingeben.');
+    if (!$('sFrist').value) return feld('sFrist', 'Bitte eingeben, bis wann die Kollegen eintragen können.');
+    if (d.organisator.length < 2) return feld('sName', 'Bitte deinen Namen eingeben.');
+    if (d.organisator_tel.replace(/\D/g, '').length < 6) return feld('sTel', 'Bitte deine Telefonnummer eingeben.');
+    var t = +$('sTag').value || 0, z = zeitenAm(t), lz = $('sLiefer').value, fz = $('sFrist').value;
+    if (z) {
+      var vb = z.split('-');
+      if (lz < vb[0] || lz > vb[1]) return feld('sLiefer', 'An diesem Tag liefern wir von ' + vb[0] + ' bis ' + vb[1] + ' Uhr. Bitte eine Uhrzeit dazwischen wählen.');
+    }
+    var liefer = berlinDatum(t, lz), frist = berlinDatum(t, fz);
+    if (liefer.getTime() < Date.now() + VORLAUF_MIN * 60000) return feld('sLiefer', 'Die Lieferzeit muss mindestens ' + VORLAUF_MIN + ' Minuten in der Zukunft liegen.');
+    if (frist.getTime() <= Date.now() + 5 * 60000) return feld('sFrist', 'Die Frist ist zu knapp. Bitte gib deinen Kollegen etwas Zeit.');
+    if (frist.getTime() > liefer.getTime() - VORLAUF_MIN * 60000) return feld('sFrist', 'Die Frist muss mindestens ' + VORLAUF_MIN + ' Minuten vor der Lieferung (' + lz + ' Uhr) liegen, damit wir alles frisch zubereiten können.');
+    var zahl = document.querySelector('#sZahl input:checked');
+    d.zahlart = zahl ? zahl.value : 'Bar';
+    d.liefer_um = liefer.toISOString(); d.frist = frist.toISOString();
+
+    var knopf = $('bStarten'), lade = Effekt.laden(knopf);
+    meldung($('mStart'), '', '');
+    Liefer.gebietPruefen(info, d.strasse, d.plz, d.ort).then(function (r) {
+      if (!r.ok) {
+        var tel = info.laden.telefon || '';
+        throw { nachricht: {
+          plz: 'Leider liefern wir (noch) nicht in die PLZ ' + d.plz + '. Ruf uns gerne an: ' + tel,
+          radius: 'Leider liegt die Adresse außerhalb unseres Liefergebiets (bis ' + String(info.radius_km).replace('.', ',') + ' km). Ruf uns gerne an: ' + tel,
+          nicht_gefunden: 'Wir konnten diese Adresse nicht finden. Bitte Schreibweise prüfen oder anrufen: ' + tel
+        }[r.grund] || 'Die Prüfung hat gerade nicht geklappt. Bitte nochmal versuchen oder anrufen: ' + tel };
+      }
+      return rpc('sammel_erstellen', { p_laden: LADEN, p: d });
+    }).then(function (r) {
+      lokal.orga[r.id] = r.token; merken();
+      return lade.fertig().then(function () {
+        history.pushState(null, '', '/sammel/?g=' + r.id + (VORSCHAU ? '&vorschau=1' : ''));
+        GID = r.id;
+        return gruppeStarten().then(function () { toast('Sammelbestellung gestartet! Jetzt den Link teilen.'); });
+      });
+    }).catch(function (err) {
+      lade.zurueck(); Effekt.wackeln(knopf);
+      meldung($('mStart'), fehlerText(err), 'fehler');
+    });
+  });
+
+  /* ====== Start ====== */
+  function geschlossen(titel, text) { $('zuTitel').textContent = titel; $('zuText').textContent = text; zeige('vZu'); }
+  function gruppeStarten() {
+    return gruppeLaden().then(function (r) {
+      if (!r) return geschlossen('Sammelbestellung nicht gefunden', 'Dieser Link ist abgelaufen oder falsch. Sammelbestellungen werden nach 14 Tagen gelöscht. Frag am besten bei dem nach, der dir den Link geschickt hat.');
+      var x = g();
+      if (x.korb.length && (r.status === 'offen')) {
+        // angefangene Auswahl wiederherstellen
+        x.korb = x.korb.filter(function (p) { return artikelNachId[p.id] || x.bearbeite; });
+        merken();
+      }
+      gruppeZeigen();
+    });
+  }
+  window.addEventListener('popstate', function () { location.reload(); });
+
+  Liefer.rpc('lieferservice_info', { p_laden: LADEN }).then(function (i) {
+    if (!i) throw 0;
+    info = i;
+    if (info.laden.telefon) {
+      var t = 'tel:+49' + info.laden.telefon.replace(/\D/g, '').replace(/^0/, '');
+      $('telKopf').href = t; $('zuTel').href = t;
+    }
+    return karteLaden().then(function () {
+      karteZeichnen();
+      if (GID) return gruppeStarten();
+      if (VORSCHAU) $('vorschau').classList.remove('hide');
+      if (!info.aktiv && !VORSCHAU) return geschlossen('Lieferservice gerade geschlossen', info.pause_text || 'Im Moment nehmen wir keine Lieferbestellungen an. Ruf uns gerne an, dann klären wir eure Bestellung am Telefon.');
+      startVorbereiten();
+      zeige('vStart');
+    });
+  }).catch(function () {
+    geschlossen('Gerade nicht erreichbar', 'Die Sammelbestellung konnte nicht geladen werden. Bitte versuch es gleich nochmal oder ruf uns an.');
+  });
+})();
+</script>
+</body>
+</html>
