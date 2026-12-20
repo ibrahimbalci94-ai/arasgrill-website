@@ -1,0 +1,108 @@
+/* Aras Grill – Hauptmenü für alle Seiten. Gehört zu /js/menue.js. */
+.am-knopf {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-family: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px; font-weight: 600; line-height: 1;
+  color: inherit; background: transparent; cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 999px; padding: 9px 14px 9px 12px; margin-left: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+.am-knopf:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.am-knopf svg { width: 18px; height: 18px; flex: none; }
+.am-knopf.am-vorne {
+  position: sticky; left: 0; z-index: 1; flex: none; margin: 0 4px 0 0;
+  background: #141414; color: #fff; border-color: #ffffff40; box-shadow: 10px 0 10px -4px #141414;
+}
+.am-knopf.am-schwebend {
+  position: fixed; z-index: 60; margin: 0;
+  top: calc(12px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  background: #141414; color: #fff; border-color: #ffffff30; box-shadow: 0 6px 20px #0000002e;
+}
+.am-knopf.am-schwebend:hover { background: #2A2826; }
+
+.am-schleier {
+  position: fixed; inset: 0; z-index: 1000; background: #000000a0;
+  opacity: 0; transition: opacity .25s ease;
+}
+.am-schleier.am-offen { opacity: 1; }
+.am-tafel {
+  position: fixed; z-index: 1001; top: 0; right: 0; bottom: 0;
+  width: min(380px, 100vw); overflow-y: auto; overscroll-behavior: contain;
+  background: #141414; color: #F6F2EE;
+  font-family: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 17px; line-height: 1.35;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 18px;
+  transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1);
+  box-shadow: -10px 0 40px #00000059;
+}
+.am-tafel.am-offen { transform: none; }
+@media (prefers-reduced-motion: reduce) { .am-tafel, .am-schleier { transition: none; } }
+.am-tafel[hidden], .am-schleier[hidden] { display: none; }
+
+.am-kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.am-kopf b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
+.am-kopf b i { width: 10px; height: 10px; border-radius: 50%; background: #E4251E; }
+.am-zu {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: #ffffff14; color: #fff; display: grid; place-items: center;
+}
+.am-zu:hover { background: #ffffff24; }
+.am-zu svg { width: 20px; height: 20px; }
+
+.am-tafel .am-titel {
+  font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: #B3ACA6; margin: 22px 4px 8px;
+}
+.am-liste { list-style: none; margin: 0; padding: 0; }
+.am-liste a {
+  display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;
+  padding: 11px 10px; border-radius: 14px;
+}
+.am-liste a:hover { background: #ffffff10; }
+.am-liste a[aria-current="page"] { background: #E4251E1f; }
+.am-liste a[aria-current="page"] .am-ic { background: #E4251E; color: #fff; }
+.am-ic {
+  width: 40px; height: 40px; border-radius: 12px; flex: none;
+  display: grid; place-items: center; background: #ffffff10; color: #FF5A4F;
+}
+.am-ic svg { width: 21px; height: 21px; }
+.am-txt { display: flex; flex-direction: column; min-width: 0; }
+.am-txt b { font-weight: 600; font-size: 17px; }
+.am-txt small { font-size: 14px; color: #B3ACA6; }
+.am-bald {
+  margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: #F6F2EE; border: 1px solid #ffffff33; border-radius: 99px; padding: 3px 8px; flex: none;
+}
+.am-seite a { padding: 9px 12px; color: #F6F2EE; font-weight: 500; }
+
+.am-anruf {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px;
+  background: #E4251E; color: #fff; text-decoration: none; font-weight: 700; font-size: 17px;
+  padding: 15px 16px; border-radius: 14px;
+}
+.am-anruf:hover { background: #B81912; }
+.am-anruf svg { width: 20px; height: 20px; }
+.am-zeiten { text-align: center; color: #B3ACA6; font-size: 14px; margin: 10px 0 0; }
+
+.am-team { margin-top: 22px; border-top: 1px solid #ffffff14; padding-top: 10px; }
+.am-team summary {
+  cursor: pointer; list-style: none; font-size: 14px; color: #B3ACA6; padding: 10px 4px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.am-team summary::-webkit-details-marker { display: none; }
+.am-team summary::after { content: "+"; font-size: 20px; line-height: 1; }
+.am-team[open] summary::after { content: "–"; }
+.am-team .am-liste a { padding-block: 8px; }
+.am-team .am-ic { width: 34px; height: 34px; border-radius: 10px; color: #B3ACA6; }
+
+.am-recht { margin: 20px 4px 0; font-size: 14px; color: #B3ACA6; }
+.am-recht a { color: #B3ACA6; }
+
+html.am-gesperrt, html.am-gesperrt body { overflow: hidden; }
+
+/* Enge Kopfzeilen am Handy: "Anrufen" steckt dann im Menü */
+@media (max-width: 480px) {
+  [data-menue] > a.tel { display: none; }
+  .kopf .marke { white-space: nowrap; min-width: 0; }
+  .kopf .marke small { overflow: hidden; text-overflow: ellipsis; }
+}
