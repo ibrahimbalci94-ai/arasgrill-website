@@ -76,10 +76,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .kachel small{color:var(--leise);font-size:13.5px;margin-top:-8px}
 h2.titel{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
 h2.titel::before{content:"";width:5px;height:20px;background:var(--rot);border-radius:2px}
-.lieblinge{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+.lieblinge{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
 .lieblinge::-webkit-scrollbar{display:none}
 .liebling{flex:0 0 62%;max-width:240px;scroll-snap-align:start;background:var(--karte);border:1px solid var(--linie);border-radius:18px;overflow:hidden;text-decoration:none}
-.liebling img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}
+.liebling img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}
 .liebling div{padding:10px 12px 12px}
 .liebling small{color:var(--leise);font-size:12.5px}
 .liebling b{display:block;font-size:16px;font-weight:700}
