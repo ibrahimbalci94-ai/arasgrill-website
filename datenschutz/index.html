@@ -16,10 +16,11 @@
 .inhalt{background:#fff;border:1px solid var(--grau-200);border-radius:16px;padding:14px 18px;margin:18px 0}
 .inhalt a{display:block;padding:4px 0}
 </style>
+<link rel="stylesheet" href="/js/menue.css">
 </head>
 <body>
 <div class="app text">
-  <div class="top"><a class="brand" href="/"><span id="m"></span>Aras Grill</a></div>
+  <div class="top" data-menue><a class="brand" href="/"><span id="m"></span>Aras Grill</a></div>
   <h1>Datenschutzerklärung</h1>
   <p>Stand: 14. Dezember 2026. Hier erklären wir, welche personenbezogenen Daten wir auf arasgrill.de, in der Aras Grill App, bei der Treuekarte und beim Lieferservice verarbeiten.</p>
   <nav class="inhalt" aria-label="Inhalt">
@@ -97,5 +98,6 @@
 </div>
 <script src="/kunden/js/app.js"></script>
 <script>document.getElementById('m').innerHTML = Aras.MARK;</script>
+<script src="/js/menue.js" defer></script>
 </body>
 </html>

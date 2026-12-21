@@ -13,12 +13,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-192.png">
 <link rel="stylesheet" href="../js/app.css">
+<link rel="stylesheet" href="/js/menue.css">
 </head>
 <body>
 <div class="app">
   <div class="top">
     <a class="brand" href="../"><span class="m"></span>Aras Grill <small>Treuekarte</small></a>
-    <button class="link-btn hide" id="bKonto" type="button">Mein Konto</button>
+    <div data-menue style="display:flex;align-items:center;gap:4px"><button class="link-btn hide" id="bKonto" type="button">Mein Konto</button></div>
   </div>
 
   <!-- Noch nicht eingerichtet -->
@@ -391,5 +392,6 @@
   })();
 }
 </script>
+<script src="/js/menue.js" defer></script>
 </body>
 </html>

@@ -168,12 +168,13 @@ nav.chips a.on{background:var(--rot)}
 footer{max-width:680px;margin:40px auto 0;padding:0 16px;color:var(--leise);font-size:13px;text-align:center}
 footer a{color:var(--leise)}
 </style>
+<link rel="stylesheet" href="/js/menue.css">
 </head>
 <body>
 <div class="vorschau hide" id="vorschau">Vorschau für den Chef – Kunden können Sammelbestellungen erst starten, wenn der Lieferservice eingeschaltet ist.</div>
 <header class="kopf">
   <a class="marke" href="/"><img src="/app/zeichen.svg" alt="">Aras Grill <small>Sammelbestellung</small></a>
-  <a class="tel" id="telKopf" href="tel:+492306965404">Anrufen</a>
+  <div data-menue style="display:flex;align-items:center;gap:4px"><a class="tel" id="telKopf" href="tel:+492306965404">Anrufen</a></div>
 </header>
 
 <!-- Laden -->
@@ -983,5 +984,6 @@ footer a{color:var(--leise)}
   });
 })();
 </script>
+<script src="/js/menue.js" defer></script>
 </body>
 </html>
