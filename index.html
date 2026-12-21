@@ -291,6 +291,8 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
   .kopf nav a.text { display: none; }
   .kopf nav a.anruf { margin-left: 0; }
   .kopf nav a.konto { margin-left: 0; padding: 8px 12px; font-size: 15px; }
+  .kopf nav a.anruf { display: none; }
+  .kopf .am-knopf { margin-left: 0; }
   .spalten { columns: auto; }
   .kat { display: block; }
   .abschnitt { padding-block: 52px; }
@@ -306,7 +308,8 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
 }
 @media (max-width: 420px) {
   .kopf .logo svg { height: 32px; }
-  .kopf nav a.anruf { display: none; }
+  .kopf nav a.konto { padding: 9px; }
+  .kopf nav a.konto span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .kachel { min-height: 150px; padding: 18px; }
   .kachel b { font-size: 20px; }
   .kachel.gross b { font-size: 24px; }
@@ -331,7 +334,7 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
       <a class="text" href="#start" data-view="start">Start</a>
       <a class="text" href="#speisekarte" data-view="speisekarte">Speisekarte</a>
       <a class="text" href="#kontakt" data-view="kontakt">Kontakt</a>
-      <a class="konto" href="/kunden/karte/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Kundenkonto</a>
+      <a class="konto" href="/kunden/karte/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Kundenkonto</span></a>
       <a class="anruf" href="tel:+492306965404">Anrufen</a>
     </nav>
   </div>
