@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Handy-Weiterleitung: Wer arasgrill.de von außen (Google, Instagram, eingetippt) auf dem Handy öffnet,
+   landet direkt in der App (/app/). Computer und Tablets sehen die normale Website.
+   Keine Weiterleitung: bei Suchmaschinen-Robotern, beim Klick innerhalb der Website (z. B. Menü "Startseite"),
+   und wenn jemand bewusst die Website will (Link "/?web" aus der App, gilt dann für den ganzen Besuch). */
+(function () {
+  try {
+    var ua = navigator.userAgent || '';
+    if (/[?&]web\b/.test(location.search)) { sessionStorage.setItem('aras-web', '1'); return; }
+    if (sessionStorage.getItem('aras-web')) return;
+    if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp|telegram|preview/i.test(ua)) return;
+    if (!/iPhone|iPod|Android.+Mobile|Windows Phone|Mobile.+Firefox/i.test(ua)) return;
+    if (document.referrer && document.referrer.indexOf(location.origin) === 0) return;
+    if (location.hash) return;
+    location.replace('/app/');
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
