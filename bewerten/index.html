@@ -5,45 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Aras Grill bei Google bewerten</title>
-<!--
-  Ziel der QR-Codes auf den Tresen-Aufstellern. Adresse nie ändern, nur die Ziele hier.
-  iPhone/sonstige: writereview-Link (Place-ID ChIJ7b7HodsPuUcRkEM7YNXCrto) – öffnet direkt das Bewertungsfenster.
-  Android: Google-Maps-App fängt den writereview-Link ab und zeigt nur die Übersicht. Deshalb dort
-  der offizielle Kurzlink g.page/r/… (aus CID 0xdaaec2d5603b4390) und als Reserve der writereview-Link, im Chrome-Browser erzwungen.
--->
-<script>
-(function(){
-  var WEB = "https://search.google.com/local/writereview?placeid=ChIJ7b7HodsPuUcRkEM7YNXCrto";
-  var GPAGE = "https://g.page/r/CZBDO2DVwq7aEBM/review";
-  var CHROME = "intent://search.google.com/local/writereview?placeid=ChIJ7b7HodsPuUcRkEM7YNXCrto#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(WEB) + ";end";
-  var android = /Android/i.test(navigator.userAgent);
-  window.ZIELE = {web: WEB, gpage: GPAGE, chrome: CHROME, android: android};
-  if (!android) location.replace(WEB);
-  else location.replace(GPAGE);
-})();
-</script>
-<noscript><meta http-equiv="refresh" content="0; url=https://search.google.com/local/writereview?placeid=ChIJ7b7HodsPuUcRkEM7YNXCrto"></noscript>
-<style>
-body{font-family:system-ui,sans-serif;background:#F6F2EE;color:#141414;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px;box-sizing:border-box}
-h1{font-size:26px;margin:0 0 6px}p{color:#635C56;margin:0 0 22px}
-.knopf{display:block;background:#E4251E;color:#fff;font-weight:700;font-size:19px;padding:18px 26px;border-radius:999px;text-decoration:none;margin:0 auto 14px;max-width:320px}
-.zweit{display:block;color:#141414;font-weight:600;font-size:16px;padding:14px 20px;border:2px solid #141414;border-radius:999px;text-decoration:none;margin:0 auto;max-width:320px}
-.st{color:#F5A800;font-size:30px;letter-spacing:4px;margin-bottom:10px}
-</style>
+<!-- Ziel: direkter Google-Bewertungslink (Place-ID ChIJ7b7HodsPuUcRkEM7YNXCrto). QR-Code auf dem Aufsteller zeigt auf diese Seite. -->
+<script>location.replace("https://search.google.com/local/writereview?placeid=ChIJ7b7HodsPuUcRkEM7YNXCrto");</script>
+<meta http-equiv="refresh" content="0; url=https://search.google.com/local/writereview?placeid=ChIJ7b7HodsPuUcRkEM7YNXCrto">
+<style>body{font-family:system-ui,sans-serif;background:#141414;color:#F6F2EE;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#E4251E}.knopf{display:inline-block;margin-top:18px;background:#E4251E;color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;text-decoration:none}</style>
 </head>
 <body>
-<main>
-<div class="st">★★★★★</div>
-<h1>Hat's geschmeckt?</h1>
-<p>Tippe auf den Knopf, falls sich Google nicht von selbst öffnet.</p>
-<a class="knopf" id="k1" href="https://search.google.com/local/writereview?placeid=ChIJ7b7HodsPuUcRkEM7YNXCrto">Jetzt bei Google bewerten</a>
-<a class="zweit" id="k2" href="https://search.google.com/local/writereview?placeid=ChIJ7b7HodsPuUcRkEM7YNXCrto" hidden>Im Browser bewerten</a>
-</main>
-<script>
-if (window.ZIELE && ZIELE.android) {
-  document.getElementById("k1").href = ZIELE.gpage;
-  var k2 = document.getElementById("k2"); k2.href = ZIELE.chrome; k2.hidden = false;
-}
-</script>
+<p>Einen Moment, du wirst zu Google weitergeleitet …<br><a class="knopf" href="https://search.google.com/local/writereview?placeid=ChIJ7b7HodsPuUcRkEM7YNXCrto">Jetzt bei Google bewerten ★★★★★</a></p>
 </body>
 </html>
