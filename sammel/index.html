@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sammelbestellung für Firmen – Aras Grill Lünen</title>
+<title>Lieferung für Fabriken – Aras Grill Lünen</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://arasgrill.de/sammel/">
-<meta name="description" content="Gemeinsam fürs ganze Team bestellen: Link in die Kollegen-Gruppe schicken, jeder trägt sein Essen ein, Aras Grill liefert alles zusammen. Lieferung ab 40 €.">
+<meta name="description" content="Aras Grill liefert an ausgewählte Fabriken in Lünen und Umgebung: gemeinsam bestellen, zusammen zur Pause geliefert. Ab 40 €.">
 <meta property="og:title" content="Sammelbestellung bei Aras Grill">
 <meta property="og:description" content="Trag dein Essen ein. Wir liefern alles zusammen in die Firma.">
 <meta property="og:image" content="https://arasgrill.de/favicon-192.png">
@@ -69,6 +69,24 @@ h2.t{font-size:21px;font-weight:800;line-height:1.2}
 .schritte li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--rot);color:#fff;font-weight:800;display:grid;place-items:center}
 .schritte b{display:block}
 .schritte span{color:var(--leise);font-size:15px}
+/* Fabriken und Termine */
+.fabriken{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.fabriken button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--karte);border:1px solid var(--linie);border-radius:22px;padding:18px 16px;min-width:0;transition:border-color .15s,transform .15s}
+.fabriken button:hover{border-color:var(--rot)}
+.fabriken button:active{transform:scale(.98)}
+.fabriken button:focus-visible{outline:3px solid var(--rot);outline-offset:2px}
+.fabriken .ic{width:64px;height:64px;border-radius:18px;background:var(--rot);color:#fff;display:grid;place-items:center;margin-bottom:16px}
+.fabriken .ic svg{width:38px;height:38px}
+.fabriken b{font-size:21px;font-weight:800;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.fabriken .ort{color:var(--leise);font-weight:600}
+.fabriken .wann{margin-top:12px;color:var(--gelb);font-weight:700;font-size:15px}
+.termine{display:grid;gap:10px;margin-top:14px}
+.termine label{display:flex;gap:14px;align-items:center;background:#141414;border:1.5px solid #333;border-radius:16px;padding:14px 16px;cursor:pointer}
+.termine label:has(input:checked){border-color:var(--rot);background:#2a1514}
+.termine input{accent-color:var(--rot);width:20px;height:20px;flex:none}
+.termine b{display:block;font-size:18px}
+.termine small{color:var(--leise);font-size:14px}
+#pPin{font-size:28px;font-weight:800;letter-spacing:.3em}
 /* Gruppen-Kopf */
 .gkopf{background:linear-gradient(160deg,#2a1514,#1d1d1d 60%);border:1px solid #3a2220;border-radius:24px;padding:20px 18px;margin-top:14px}
 .gkopf .firma{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
@@ -172,9 +190,8 @@ footer a{color:var(--leise)}
 <link rel="stylesheet" href="/js/menue.css">
 </head>
 <body>
-<div class="vorschau hide" id="vorschau">Vorschau für den Chef – Kunden können Sammelbestellungen erst starten, wenn der Lieferservice eingeschaltet ist.</div>
 <header class="kopf">
-  <a class="marke" href="/"><img src="/app/zeichen.svg" alt="">Aras Grill <small>Sammelbestellung</small></a>
+  <a class="marke" href="/"><img src="/app/zeichen.svg" alt="">Aras Grill <small>Fabriken</small></a>
   <div data-menue style="display:flex;align-items:center;gap:4px"><a class="tel" id="telKopf" href="tel:+492306965404">Anrufen</a></div>
 </header>
 
@@ -189,31 +206,37 @@ footer a{color:var(--leise)}
   <a class="btn btn-rot" id="zuTel" href="tel:+492306965404">Anrufen</a>
 </div>
 
+<!-- Fabrik auswählen -->
+<div class="wrap hide" id="vFabriken">
+  <h1>Wo arbeitest du?</h1>
+  <p class="sub">Wir liefern an diese Betriebe, an festen Tagen zu eurer Pause. Tipp auf deine Fabrik.</p>
+  <div class="fabriken" id="fListe"></div>
+  <p class="klein">Die Namen zeigen nur, wohin wir liefern. Aras Grill ist kein Partner dieser Firmen.</p>
+</div>
+
+<dialog class="belag" id="pin">
+  <form method="dialog" id="fPin" novalidate>
+    <div class="kopfz"><h2 id="pTitel"></h2><button class="zu" type="button" id="pZu" aria-label="Schließen">✕</button></div>
+    <label class="feld">PIN von eurem Flyer<input id="pPin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 Ziffern"><small>Kein Flyer da? Frag deine Kollegen oder ruf uns an.</small></label>
+    <button class="btn btn-rot" type="submit" id="bPin">Weiter</button>
+    <div id="mPin"></div>
+  </form>
+</dialog>
+
 <!-- Neue Sammelbestellung starten (Organisator) -->
 <div class="wrap hide" id="vStart">
-  <h1>Sammelbestellung für eure Firma</h1>
+  <h1>Bestellen für <span id="stFirma"></span></h1>
   <p class="sub">Einer startet, alle tragen ihr Essen ein, wir liefern alles zusammen. Lieferung ab <b id="startMindest">40 €</b> Bestellwert.</p>
   <ol class="schritte">
-    <li><div><b>Du startest die Bestellung</b><span>Firma, Adresse und Uhrzeit eintragen. Dauert 1 Minute.</span></div></li>
-    <li><div><b>Link in die Kollegen-Gruppe</b><span>Jeder trägt bis zur Frist selbst sein Essen ein, mit Namen.</span></div></li>
+    <li><div><b>Du startest die Bestellung</b><span>Tag wählen, Name und Nummer eintragen. Dauert 1 Minute.</span></div></li>
+    <li><div><b>Link in die Kollegen-Gruppe</b><span>Jeder trägt bis zum Bestellschluss selbst sein Essen ein, mit Namen.</span></div></li>
     <li><div><b>Ein Klick, alles an uns</b><span>Du schickst die fertige Liste per WhatsApp. Wir liefern, jede Tüte mit Namen.</span></div></li>
   </ol>
   <form class="box" id="fStart" novalidate>
-    <h2 class="t">Wohin liefern wir?</h2>
-    <label class="feld">Firma<input id="sFirma" maxlength="80" autocomplete="organization" placeholder="z. B. Muster GmbH" required></label>
-    <label class="feld">Straße und Hausnummer<input id="sStrasse" maxlength="100" autocomplete="address-line1" placeholder="z. B. Industriestraße 1" required></label>
-    <div class="reihe2">
-      <label class="feld">PLZ<input id="sPlz" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="44532" required></label>
-      <label class="feld">Ort<input id="sOrt" maxlength="60" autocomplete="address-level2" placeholder="Lünen" required></label>
-    </div>
-    <label class="feld">Wo genau? (freiwillig)<input id="sHinweis" maxlength="120" placeholder="z. B. Pforte Tor 2, Halle 3, Pausenraum"></label>
-
-    <h2 class="t" style="margin-top:26px">Wann?</h2>
-    <div class="reihe2g">
-      <label class="feld">Tag<select id="sTag"></select></label>
-      <label class="feld">Lieferung um<input id="sLiefer" type="time" step="300" required></label>
-    </div>
-    <label class="feld">Kollegen können eintragen bis<input id="sFrist" type="time" step="300" required><small id="sFristTipp">Danach ist die Liste zu und du schickst sie ab.</small></label>
+    <h2 class="t">Wann sollen wir liefern?</h2>
+    <div class="termine" id="sTermine"></div>
+    <p class="sub" style="margin-top:14px" id="stAdresse"></p>
+    <label class="feld" id="lHinweis">Wo genau? (freiwillig)<input id="sHinweis" maxlength="120" placeholder="z. B. Pforte Tor 2, Parkplatz"></label>
 
     <h2 class="t" style="margin-top:26px">Du als Organisator</h2>
     <label class="feld">Dein Name<input id="sName" maxlength="60" autocomplete="name" required></label>
@@ -222,10 +245,8 @@ footer a{color:var(--leise)}
 
     <button class="btn btn-rot" id="bStarten" type="submit">Sammelbestellung starten</button>
     <div id="mStart"></div>
-    <p class="klein" id="osmHinweis">Zur Prüfung des Liefergebiets wird die Adresse an OpenStreetMap (Nominatim) übermittelt. Adresssuche © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>.</p>
     <p class="klein">Namen und Essen der Sammelbestellung speichern wir nur, damit alle gemeinsam bestellen können, und löschen sie nach 14 Tagen automatisch. <a href="/datenschutz/#sammelbestellung">Datenschutz</a></p>
   </form>
-  <a class="btn btn-hell" href="/bestellen/">Nur für mich bestellen</a>
 </div>
 
 <!-- Sammelbestellung ansehen -->
@@ -331,7 +352,6 @@ footer a{color:var(--leise)}
   var LADEN = 'aras-grill';
   var KARTE_URL = '/speisekarte/';
   var MINDEST_CENT = 4000;        // Firmen-Lieferung ab 40 €
-  var VORLAUF_MIN = 30;           // Frist mindestens so viele Minuten vor der Lieferung
   /* Sortiment für Firmen: Kategorie -> Nummern (leer = alle), in dieser Reihenfolge */
   var SORTIMENT = [
     { kat: 'doener', nr: ['13', '18', '17'] },   // Döner Tasche, Döner Box, Döner Teller
@@ -354,8 +374,9 @@ footer a{color:var(--leise)}
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var euro = Liefer.euro;
-  var VORSCHAU = /[?&]vorschau=1/.test(location.search);
   var GID = (location.search.match(/[?&]g=([a-z0-9]{8,16})/) || [])[1] || null;
+  var CODE = (location.search.match(/[?&]f=([a-z0-9]{10,20})/) || [])[1] || null;   // Fabrik-Code aus dem QR-Code
+  var fabrik = null;
   var SPEICHER = 'aras-sammel-' + LADEN;
 
   /* Gemerktes auf diesem Gerät: Name, Organisator-Schlüssel, eigene Einträge */
@@ -374,7 +395,7 @@ footer a{color:var(--leise)}
 
   var info = null, gruppe = null, karte = [], artikelNachId = {};
 
-  var ansichten = ['vLaden', 'vZu', 'vStart', 'vGruppe', 'vWahl', 'vMein'];
+  var ansichten = ['vLaden', 'vZu', 'vFabriken', 'vStart', 'vGruppe', 'vWahl', 'vMein'];
   function zeige(v) {
     ansichten.forEach(function (a) { $(a).classList.toggle('hide', a !== v); });
     leisteAktualisieren();
@@ -668,7 +689,7 @@ footer a{color:var(--leise)}
     } else if (offen) {
       $('gFrist').innerHTML = 'Eintragen noch ' + esc(zeitbis(frist - jetzt)) + '<small>bis ' + (tagText(frist) === 'heute' ? '' : esc(tagText(frist)) + ', ') + uhrzeit(frist) + ' Uhr</small>';
     } else {
-      $('gFrist').innerHTML = 'Eintragen beendet<small>' + (istOrga ? 'Jetzt unten auf „Alles an Aras Grill schicken“ drücken.' : esc(gr.organisator) + ' schickt die Bestellung jetzt ab.') + '</small>';
+      $('gFrist').innerHTML = 'Eintragen beendet<small>' + (istOrga ? 'Jetzt unten auf „Alles an Aras Grill schicken“ drücken' + (gr.frist_max ? ', spätestens um ' + uhrzeit(new Date(new Date(gr.frist_max).getTime() + 15 * 60000)) + ' Uhr' : '') + '.' : esc(gr.organisator) + ' schickt die Bestellung jetzt ab.') + '</small>';
     }
     var sum = gesamtCent(), m = mindest();
     $('gBalken').classList.toggle('voll', sum >= m);
@@ -721,8 +742,11 @@ footer a{color:var(--leise)}
     if (!gruppe || !info) return '';
     if (!alleEintraege().length) return 'Es hat sich noch niemand eingetragen.';
     if (gesamtCent() < mindest()) return 'Es fehlen noch ' + euro(mindest() - gesamtCent()) + ' bis zum Mindestbestellwert von ' + euro(mindest()) + '.';
+    if (zuSpaet()) return 'Der Bestellschluss ist vorbei. Bitte ruf uns an: ' + (info.laden.telefon || '');
     return '';
   }
+  /* Nach dem Bestellschluss bleiben 15 Minuten zum Abschicken */
+  function zuSpaet() { return gruppe.status !== 'gesendet' && gruppe.frist_max && Date.now() > new Date(gruppe.frist_max).getTime() + 15 * 60000; }
   var abschickenPruefen = Effekt.warumGrau($('bAbschicken'), abschickenGrund);
 
   /* Teilen: auf dem Handy das Teilen-Menü, sonst WhatsApp */
@@ -824,7 +848,7 @@ footer a{color:var(--leise)}
     var link = 'https://wa.me/' + info.whatsapp + '?text=' + encodeURIComponent(nachricht());
     if (gruppe.status !== 'gesendet') {
       rpc('sammel_verwalten', { p_id: GID, p_token: orgaToken(), p_aktion: 'gesendet' }).then(function (r) { gruppe = r; gruppeZeigen(); }).catch(function () {});
-      if (!VORSCHAU) Liefer.rpc('lieferklick_melden', { p_laden: LADEN, p_plz: gruppe.plz, p_summe: (gesamtCent() + gebuehr()) / 100, p_artikel: gesamtGerichte() }).catch(function () {});
+      Liefer.rpc('lieferklick_melden', { p_laden: LADEN, p_plz: gruppe.plz, p_summe: (gesamtCent() + gebuehr()) / 100, p_artikel: gesamtGerichte() }).catch(function () {});
     }
     window.location.href = link;
   };
@@ -839,9 +863,10 @@ footer a{color:var(--leise)}
     var v = $('gNeueFrist').value; if (!v) return Effekt.wackeln($('gNeueFrist'));
     // gleicher Tag wie die Lieferung
     var liefer = new Date(gruppe.liefer_um), tag = 0;
-    for (var t = 0; t < 4; t++) { if (berlinTeile(berlinDatum(t, '12:00')).day === berlinTeile(liefer).day) { tag = t; break; } }
+    for (var t = 0; t < 9; t++) { if (berlinTeile(berlinDatum(t, '12:00')).day === berlinTeile(liefer).day) { tag = t; break; } }
     var neu = berlinDatum(tag, v);
-    if (neu > liefer) { meldung($('mOrga'), 'Die Frist muss vor der Lieferzeit (' + uhrzeit(liefer) + ' Uhr) liegen.', 'fehler'); return; }
+    var spaet = new Date(gruppe.frist_max || gruppe.liefer_um);
+    if (neu > spaet) { meldung($('mOrga'), 'Bestellschluss ist spätestens um ' + uhrzeit(spaet) + ' Uhr, damit euer Essen pünktlich kommt.', 'fehler'); return; }
     verwalten('frist', neu.toISOString(), this, 'Frist geändert: bis ' + v + ' Uhr');
   };
   $('bSchliessen').onclick = function () { verwalten('schliessen', null, this, 'Liste geschlossen'); };
@@ -856,90 +881,77 @@ footer a{color:var(--leise)}
     if (!document.hidden && GID && !$('vGruppe').classList.contains('hide')) gruppeLaden().then(gruppeZeigen).catch(function () {});
   });
 
-  /* ====== Neue Sammelbestellung starten ====== */
+  /* ====== Fabrik auswählen ====== */
+  var SYMBOL = {
+    fabrik: '<path d="M3 21V10l6 4v-4l6 4V4h6v17z"/><path d="M8 17.5h.01M12 17.5h.01M16 17.5h.01"/>',
+    paket: '<path d="M12 2.5 21 7v10l-9 4.5L3 17V7z"/><path d="M3 7l9 4.5L21 7M12 11.5v10M7.5 4.8l9 4.5"/>',
+    glas: '<path d="M10 2.5h4v5c0 1.5 3 2.7 3 6V20a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20v-6.5c0-3.3 3-4.5 3-6z"/><path d="M10 5h4M7 13.5h10M7 17.5h10"/>',
+    kupfer: '<path d="M2.5 20l2-6h6l2 6zM11.5 20l2-6h6l2 6zM7 12l2-6h6l2 6z"/>',
+    bagger: '<rect x="2" y="17" width="12" height="4" rx="2"/><path d="M3.5 17v-4H7V8h4.5l1.5 5v4M12 10l4-6 5 5-1 5M17.5 14h4.5c0 2.5-1.5 4-4.5 4z"/>'
+  };
+  var TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  var liste = [], gewaehlt = null;
+  function fabrikenZeigen(l) {
+    liste = l || [];
+    if (!liste.length) return geschlossen('Zurzeit keine Lieferung', 'Wir liefern im Moment nicht. Ruf uns gerne an, bestellt gemeinsam vor und holt euer Essen frisch bei uns ab.');
+    $('fListe').innerHTML = liste.map(function (x) {
+      var tage = x.tage.slice().sort(function (a, b) { return (a || 7) - (b || 7); }).map(function (t) { return TAGE[t]; }).join(', ');
+      return '<button type="button" data-fabrik="' + x.id + '"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (SYMBOL[x.symbol] || SYMBOL.fabrik) + '</svg></span>' +
+        '<b>' + esc(x.firma) + '</b><span class="ort">' + esc(x.ort) + '</span><span class="wann">' + tage + ' · <span style="white-space:nowrap">' + esc(x.uhrzeit) + ' Uhr</span></span></button>';
+    }).join('');
+    zeige('vFabriken');
+  }
+  function oeffnen(pin) {
+    return rpc('fabrik_oeffnen', { p_laden: LADEN, p_id: gewaehlt.id, p_pin: pin || null }).then(function (code) { location.href = '/sammel/?f=' + code; });
+  }
+  $('fListe').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fabrik]'); if (!b) return;
+    gewaehlt = liste.find(function (x) { return x.id === +b.dataset.fabrik; });
+    $('pTitel').textContent = gewaehlt.firma + ' ' + gewaehlt.ort; $('pPin').value = ''; meldung($('mPin'), '', '');
+    if (gewaehlt.pin_noetig) { $('pin').showModal(); $('pPin').focus(); return; }
+    oeffnen().catch(function (err) { alert(fehlerText(err)); });
+  });
+  $('pZu').onclick = function () { $('pin').close(); };
+  $('fPin').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p = $('pPin').value.trim();
+    if (!/^\d{4}$/.test(p)) { Effekt.wackeln($('pPin')); return meldung($('mPin'), 'Bitte die 4 Ziffern vom Flyer eingeben.', 'fehler'); }
+    var lade = Effekt.laden($('bPin')); meldung($('mPin'), '', '');
+    oeffnen(p).catch(function (err) { lade.zurueck(); Effekt.wackeln($('pPin')); meldung($('mPin'), fehlerText(err), 'fehler'); });
+  });
+
+  /* ====== Neue Sammelbestellung starten (Firma, Adresse und Uhrzeit sind fest) ====== */
   function startVorbereiten() {
     $('startMindest').textContent = euro(mindest()).replace(',00', '');
-    $('osmHinweis').classList.toggle('hide', info.gebiet_art === 'plz');
-    var opt = [];
-    for (var t = 0; t < 3; t++) {
-      var d = berlinDatum(t, '12:00');
-      if (!zeitenAm(t)) continue;
-      if (t === 0 && minuten(Liefer.berlinJetzt().zeit) + VORLAUF_MIN + 15 > minuten(zeitenAm(0).split('-')[1])) continue;
-      opt.push('<option value="' + t + '">' + esc(t === 0 ? 'Heute' : t === 1 ? 'Morgen' : new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long' }).format(d)) + ', ' + datumKurz(d).replace(/^\w+\.?,?\s*/, '') + '</option>');
-    }
-    $('sTag').innerHTML = opt.join('') || '<option value="0">Heute</option>';
+    $('stFirma').textContent = fabrik.firma;
+    $('stAdresse').textContent = 'Wir liefern zu ' + fabrik.firma + ', ' + fabrik.strasse + ', ' + fabrik.plz + ' ' + fabrik.ort + (fabrik.treffpunkt ? ' (' + fabrik.treffpunkt + ')' : '') + '.';
+    $('lHinweis').classList.toggle('hide', !!fabrik.treffpunkt);
+    $('sTermine').innerHTML = fabrik.termine.map(function (t, i) {
+      var l = new Date(t.liefer_um), f = new Date(t.frist), tl = tagText(l), tf = tagText(f);
+      return '<label><input type="radio" name="termin" value="' + esc(t.datum) + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + esc(tl.charAt(0).toUpperCase() + tl.slice(1)) + ', ' + uhrzeit(l) + ' Uhr</b><small>Bestellschluss ' + (tf === tl ? '' : esc(tf) + ', ') + uhrzeit(f) + ' Uhr</small></span></label>';
+    }).join('');
     var za = info.zahlarten && info.zahlarten.length ? info.zahlarten : ['Bar'];
     $('sZahl').innerHTML = za.map(function (z, i) { return '<label><input type="radio" name="zahl" value="' + esc(z) + '"' + (i === 0 ? ' checked' : '') + '>' + esc(z) + '</label>'; }).join('');
     var m = lokal.start || {};
-    ['Firma', 'Strasse', 'Plz', 'Ort', 'Hinweis', 'Name', 'Tel'].forEach(function (k) { if (m[k]) $('s' + k).value = m[k]; });
-    tagGeaendert();
+    ['Hinweis', 'Name', 'Tel'].forEach(function (k) { if (m[k]) $('s' + k).value = m[k]; });
   }
-  function zeitenAm(tagPlus) { return String((info.zeiten || {})[Liefer.berlinJetzt(berlinDatum(tagPlus, '12:00')).tag] || ''); }
-  function tagGeaendert() {
-    var t = +$('sTag').value || 0, z = zeitenAm(t);
-    if (!z) return;
-    var vb = z.split('-'), start = minuten(vb[0]);
-    // Vorschlag: 12:30 Uhr bzw. frühestmöglich
-    var vorschlag = Math.max(start + 30, 12 * 60 + 30);
-    if (t === 0) { var j = minuten(Liefer.berlinJetzt().zeit); vorschlag = Math.max(vorschlag, Math.ceil((j + 90) / 15) * 15); }
-    vorschlag = Math.min(vorschlag, minuten(vb[1]));
-    $('sLiefer').value = hhmm(vorschlag);
-    $('sFrist').value = hhmm(vorschlag - 60);
-    fristTipp();
-  }
-  function fristTipp() {
-    var z = zeitenAm(+$('sTag').value || 0);
-    $('sFristTipp').textContent = 'Danach ist die Liste zu und du schickst sie ab. Lieferung möglich ' + (z ? 'von ' + z.replace('-', ' bis ') + ' Uhr.' : 'nach Absprache.');
-  }
-  $('sTag').addEventListener('change', tagGeaendert);
-  $('sLiefer').addEventListener('change', function () {
-    if (!$('sLiefer').value) return;
-    $('sFrist').value = hhmm(minuten($('sLiefer').value) - 60);
-  });
 
   $('fStart').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = function (id) { return $(id).value.trim(); };
     var feld = function (id, text) { Effekt.wackeln($(id)); $(id).focus(); meldung($('mStart'), text, 'fehler'); };
-    var d = { firma: v('sFirma'), strasse: v('sStrasse'), plz: v('sPlz'), ort: v('sOrt'), hinweis: v('sHinweis'), organisator: v('sName'), organisator_tel: v('sTel') };
-    lokal.start = { Firma: d.firma, Strasse: d.strasse, Plz: d.plz, Ort: d.ort, Hinweis: d.hinweis, Name: d.organisator, Tel: d.organisator_tel }; merken();
-    if (d.firma.length < 2) return feld('sFirma', 'Bitte den Namen der Firma eingeben.');
-    if (!/\d/.test(d.strasse)) return feld('sStrasse', 'Bitte Straße mit Hausnummer eingeben.');
-    if (!/^\d{5}$/.test(d.plz)) return feld('sPlz', 'Bitte eine fünfstellige Postleitzahl eingeben.');
-    if (!d.ort) return feld('sOrt', 'Bitte den Ort eingeben.');
-    if (!$('sLiefer').value) return feld('sLiefer', 'Bitte die Lieferzeit eingeben.');
-    if (!$('sFrist').value) return feld('sFrist', 'Bitte eingeben, bis wann die Kollegen eintragen können.');
+    var termin = document.querySelector('#sTermine input:checked'), zahl = document.querySelector('#sZahl input:checked');
+    var d = { code: CODE, datum: termin ? termin.value : '', hinweis: v('sHinweis'), organisator: v('sName'), organisator_tel: v('sTel'), zahlart: zahl ? zahl.value : 'Bar' };
+    lokal.start = { Hinweis: d.hinweis, Name: d.organisator, Tel: d.organisator_tel }; merken();
     if (d.organisator.length < 2) return feld('sName', 'Bitte deinen Namen eingeben.');
     if (d.organisator_tel.replace(/\D/g, '').length < 6) return feld('sTel', 'Bitte deine Telefonnummer eingeben.');
-    var t = +$('sTag').value || 0, z = zeitenAm(t), lz = $('sLiefer').value, fz = $('sFrist').value;
-    if (z) {
-      var vb = z.split('-');
-      if (lz < vb[0] || lz > vb[1]) return feld('sLiefer', 'An diesem Tag liefern wir von ' + vb[0] + ' bis ' + vb[1] + ' Uhr. Bitte eine Uhrzeit dazwischen wählen.');
-    }
-    var liefer = berlinDatum(t, lz), frist = berlinDatum(t, fz);
-    if (liefer.getTime() < Date.now() + VORLAUF_MIN * 60000) return feld('sLiefer', 'Die Lieferzeit muss mindestens ' + VORLAUF_MIN + ' Minuten in der Zukunft liegen.');
-    if (frist.getTime() <= Date.now() + 5 * 60000) return feld('sFrist', 'Die Frist ist zu knapp. Bitte gib deinen Kollegen etwas Zeit.');
-    if (frist.getTime() > liefer.getTime() - VORLAUF_MIN * 60000) return feld('sFrist', 'Die Frist muss mindestens ' + VORLAUF_MIN + ' Minuten vor der Lieferung (' + lz + ' Uhr) liegen, damit wir alles frisch zubereiten können.');
-    var zahl = document.querySelector('#sZahl input:checked');
-    d.zahlart = zahl ? zahl.value : 'Bar';
-    d.liefer_um = liefer.toISOString(); d.frist = frist.toISOString();
 
     var knopf = $('bStarten'), lade = Effekt.laden(knopf);
     meldung($('mStart'), '', '');
-    Liefer.gebietPruefen(info, d.strasse, d.plz, d.ort).then(function (r) {
-      if (!r.ok) {
-        var tel = info.laden.telefon || '';
-        throw { nachricht: {
-          plz: 'Leider liefern wir (noch) nicht in die PLZ ' + d.plz + '. Ruf uns gerne an: ' + tel,
-          radius: 'Leider liegt die Adresse außerhalb unseres Liefergebiets (bis ' + String(info.radius_km).replace('.', ',') + ' km). Ruf uns gerne an: ' + tel,
-          nicht_gefunden: 'Wir konnten diese Adresse nicht finden. Bitte Schreibweise prüfen oder anrufen: ' + tel
-        }[r.grund] || 'Die Prüfung hat gerade nicht geklappt. Bitte nochmal versuchen oder anrufen: ' + tel };
-      }
-      return rpc('sammel_erstellen', { p_laden: LADEN, p: d });
-    }).then(function (r) {
+    rpc('sammel_erstellen', { p_laden: LADEN, p: d }).then(function (r) {
       lokal.orga[r.id] = r.token; merken();
       return lade.fertig().then(function () {
-        history.pushState(null, '', '/sammel/?g=' + r.id + (VORSCHAU ? '&vorschau=1' : ''));
+        history.pushState(null, '', '/sammel/?g=' + r.id);
         GID = r.id;
         return gruppeStarten().then(function () { toast('Sammelbestellung gestartet! Jetzt den Link teilen.'); });
       });
@@ -965,11 +977,6 @@ footer a{color:var(--leise)}
   }
   window.addEventListener('popstate', function () { location.reload(); });
 
-  if (window.ARAS_LIEFERUNG_AUS && !VORSCHAU) {
-    geschlossen('Zurzeit keine Sammelbestellung', 'Wir liefern im Moment nicht. Ruf uns gerne an, bestellt gemeinsam vor und holt euer Essen frisch bei uns ab.');
-    return;
-  }
-
   Liefer.rpc('lieferservice_info', { p_laden: LADEN }).then(function (i) {
     if (!i) throw 0;
     info = i;
@@ -980,10 +987,13 @@ footer a{color:var(--leise)}
     return karteLaden().then(function () {
       karteZeichnen();
       if (GID) return gruppeStarten();
-      if (VORSCHAU) $('vorschau').classList.remove('hide');
-      if (!info.aktiv && !VORSCHAU) return geschlossen('Lieferservice gerade geschlossen', info.pause_text || 'Im Moment nehmen wir keine Lieferbestellungen an. Ruf uns gerne an, dann klären wir eure Bestellung am Telefon.');
-      startVorbereiten();
-      zeige('vStart');
+      if (!CODE) return rpc('fabriken_liste', { p_laden: LADEN }).then(fabrikenZeigen);
+      return rpc('fabrik_info', { p_laden: LADEN, p_code: CODE }).then(function (f) {
+        if (!f) return geschlossen('Dieser Code gilt nicht mehr', 'Bitte nimm den QR-Code von eurem neuesten Flyer oder ruf uns an.');
+        if (!f.aktiv) return geschlossen('Zurzeit keine Lieferung zu ' + f.firma, 'Im Moment liefern wir nicht zu euch. Ruf uns gerne an, bestellt gemeinsam vor und holt euer Essen frisch bei uns ab.');
+        if (!f.termine.length) return geschlossen('Gerade kein Liefertermin frei', 'In den nächsten Tagen liefern wir leider nicht zu ' + f.firma + '. Schau bald wieder vorbei oder ruf uns an.');
+        fabrik = f; startVorbereiten(); zeige('vStart');
+      });
     });
   }).catch(function () {
     geschlossen('Gerade nicht erreichbar', 'Die Sammelbestellung konnte nicht geladen werden. Bitte versuch es gleich nochmal oder ruf uns an.');

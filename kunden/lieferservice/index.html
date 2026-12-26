@@ -67,6 +67,30 @@ p.sub,.klein{color:#aaa}
 .test{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .test input{flex:1 1 220px;font:500 17px Outfit,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid #333;background:#141414;color:#fff;outline:none;min-width:0}
 @media (max-width:600px){.zahlen{grid-template-columns:repeat(2,1fr)}.tag{grid-template-columns:110px 1fr 1fr}.schalter{padding:18px}.schalter b{font-size:21px}}
+.fab{background:#1f1f1f;border:1px solid #2c2c2c;border-radius:22px;margin-top:12px;overflow:hidden}
+.fab.an{background:#12351f;border-color:#1f6b3a}
+.fab .oben{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px}
+.fab .oben b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.fab .oben span{color:#aaa;font-size:15px}
+.fab.an .oben span{color:#9fe3b6}
+.fab details{border-top:1px solid #ffffff14;background:#1f1f1f}
+.fab summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#ccc}
+.fab .innen{padding:0 18px 18px}
+.fab .tw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fab .tw label{cursor:pointer}
+.fab .tw input{position:absolute;opacity:0}
+.fab .tw span{display:grid;place-items:center;min-width:46px;height:46px;border-radius:12px;border:1.5px solid #333;background:#141414;color:#aaa;font-weight:700}
+.fab .tw input:checked+span{background:var(--rot);border-color:var(--rot);color:#fff}
+.fab .tw input:focus-visible+span{outline:3px solid #fff}
+.fab .f input{color-scheme:dark}
+.fab .qr{background:#fff;border-radius:16px;padding:12px;width:190px;margin-top:14px}
+.fab .qr svg{display:block;width:100%;height:auto}
+.fab .lnk{word-break:break-all;color:#aaa;font-size:14px;margin-top:8px}
+.lief{padding:12px 0;border-bottom:1px solid #2c2c2c}
+.lief:last-child{border:0;padding-bottom:0}
+.lief b{display:block;font-size:18px}
+.lief span{color:#aaa;font-size:15px}
+.lief a{color:#fff}
 </style>
 </head>
 <body>
@@ -99,6 +123,16 @@ p.sub,.klein{color:#aaa}
   </section>
 
   <section id="vChef" class="hide">
+    <h1 style="margin-top:0">Fabriken</h1>
+    <p class="sub">Nur eingeschaltete Fabriken stehen auf der Website und können bestellen.</p>
+    <div id="mFab"></div>
+    <div id="fabWarnung"></div>
+    <div id="fabListe"></div>
+    <button type="button" class="btn btn-hell" id="bFabNeu">Neue Fabrik anlegen</button>
+    <div class="block" id="fabBest"><h2>Kommende Lieferungen</h2><div id="fabBestListe"></div></div>
+
+    <h1 style="margin-top:44px">Privatkunden &amp; Einstellungen</h1>
+    <p class="sub" style="margin-bottom:14px">WhatsApp-Nummer, Mindestbestellwert, Liefergebühr und Bezahlung gelten auch für die Fabriken.</p>
     <div id="mAus"></div>
     <div class="schalter" id="schalter">
       <div><b id="sTitel">Lieferservice ist AUS</b><span id="sText">Kunden können gerade nicht bestellen.</span></div>
@@ -179,6 +213,7 @@ p.sub,.klein{color:#aaa}
 
 <script src="../js/config.js"></script>
 <script src="../js/supabase.min.js"></script>
+<script src="../js/qrcode.min.js"></script>
 <script src="../js/app.js"></script>
 <script src="/bestellen/lieferung.js"></script>
 <script src="/js/effekte.js"></script>
@@ -210,7 +245,7 @@ p.sub,.klein{color:#aaa}
       await sb.auth.signOut({ scope: 'local' });
       zeige('vLogin'); return meldung($('mLogin'), r.fehler, 'fehler');
     }
-    daten = r.daten; zeichnen(); zeige('vChef');
+    daten = r.daten; zeichnen(); zeige('vChef'); fabLaden();
   }
   $('fLogin').addEventListener('submit', async ev => {
     ev.preventDefault();
@@ -225,6 +260,92 @@ p.sub,.klein{color:#aaa}
   });
   $('bAbmelden').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); zeige('vLogin'); };
 
+  /* ---- Fabriken ---- */
+  let fab = null;
+  const TK = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], REIHE = [1, 2, 3, 4, 5, 6, 0];
+  const datumDe = d => d.split('-').reverse().join('.');
+  const link = f => 'https://arasgrill.de/sammel/?f=' + f.code;
+  async function fabLaden() {
+    const r = await Aras.rpc('admin_fabriken', { p_laden: LADEN });
+    if (r.fehler) { $('bFabNeu').classList.add('hide'); $('fabBest').classList.add('hide'); return meldung($('mFab'), 'Die Fabriken sind in der Datenbank noch nicht eingerichtet (SQL-Update 5 fehlt).', 'fehler'); }
+    fab = r.daten; fabZeichnen();
+  }
+  function fabKarte(f) {
+    const tage = REIHE.filter(t => f.tage.includes(t)).map(t => TK[t]).join(', ');
+    const feld = (n, titel, wert, mehr) => '<label class="f">' + titel + '<input data-f="' + n + '" value="' + esc(wert) + '" ' + (mehr || '') + '></label>';
+    return '<div class="fab' + (f.aktiv ? ' an' : '') + '" data-id="' + (f.id || '') + '"><div class="oben"><div><b>' + esc(f.firma || 'Neue Fabrik') + '</b><span>' +
+      (f.uhrzeit ? esc(tage) + ' um ' + f.uhrzeit + ' Uhr' : 'Uhrzeit fehlt noch') + (f.id ? (f.aktiv ? ' · AN' : ' · AUS') : '') + '</span></div>' +
+      (f.id ? '<button class="eff-schalter" type="button" role="switch" data-schalter aria-checked="' + !!f.aktiv + '" aria-label="' + esc(f.firma) + ' an oder aus"></button>' : '') + '</div>' +
+      '<details' + (f.id ? '' : ' open') + '><summary>Tage, Uhrzeit und QR-Code</summary><div class="innen">' +
+      '<div class="f" style="margin-top:0">Liefertage<div class="tw">' + REIHE.map(t => '<label><input type="checkbox" value="' + t + '"' + (f.tage.includes(t) ? ' checked' : '') + '><span>' + TK[t] + '</span></label>').join('') + '</div></div>' +
+      '<div class="zwei">' + feld('uhrzeit', 'Lieferung um', f.uhrzeit || '', 'type="time" step="300"') + feld('vorlauf_min', 'Bestellschluss (Min. vorher)', f.vorlauf_min, 'inputmode="numeric" maxlength="4"') + '</div>' +
+      '<div class="zwei">' + feld('start_am', 'Erster Liefertag ab', f.start_am, 'type="date"') + feld('pin', 'PIN (steht auf dem Flyer)', f.pin || '', 'inputmode="numeric" maxlength="4"') + '</div>' +
+      feld('treffpunkt', 'Übergabe am (freiwillig)', f.treffpunkt || '', 'maxlength="120" placeholder="z. B. Haupttor, Parkplatz"') +
+      '<div class="f">An diesen Tagen keine Lieferung</div><div class="chips" data-ausfall>' + (f.ausfall || []).map(a => '<span data-tag="' + a + '">' + datumDe(a) + '<button type="button" data-aus-weg aria-label="' + datumDe(a) + ' entfernen">✕</button></span>').join('') + '</div>' +
+      '<div class="plzneu"><input type="date" data-aus-neu style="color-scheme:dark" aria-label="Tag ohne Lieferung"><button type="button" data-aus-dazu>Hinzufügen</button></div>' +
+      feld('firma', 'Firma', f.firma || '', 'maxlength="80"') + feld('strasse', 'Straße und Hausnummer', f.strasse || '', 'maxlength="100"') +
+      '<div class="zwei">' + feld('plz', 'PLZ', f.plz || '', 'inputmode="numeric" maxlength="5"') + feld('ort', 'Ort', f.ort || '', 'maxlength="60"') + '</div>' +
+      '<button class="btn btn-rot" type="button" data-speichern style="margin-top:16px">Speichern</button><div data-m></div>' +
+      (f.id ? '<div class="qr">' + qr(link(f)) + '</div><p class="lnk">' + link(f) + '</p>' : '') + '</div></details></div>';
+  }
+  function qr(t) { const q = qrcode(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+  function fabZeichnen(offen) {
+    $('fabListe').innerHTML = fab.fabriken.map(fabKarte).join('');
+    if (offen) { const d = document.querySelector('.fab[data-id="' + offen + '"] details'); if (d) d.open = true; }
+    // Ein Fahrer: zwei Fabriken am selben Tag fast zur selben Zeit?
+    const min = z => +z.slice(0, 2) * 60 + +z.slice(3), an = fab.fabriken.filter(f => f.aktiv), w = [];
+    an.forEach((a, i) => an.slice(i + 1).forEach(b => {
+      const t = REIHE.filter(x => a.tage.includes(x) && b.tage.includes(x));
+      if (t.length && Math.abs(min(a.uhrzeit) - min(b.uhrzeit)) < 30) w.push(a.firma + ' und ' + b.firma + ' (' + t.map(x => TK[x]).join(', ') + ')');
+    }));
+    meldung($('fabWarnung'), w.length ? 'Achtung, weniger als 30 Minuten Abstand am selben Tag: ' + w.join('; ') + '. Schaffst du das mit einem Fahrer?' : '', 'fehler');
+    const fmt = d => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(d));
+    $('fabBestListe').innerHTML = fab.bestellungen.length ? fab.bestellungen.map(b => '<div class="lief"><b>' + esc(b.firma) + ' · ' + fmt(b.liefer_um) + ' Uhr</b><span>' +
+      b.personen + (b.personen === 1 ? ' Person' : ' Personen') + ' · ' + Liefer.euro(b.summe_cent) + ' · ' + (b.status === 'gesendet' ? 'abgeschickt' : 'wird noch gesammelt') +
+      '<br>' + esc(b.organisator) + ', <a href="tel:' + esc(b.organisator_tel.replace(/[^+\d]/g, '')) + '">' + esc(b.organisator_tel) + '</a></span></div>').join('') : '<p class="klein">Noch keine Bestellungen.</p>';
+  }
+  function fabWerte(k) {
+    const w = { id: k.dataset.id ? +k.dataset.id : null };
+    k.querySelectorAll('[data-f]').forEach(i => { w[i.dataset.f] = i.value.trim(); });
+    w.vorlauf_min = parseInt(w.vorlauf_min, 10) || 90;
+    w.tage = [...k.querySelectorAll('.tw input:checked')].map(i => +i.value);
+    w.ausfall = [...k.querySelectorAll('[data-ausfall] span')].map(x => x.dataset.tag);
+    const neu = k.querySelector('[data-aus-neu]').value; if (neu) w.ausfall.push(neu);
+    return w;
+  }
+  $('bFabNeu').onclick = () => {
+    if (document.querySelector('.fab[data-id=""]')) return;
+    $('fabListe').insertAdjacentHTML('beforeend', fabKarte({ tage: [2, 4, 5], vorlauf_min: 90, start_am: new Date().toISOString().slice(0, 10) }));
+    $('fabListe').lastElementChild.scrollIntoView({ behavior: 'smooth' });
+  };
+  $('fabListe').addEventListener('click', async e => {
+    const k = e.target.closest('.fab'); if (!k) return;
+    const alt = fab.fabriken.find(f => f.id === +k.dataset.id);
+    if (e.target.closest('[data-aus-weg]')) return e.target.closest('span').remove();
+    if (e.target.closest('[data-aus-dazu]')) {
+      const i = k.querySelector('[data-aus-neu]'); if (!i.value) return Effekt.wackeln(i);
+      k.querySelector('[data-ausfall]').insertAdjacentHTML('beforeend', '<span data-tag="' + i.value + '">' + datumDe(i.value) + '<button type="button" data-aus-weg aria-label="entfernen">✕</button></span>');
+      i.value = ''; return;
+    }
+    const sp = e.target.closest('[data-speichern]'), sch = e.target.closest('[data-schalter]');
+    if (sp) {
+      const r = await Aras.laedt(sp, () => Aras.rpc('admin_fabrik_setzen', { p_laden: LADEN, p: Object.assign(fabWerte(k), { aktiv: !!(alt && alt.aktiv) }) }));
+      if (r.fehler) return meldung(k.querySelector('[data-m]'), r.fehler, 'fehler');
+      fab = r.daten; fabZeichnen(alt && alt.id); return Aras.toast('Gespeichert');
+    }
+    if (sch) {
+      const an = !alt.aktiv;
+      if (!an && !confirm(alt.firma + ' wirklich ausschalten? Neue Bestellungen gehen dann nicht mehr. Schon gestartete Bestellungen laufen weiter.')) return;
+      if (sch.getAttribute('aria-busy') === 'true') return;
+      sch.setAttribute('aria-busy', 'true'); Effekt.schalter(sch, an);
+      // offene Eingaben mitspeichern, damit eine gerade eingetragene Uhrzeit zählt
+      const r = await Aras.rpc('admin_fabrik_setzen', { p_laden: LADEN, p: Object.assign(fabWerte(k), { aktiv: an }) });
+      sch.removeAttribute('aria-busy');
+      if (r.fehler) { Effekt.schalter(sch, !an); Effekt.wackeln(sch); k.querySelector('details').open = true; return meldung(k.querySelector('[data-m]'), r.fehler, 'fehler'); }
+      fab = r.daten; fabZeichnen(); Aras.toast(alt.firma + (an ? ' ist AN' : ' ist AUS'));
+    }
+  });
+
   /* ---- Anzeigen ---- */
   const komma = n => String(Number(n)).replace('.', ',');
   const zahl = v => Number(String(v).replace(',', '.').trim());
@@ -236,7 +357,7 @@ p.sub,.klein{color:#aaa}
     $('sText').textContent = i.aktiv
       ? (bz.offen ? 'Kunden können jetzt bestellen (bis ' + bz.bis + ' Uhr).' : 'Eingeschaltet. Bestellen geht wieder ' + (bz.wieder || 'zu den Bestellzeiten') + '.')
       : 'Kunden können gerade nicht bestellen.';
-    if (window.ARAS_LIEFERUNG_AUS) meldung($('mAus'), 'Der Lieferdienst ist auf der ganzen Website abgeschaltet. Dieser Schalter hat im Moment keine Wirkung.', 'fehler');
+    if (window.ARAS_LIEFERUNG_AUS) meldung($('mAus'), 'Die Lieferung an Privatkunden ist auf der Website abgeschaltet. Dieser Schalter hat im Moment keine Wirkung. Für die Fabriken gelten die Schalter oben.', 'fehler');
     Effekt.schalter($('bSchalten'), i.aktiv);
     $('zahlen').innerHTML =
       '<div><b>' + daten.klicks_heute + '</b><span>Bestellungen heute</span></div>' +
