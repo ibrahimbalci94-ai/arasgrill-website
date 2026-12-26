@@ -333,6 +333,7 @@ footer a{color:var(--leise)}
   <form method="dialog" id="fBelag">
     <div class="kopfz"><h2 id="bTitel"></h2><button class="zu" type="button" id="bZu" aria-label="Schließen">✕</button></div>
     <div class="inhalt">
+      <div id="bGetrBox"><h3>Getränk</h3><div class="opt" id="bGetraenke"></div></div>
       <h3>Salat <button type="button" id="bAlle">alle / keinen</button></h3><div class="opt" id="bSalate"></div>
       <h3>Soße</h3><div class="opt" id="bSossen"></div>
       <p class="hinw hide" id="bHinw"></p>
@@ -361,13 +362,29 @@ footer a{color:var(--leise)}
   var MINDEST_CENT = 4000;        // falls bei der Fabrik nichts eingetragen ist
   /* Sortiment für Firmen: Kategorie -> Nummern (leer = alle), in dieser Reihenfolge */
   var SORTIMENT = [
-    { kat: 'doener', nr: ['13', '18', '17'] },   // Döner Tasche, Döner Box, Döner Teller
+    { kat: 'doener', nr: ['13', '15', '16', '18', '17'] },   // Döner Tasche, Jumbo, Dürüm, Box, Teller
     { kat: 'pizza', nr: [] },
     { kat: 'pide', nr: [] },
     { kat: 'lahmacun', nr: [] },
     { kat: 'beilagen', nr: ['38'], titel: 'Pommes' },
     { kat: 'getraenke', nr: [] }
   ];
+  /* Menüs nur für Fabriken, stehen ganz oben: Gericht + Getränk, zusammen 1 € günstiger.
+     Der Preis wird aus der Speisekarte gerechnet (bei Pizza: Mittel). Neues Menü = neue Zeile mit der Nummer des Gerichts. */
+  var MENUES = {
+    titel: 'Fabrik-Menüs', sub: 'Extra-Preis nur für euer Werk: Gericht und Getränk zusammen, 1 € gespart. Bei Dosen kommen 0,25 € Pfand dazu.',
+    getraenkCent: 200, rabattCent: 100, ohneGetraenke: ['Capri-Sun'],
+    liste: [
+      { gericht: 'doener-13', name: 'Schicht-Menü Döner', bild: '/img/doener-tasche-klein.webp' },
+      { gericht: 'doener-15', name: 'Schicht-Menü Jumbo Döner', bild: '/img/doener-tasche-klein.webp' },
+      { gericht: 'doener-16', name: 'Schicht-Menü Dürüm', bild: '/img/duerum-klein.webp' },
+      { gericht: 'lahmacun-24', name: 'Schicht-Menü Lahmacun mit Dönerfleisch', bild: '/img/lahmacun-klein.webp' },
+      { gericht: 'pizza-10', name: 'Schicht-Menü Dönerpizza Mittel', bild: '/img/pizza-doener-karte-klein.webp' },
+      { gericht: 'pizza-8', name: 'Schicht-Menü Pizza Thunfisch Mittel' },
+      { gericht: 'doener-17', name: 'Schicht-Menü Döner Teller', bild: '/img/doener-teller-klein.webp' }
+    ]
+  };
+  function artName(a) { return a.menue ? a.name : (NAMEN_PRAEFIX[a.kat] || '') + a.name; }
   var NAMEN_PRAEFIX = { pizza: 'Pizza ' };
   var BELAG = {
     kategorien: ['pizza', 'doener', 'lahmacun'],
@@ -400,7 +417,7 @@ footer a{color:var(--leise)}
   }
   function orgaToken() { return GID ? lokal.orga[GID] || null : null; }
 
-  var info = null, gruppe = null, karte = [], artikelNachId = {};
+  var info = null, gruppe = null, karte = [], artikelNachId = {}, getraenke = [];
 
   var ansichten = ['vLaden', 'vZu', 'vFabriken', 'vStart', 'vGruppe', 'vWahl', 'vMein'];
   function zeige(v) {
@@ -498,6 +515,13 @@ footer a{color:var(--leise)}
         if (kat.artikel.length) karte.push(kat);
       });
       if (!karte.length) throw 0;
+      var gk = karte.find(function (k) { return k.id === 'getraenke'; });
+      getraenke = gk ? gk.artikel.map(function (a) { return a.name; }).filter(function (n) { return MENUES.ohneGetraenke.indexOf(n) < 0; }) : [];
+      var ms = MENUES.liste.filter(function (m) { return getraenke.length && artikelNachId[m.gericht]; }).map(function (m) {
+        var a = artikelNachId[m.gericht], einzeln = a.varianten[0].cent + MENUES.getraenkCent;
+        return artikelNachId['menue-' + a.id] = { id: 'menue-' + a.id, nr: '', name: m.name, desc: 'mit Getränk nach Wahl', einzeln: einzeln, bild: m.bild || a.bild, kat: a.kat, menue: true, varianten: [{ label: '', cent: einzeln - MENUES.rabattCent }] };
+      });
+      if (ms.length) karte.unshift({ id: 'menues', titel: MENUES.titel, sub: MENUES.sub, artikel: ms });
     });
   }
   function karteZeichnen() {
@@ -506,7 +530,7 @@ footer a{color:var(--leise)}
       return '<section class="kat" id="k-' + k.id + '"><h2>' + esc(k.titel) + '</h2>' + (k.sub ? '<p class="sub">' + esc(k.sub) + '</p>' : '') +
         k.artikel.map(function (a) {
           return '<div class="art">' + (a.bild ? '<span class="bild"><img src="' + esc(a.bild) + '" alt="" loading="lazy"></span>' : '') +
-            '<div class="txt"><h3>' + (a.nr ? '<span class="nr">' + esc(a.nr) + '</span>' : '') + esc(a.name) + '</h3>' + (a.desc ? '<p>' + esc(a.desc) + '</p>' : '') + '</div>' +
+            '<div class="txt"><h3>' + (a.nr ? '<span class="nr">' + esc(a.nr) + '</span>' : '') + esc(a.name) + '</h3>' + (a.desc ? '<p>' + esc(a.desc) + '</p>' : '') + (a.einzeln ? '<p>mit Cola einzeln <s>' + euro(a.einzeln) + '</s></p>' : '') + '</div>' +
             '<div class="knoepfe">' + a.varianten.map(function (v, j) {
               return '<button type="button" class="plus" data-add="' + esc(a.id) + '" data-v="' + j + '" aria-label="' + esc(a.name + (v.label ? ' ' + v.label : '') + ' hinzufügen') + '">' +
                 (v.label ? '<span class="g">' + esc(v.label) + '</span>' : '') + '<span class="p">+ ' + euro(v.cent) + '</span><span class="zahl hide"></span></button>';
@@ -560,14 +584,15 @@ footer a{color:var(--leise)}
     var aufpreis = belag ? belagAufpreis(a.kat, v, belag.salate, belag.sossen) : 0;
     // Pizza ohne Salat und Soße ist normal, dann nichts dazuschreiben
     var bt = belag && !(a.kat === 'pizza' && !belag.salate.length && !belag.sossen.length) ? belagText(belag) : '';
+    if (a.menue) bt = ['Getränk: ' + (belag && belag.getraenk || 'noch offen'), bt].filter(Boolean).join(' · ');
     var p = korb().find(function (x) { return x.id === id && x.v === v && !x.wunsch && (x.belag || '') === bt; });
     if (p) p.menge++;
-    else korb().push({ id: id, v: +v, nr: a.nr, name: (NAMEN_PRAEFIX[a.kat] || '') + a.name, label: vari.label, cent: vari.cent + aufpreis, belag: bt, wunsch: '', menge: 1 });
+    else korb().push({ id: id, v: +v, nr: a.nr, name: artName(a), label: vari.label, cent: vari.cent + aufpreis, belag: bt, wunsch: '', menge: 1 });
     merken(); leisteAktualisieren();
     document.querySelectorAll('[data-add="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"][data-v="' + v + '"] .zahl').forEach(Effekt.huepf);
     Effekt.huepf($('lAnz'));
     Effekt.vibrieren(20);
-    toast((NAMEN_PRAEFIX[a.kat] || '') + a.name + ' dazu');
+    toast(artName(a) + ' dazu');
   }
   var belagZiel = null;
   function belagOeffnen(id, v) {
@@ -575,17 +600,21 @@ footer a{color:var(--leise)}
     if (!d.showModal) return hinzufuegen(id, v, { salate: [], sossen: [] });
     belagZiel = { id: id, v: v };
     var vari = a.varianten[v];
-    $('bTitel').textContent = (NAMEN_PRAEFIX[a.kat] || '') + a.name + (vari.label ? ' (' + vari.label + ')' : '');
+    $('bTitel').textContent = artName(a) + (vari.label ? ' (' + vari.label + ')' : '');
     var vor = !!BELAG.salateVorausgewaehlt[a.kat];
     $('bSalate').innerHTML = BELAG.salate.map(function (n) { return '<label><input type="checkbox" name="salat" value="' + esc(n) + '"' + (vor ? ' checked' : '') + '>' + esc(n) + '</label>'; }).join('') +
       BELAG.extras.map(function (e) { return '<label><input type="checkbox" name="salat" value="' + esc(e.name) + '">' + esc(e.name) + ' <small>+' + euro(e.cent) + '</small></label>'; }).join('');
     $('bSossen').innerHTML = BELAG.sossen.map(function (n) { return '<label><input type="checkbox" name="sosse" value="' + esc(n) + '">' + esc(n) + '</label>'; }).join('');
+    var wahl = !!a.menue;
+    $('bGetrBox').classList.toggle('hide', !wahl);
+    $('bGetraenke').innerHTML = wahl ? getraenke.map(function (n) { return '<label><input type="radio" name="getraenk" value="' + esc(n) + '" required>' + esc(n) + '</label>'; }).join('') : '';
     belagPreis();
     d.showModal();
+    d.querySelector('.inhalt').scrollTop = 0;
   }
   function belagWahl() {
     var w = function (n) { return [].slice.call(document.querySelectorAll('#belag input[name=' + n + ']:checked')).map(function (x) { return x.value; }); };
-    return { salate: w('salat'), sossen: w('sosse') };
+    return { salate: w('salat'), sossen: w('sosse'), getraenk: w('getraenk')[0] || '' };
   }
   function belagPreis() {
     var a = artikelNachId[belagZiel.id], b = belagWahl(), ap = BELAG.aufpreisBeiSalatOderSosse[a.kat];
