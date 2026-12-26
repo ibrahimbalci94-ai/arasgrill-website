@@ -132,7 +132,7 @@ p.sub,.klein{color:#aaa}
     <div class="block" id="fabBest"><h2>Kommende Lieferungen</h2><div id="fabBestListe"></div></div>
 
     <h1 style="margin-top:44px">Privatkunden &amp; Einstellungen</h1>
-    <p class="sub" style="margin-bottom:14px">WhatsApp-Nummer, Mindestbestellwert, Liefergebühr und Bezahlung gelten auch für die Fabriken.</p>
+    <p class="sub" style="margin-bottom:14px">WhatsApp-Nummer, Liefergebühr und Bezahlung gelten auch für die Fabriken.</p>
     <div id="mAus"></div>
     <div class="schalter" id="schalter">
       <div><b id="sTitel">Lieferservice ist AUS</b><span id="sText">Kunden können gerade nicht bestellen.</span></div>
@@ -280,6 +280,7 @@ p.sub,.klein{color:#aaa}
       '<div class="f" style="margin-top:0">Liefertage<div class="tw">' + REIHE.map(t => '<label><input type="checkbox" value="' + t + '"' + (f.tage.includes(t) ? ' checked' : '') + '><span>' + TK[t] + '</span></label>').join('') + '</div></div>' +
       '<div class="zwei">' + feld('uhrzeit', 'Lieferung um', f.uhrzeit || '', 'type="time" step="300"') + feld('vorlauf_min', 'Bestellschluss (Min. vorher)', f.vorlauf_min, 'inputmode="numeric" maxlength="4"') + '</div>' +
       '<div class="zwei">' + feld('start_am', 'Erster Liefertag ab', f.start_am, 'type="date"') + feld('pin', 'PIN (steht auf dem Flyer)', f.pin || '', 'inputmode="numeric" maxlength="4"') + '</div>' +
+      feld('mindestwert', 'Mindestbestellwert (€)', komma(f.mindestwert), 'inputmode="decimal" maxlength="6"') +
       feld('treffpunkt', 'Übergabe am (freiwillig)', f.treffpunkt || '', 'maxlength="120" placeholder="z. B. Haupttor, Parkplatz"') +
       '<div class="f">An diesen Tagen keine Lieferung</div><div class="chips" data-ausfall>' + (f.ausfall || []).map(a => '<span data-tag="' + a + '">' + datumDe(a) + '<button type="button" data-aus-weg aria-label="' + datumDe(a) + ' entfernen">✕</button></span>').join('') + '</div>' +
       '<div class="plzneu"><input type="date" data-aus-neu style="color-scheme:dark" aria-label="Tag ohne Lieferung"><button type="button" data-aus-dazu>Hinzufügen</button></div>' +
@@ -307,6 +308,7 @@ p.sub,.klein{color:#aaa}
   function fabWerte(k) {
     const w = { id: k.dataset.id ? +k.dataset.id : null };
     k.querySelectorAll('[data-f]').forEach(i => { w[i.dataset.f] = i.value.trim(); });
+    w.mindestwert = zahl(w.mindestwert) || 0;
     w.vorlauf_min = parseInt(w.vorlauf_min, 10) || 90;
     w.tage = [...k.querySelectorAll('.tw input:checked')].map(i => +i.value);
     w.ausfall = [...k.querySelectorAll('[data-ausfall] span')].map(x => x.dataset.tag);
@@ -315,7 +317,7 @@ p.sub,.klein{color:#aaa}
   }
   $('bFabNeu').onclick = () => {
     if (document.querySelector('.fab[data-id=""]')) return;
-    $('fabListe').insertAdjacentHTML('beforeend', fabKarte({ tage: [2, 4, 5], vorlauf_min: 90, start_am: new Date().toISOString().slice(0, 10) }));
+    $('fabListe').insertAdjacentHTML('beforeend', fabKarte({ tage: [2, 4, 5], vorlauf_min: 90, mindestwert: 40, start_am: new Date().toISOString().slice(0, 10) }));
     $('fabListe').lastElementChild.scrollIntoView({ behavior: 'smooth' });
   };
   $('fabListe').addEventListener('click', async e => {

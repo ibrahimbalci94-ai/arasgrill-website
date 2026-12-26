@@ -6,7 +6,7 @@
 <title>Lieferung für Fabriken – Aras Grill Lünen</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://arasgrill.de/sammel/">
-<meta name="description" content="Aras Grill liefert an ausgewählte Fabriken in Lünen und Umgebung: gemeinsam bestellen, zusammen zur Pause geliefert. Ab 40 €.">
+<meta name="description" content="Aras Grill liefert an ausgewählte Fabriken in Lünen und Umgebung: gemeinsam bestellen, zusammen zur Pause geliefert.">
 <meta property="og:title" content="Sammelbestellung bei Aras Grill">
 <meta property="og:description" content="Trag dein Essen ein. Wir liefern alles zusammen in die Firma.">
 <meta property="og:image" content="https://arasgrill.de/favicon-192.png">
@@ -358,7 +358,7 @@ footer a{color:var(--leise)}
   /* ====== Einstellungen dieser Seite (pro Laden) ====== */
   var LADEN = 'aras-grill';
   var KARTE_URL = '/speisekarte/';
-  var MINDEST_CENT = 4000;        // Firmen-Lieferung ab 40 €
+  var MINDEST_CENT = 4000;        // falls bei der Fabrik nichts eingetragen ist
   /* Sortiment für Firmen: Kategorie -> Nummern (leer = alle), in dieser Reihenfolge */
   var SORTIMENT = [
     { kat: 'doener', nr: ['13', '18', '17'] },   // Döner Tasche, Döner Box, Döner Teller
@@ -677,7 +677,7 @@ footer a{color:var(--leise)}
   function alleEintraege() { return gruppe ? gruppe.eintraege : []; }
   function gesamtCent() { return alleEintraege().reduce(function (s, e) { return s + e.summe_cent; }, 0); }
   function gesamtGerichte() { return alleEintraege().reduce(function (s, e) { return s + e.posten.reduce(function (t, p) { return t + p.menge; }, 0); }, 0); }
-  function mindest() { return Math.max(MINDEST_CENT, Math.round(Number(info.mindestwert || 0) * 100)); }
+  function mindest() { var m = (gruppe || fabrik || {}).mindestwert; return m == null ? MINDEST_CENT : Math.round(Number(m) * 100); }
   function gebuehr() { return Math.round(Number(info.liefergebuehr || 0) * 100); }
 
   function gruppeZeigen() {
