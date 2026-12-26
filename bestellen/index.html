@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lieferservice – Aras Grill Lünen</title>
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://arasgrill.de/bestellen/">
 <meta name="description" content="Aras Grill liefert: Döner, Steinofen-Pizza, Lahmacun und mehr. Adresse eingeben, Warenkorb füllen, per WhatsApp bestellen.">
 <meta name="theme-color" content="#141414">
@@ -626,6 +627,11 @@ footer a{color:var(--leise)}
   }
   function geschlossen(titel, text) {
     $('zuTitel').textContent = titel; $('zuText').textContent = text; zeige('vZu');
+  }
+
+  if (window.ARAS_LIEFERUNG_AUS && !VORSCHAU) {
+    geschlossen('Zurzeit nur Abholung', 'Wir liefern im Moment nicht. Ruf uns gerne an, bestell vor und hol dein Essen frisch bei uns ab.');
+    return;
   }
 
   Liefer.rpc('lieferservice_info', { p_laden: LADEN }).then(function (i) {
