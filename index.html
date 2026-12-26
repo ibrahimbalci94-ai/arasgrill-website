@@ -544,7 +544,7 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
 <script>
 /* Lieferservice-Knopf nur zeigen, wenn der Lieferservice eingeschaltet ist */
 (function () {
-  if (!window.ARAS_SUPABASE_URL || !window.fetch) return;
+  if (window.ARAS_LIEFERUNG_AUS || !window.ARAS_SUPABASE_URL || !window.fetch) return;
   fetch(window.ARAS_SUPABASE_URL + '/rest/v1/rpc/lieferservice_info', { method: 'POST', headers: { apikey: window.ARAS_SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{"p_laden":"aras-grill"}' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (i) { if (i && i.aktiv) document.querySelectorAll('[data-liefer]').forEach(function (a) { a.hidden = false; }); })

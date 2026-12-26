@@ -99,6 +99,7 @@ p.sub,.klein{color:#aaa}
   </section>
 
   <section id="vChef" class="hide">
+    <div id="mAus"></div>
     <div class="schalter" id="schalter">
       <div><b id="sTitel">Lieferservice ist AUS</b><span id="sText">Kunden können gerade nicht bestellen.</span></div>
       <button class="eff-schalter" id="bSchalten" type="button" role="switch" aria-checked="false" aria-label="Lieferservice an oder aus"></button>
@@ -235,6 +236,7 @@ p.sub,.klein{color:#aaa}
     $('sText').textContent = i.aktiv
       ? (bz.offen ? 'Kunden können jetzt bestellen (bis ' + bz.bis + ' Uhr).' : 'Eingeschaltet. Bestellen geht wieder ' + (bz.wieder || 'zu den Bestellzeiten') + '.')
       : 'Kunden können gerade nicht bestellen.';
+    if (window.ARAS_LIEFERUNG_AUS) meldung($('mAus'), 'Der Lieferdienst ist auf der ganzen Website abgeschaltet. Dieser Schalter hat im Moment keine Wirkung.', 'fehler');
     Effekt.schalter($('bSchalten'), i.aktiv);
     $('zahlen').innerHTML =
       '<div><b>' + daten.klicks_heute + '</b><span>Bestellungen heute</span></div>' +

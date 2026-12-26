@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sammelbestellung für Firmen – Aras Grill Lünen</title>
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://arasgrill.de/sammel/">
 <meta name="description" content="Gemeinsam fürs ganze Team bestellen: Link in die Kollegen-Gruppe schicken, jeder trägt sein Essen ein, Aras Grill liefert alles zusammen. Lieferung ab 40 €.">
 <meta property="og:title" content="Sammelbestellung bei Aras Grill">
@@ -963,6 +964,11 @@ footer a{color:var(--leise)}
     });
   }
   window.addEventListener('popstate', function () { location.reload(); });
+
+  if (window.ARAS_LIEFERUNG_AUS && !VORSCHAU) {
+    geschlossen('Zurzeit keine Sammelbestellung', 'Wir liefern im Moment nicht. Ruf uns gerne an, bestellt gemeinsam vor und holt euer Essen frisch bei uns ab.');
+    return;
+  }
 
   Liefer.rpc('lieferservice_info', { p_laden: LADEN }).then(function (i) {
     if (!i) throw 0;

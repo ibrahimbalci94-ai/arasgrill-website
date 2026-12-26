@@ -54,7 +54,7 @@
     return pfad(s.href) === hier;
   }
   function eintrag(s, klein) {
-    return '<li><a href="' + s.href + '"' + (aktuell(s) ? ' aria-current="page"' : '') + (s.liefer ? ' data-am-liefer' : '') + '>' +
+    return '<li' + (s.liefer ? ' data-am-liefer style="display:none"' : '') + '><a href="' + s.href + '"' + (aktuell(s) ? ' aria-current="page"' : '') + '>' +
       '<span class="am-ic">' + svg(s.icon) + '</span>' +
       '<span class="am-txt"><b>' + s.titel + '</b>' + (!klein && s.text ? '<small>' + s.text + '</small>' : '') + '</span></a></li>';
   }
@@ -129,16 +129,16 @@
     });
   }
 
-  /* Lieferservice noch nicht gestartet? Dann "bald" an Lieferservice und Sammelbestellung. */
+  /* Lieferservice und Sammelbestellung nur zeigen, wenn der Lieferservice läuft. */
   function lieferPruefen() {
     function frag() {
-      if (!window.ARAS_SUPABASE_URL || !window.ARAS_SUPABASE_KEY || !window.fetch) return;
+      if (window.ARAS_LIEFERUNG_AUS || !window.ARAS_SUPABASE_URL || !window.ARAS_SUPABASE_KEY || !window.fetch) return;
       fetch(window.ARAS_SUPABASE_URL + '/rest/v1/rpc/lieferservice_info', {
         method: 'POST', headers: { apikey: window.ARAS_SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{"p_laden":"aras-grill"}'
       }).then(function (r) { return r.ok ? r.json() : null; }).then(function (i) {
-        if (!i || i.aktiv) return;
+        if (!i || !i.aktiv) return;
         var as = document.querySelectorAll('[data-am-liefer]');
-        for (var k = 0; k < as.length; k++) if (!as[k].querySelector('.am-bald')) as[k].insertAdjacentHTML('beforeend', '<span class="am-bald">bald</span>');
+        for (var k = 0; k < as.length; k++) as[k].style.display = '';
       }).catch(function () {});
     }
     if (window.ARAS_SUPABASE_URL) { frag(); return; }
