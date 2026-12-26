@@ -87,6 +87,11 @@ h2.t{font-size:21px;font-weight:800;line-height:1.2}
 .termine b{display:block;font-size:18px}
 .termine small{color:var(--leise);font-size:14px}
 #pPin{font-size:28px;font-weight:800;letter-spacing:.3em}
+.wabox{display:flex;align-items:center;gap:14px;margin-top:16px;background:#12351f;border:1px solid #1f6b3a;border-radius:18px;padding:14px 16px;text-decoration:none}
+.wabox svg{width:30px;height:30px;flex:none;color:var(--gruen)}
+.wabox b{display:block}
+.wabox small{color:#9fe3b6;font-size:14px}
+[data-wa][hidden],.am-anruf{display:none!important}
 /* Gruppen-Kopf */
 .gkopf{background:linear-gradient(160deg,#2a1514,#1d1d1d 60%);border:1px solid #3a2220;border-radius:24px;padding:20px 18px;margin-top:14px}
 .gkopf .firma{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
@@ -192,7 +197,7 @@ footer a{color:var(--leise)}
 <body>
 <header class="kopf">
   <a class="marke" href="/"><img src="/app/zeichen.svg" alt="">Aras Grill <small>Fabriken</small></a>
-  <div data-menue style="display:flex;align-items:center;gap:4px"><a class="tel" id="telKopf" href="tel:+492306965404">Anrufen</a></div>
+  <div data-menue style="display:flex;align-items:center;gap:4px"><a class="tel" data-wa hidden target="_blank" rel="noopener">WhatsApp</a></div>
 </header>
 
 <!-- Laden -->
@@ -203,7 +208,7 @@ footer a{color:var(--leise)}
   <h1 id="zuTitel">Gerade nicht möglich</h1>
   <p class="sub" id="zuText"></p>
   <a class="btn btn-hell" href="/speisekarte/">Speisekarte ansehen</a>
-  <a class="btn btn-rot" id="zuTel" href="tel:+492306965404">Anrufen</a>
+  <a class="btn btn-wa" data-wa hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Auf WhatsApp schreiben</a>
 </div>
 
 <!-- Fabrik auswählen -->
@@ -217,7 +222,7 @@ footer a{color:var(--leise)}
 <dialog class="belag" id="pin">
   <form method="dialog" id="fPin" novalidate>
     <div class="kopfz"><h2 id="pTitel"></h2><button class="zu" type="button" id="pZu" aria-label="Schließen">✕</button></div>
-    <label class="feld">PIN von eurem Flyer<input id="pPin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 Ziffern"><small>Kein Flyer da? Frag deine Kollegen oder ruf uns an.</small></label>
+    <label class="feld">PIN von eurem Flyer<input id="pPin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 Ziffern"><small>Kein Flyer da? Frag deine Kollegen oder schreib uns auf WhatsApp.</small></label>
     <button class="btn btn-rot" type="submit" id="bPin">Weiter</button>
     <div id="mPin"></div>
   </form>
@@ -240,13 +245,14 @@ footer a{color:var(--leise)}
 
     <h2 class="t" style="margin-top:26px">Du als Organisator</h2>
     <label class="feld">Dein Name<input id="sName" maxlength="60" autocomplete="name" required></label>
-    <label class="feld">Deine Telefonnummer (für Rückfragen)<input id="sTel" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" required><small>Sieht nur Aras Grill, nicht deine Kollegen.</small></label>
+    <label class="feld">Deine Handynummer (für WhatsApp)<input id="sTel" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" required><small>Hier schreiben wir dir direkt. Deine Kollegen sehen die Nummer nicht.</small></label>
     <div class="feld">Bezahlung bei Lieferung<div class="wahl" id="sZahl"></div></div>
 
     <button class="btn btn-rot" id="bStarten" type="submit">Sammelbestellung starten</button>
     <div id="mStart"></div>
     <p class="klein">Namen und Essen der Sammelbestellung speichern wir nur, damit alle gemeinsam bestellen können, und löschen sie nach 14 Tagen automatisch. <a href="/datenschutz/#sammelbestellung">Datenschutz</a></p>
   </form>
+  <a class="wabox" data-wa hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg><span><b>Frage oder Änderung?</b><small>Schreib uns jederzeit auf WhatsApp. Wir antworten dir direkt dort.</small></span></a>
 </div>
 
 <!-- Sammelbestellung ansehen -->
@@ -269,7 +275,8 @@ footer a{color:var(--leise)}
     <div class="zahlen"><div><b id="zPers">0</b><span>Personen</span></div><div><b id="zGer">0</b><span>Gerichte</span></div><div><b id="zSum">0 €</b><span>Summe</span></div></div>
     <button class="btn btn-wa" id="bAbschicken" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Alles an Aras Grill schicken</button>
     <div id="mOrga"></div>
-    <p class="klein">Es öffnet sich WhatsApp mit der fertigen Liste: erst alles zusammen für die Küche, dann jede Person einzeln. Danach ist die Liste geschlossen.</p>
+    <p class="klein">Es öffnet sich WhatsApp mit der fertigen Liste: erst alles zusammen für die Küche, dann jede Person einzeln. Danach ist die Liste geschlossen, und wir bestätigen dir die Bestellung direkt in WhatsApp.</p>
+    <a class="wabox" data-wa hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg><span><b>Frage oder Änderung?</b><small>Schreib uns jederzeit auf WhatsApp. Wir antworten dir direkt dort.</small></span></a>
     <details class="mehr">
       <summary>Mehr: Frist ändern, Liste schließen, auf anderem Handy öffnen</summary>
       <label class="feld">Neue Frist (Uhrzeit)<input id="gNeueFrist" type="time" step="300"></label>
@@ -339,7 +346,7 @@ footer a{color:var(--leise)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1A11.7 11.7 0 0 0 12 .3C5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></symbol></svg>
 
 <footer>
-  <p>Aras Grill · Münsterstraße 60 · 44534 Lünen · <a href="tel:+492306965404">02306 96 54 04</a></p>
+  <p>Aras Grill · Münsterstraße 60 · 44534 Lünen</p>
   <p style="margin-top:6px">Alle Preise in Euro inkl. MwSt. · <a href="/speisekarte/">Speisekarte</a> · <a href="/datenschutz/">Datenschutz &amp; Impressum</a></p>
 </footer>
 
@@ -718,6 +725,7 @@ footer a{color:var(--leise)}
 
     // Organisator
     $('gOrga').classList.toggle('hide', !istOrga);
+    waLinks();
     if (istOrga) orgaZeichnen(offen);
     zeige('vGruppe');
   }
@@ -742,7 +750,7 @@ footer a{color:var(--leise)}
     if (!gruppe || !info) return '';
     if (!alleEintraege().length) return 'Es hat sich noch niemand eingetragen.';
     if (gesamtCent() < mindest()) return 'Es fehlen noch ' + euro(mindest() - gesamtCent()) + ' bis zum Mindestbestellwert von ' + euro(mindest()) + '.';
-    if (zuSpaet()) return 'Der Bestellschluss ist vorbei. Bitte ruf uns an: ' + (info.laden.telefon || '');
+    if (zuSpaet()) return 'Der Bestellschluss ist vorbei. Schreib uns bitte auf WhatsApp, vielleicht schaffen wir es noch.';
     return '';
   }
   /* Nach dem Bestellschluss bleiben 15 Minuten zum Abschicken */
@@ -844,7 +852,7 @@ footer a{color:var(--leise)}
   }
   $('bAbschicken').onclick = function () {
     if (abschickenGrund()) return;
-    if (!info.whatsapp) { meldung($('mOrga'), 'Die WhatsApp-Nummer von Aras Grill fehlt noch. Bitte anrufen: ' + (info.laden.telefon || ''), 'fehler'); return; }
+    if (!info.whatsapp) { meldung($('mOrga'), 'Die WhatsApp-Nummer von Aras Grill fehlt noch. Bitte versuch es später nochmal.', 'fehler'); return; }
     var link = 'https://wa.me/' + info.whatsapp + '?text=' + encodeURIComponent(nachricht());
     if (gruppe.status !== 'gesendet') {
       rpc('sammel_verwalten', { p_id: GID, p_token: orgaToken(), p_aktion: 'gesendet' }).then(function (r) { gruppe = r; gruppeZeigen(); }).catch(function () {});
@@ -893,7 +901,7 @@ footer a{color:var(--leise)}
   var liste = [], gewaehlt = null;
   function fabrikenZeigen(l) {
     liste = l || [];
-    if (!liste.length) return geschlossen('Zurzeit keine Lieferung', 'Wir liefern im Moment nicht. Ruf uns gerne an, bestellt gemeinsam vor und holt euer Essen frisch bei uns ab.');
+    if (!liste.length) return geschlossen('Zurzeit keine Lieferung', 'Wir liefern im Moment nicht. Schau bald wieder vorbei.');
     $('fListe').innerHTML = liste.map(function (x) {
       var tage = x.tage.slice().sort(function (a, b) { return (a || 7) - (b || 7); }).map(function (t) { return TAGE[t]; }).join(', ');
       return '<button type="button" data-fabrik="' + x.id + '"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (SYMBOL[x.symbol] || SYMBOL.fabrik) + '</svg></span>' +
@@ -962,6 +970,13 @@ footer a{color:var(--leise)}
   });
 
   /* ====== Start ====== */
+  /* Kontakt zu Aras Grill nur über WhatsApp (nicht anrufen): alle Links mit data-wa */
+  function waLinks() {
+    if (!info || !info.whatsapp) return;
+    var wer = gruppe ? gruppe.firma : fabrik ? fabrik.firma : '';
+    var text = 'Hallo Aras Grill, ich habe eine Frage zur Lieferung' + (wer ? ' für ' + wer : '') + (gruppe ? ' am ' + datumKurz(new Date(gruppe.liefer_um)) : '') + ': ';
+    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + info.whatsapp + '?text=' + encodeURIComponent(text); a.hidden = false; });
+  }
   function geschlossen(titel, text) { $('zuTitel').textContent = titel; $('zuText').textContent = text; zeige('vZu'); }
   function gruppeStarten() {
     return gruppeLaden().then(function (r) {
@@ -980,23 +995,20 @@ footer a{color:var(--leise)}
   Liefer.rpc('lieferservice_info', { p_laden: LADEN }).then(function (i) {
     if (!i) throw 0;
     info = i;
-    if (info.laden.telefon) {
-      var t = 'tel:+49' + info.laden.telefon.replace(/\D/g, '').replace(/^0/, '');
-      $('telKopf').href = t; $('zuTel').href = t;
-    }
+    waLinks();
     return karteLaden().then(function () {
       karteZeichnen();
       if (GID) return gruppeStarten();
       if (!CODE) return rpc('fabriken_liste', { p_laden: LADEN }).then(fabrikenZeigen);
       return rpc('fabrik_info', { p_laden: LADEN, p_code: CODE }).then(function (f) {
-        if (!f) return geschlossen('Dieser Code gilt nicht mehr', 'Bitte nimm den QR-Code von eurem neuesten Flyer oder ruf uns an.');
-        if (!f.aktiv) return geschlossen('Zurzeit keine Lieferung zu ' + f.firma, 'Im Moment liefern wir nicht zu euch. Ruf uns gerne an, bestellt gemeinsam vor und holt euer Essen frisch bei uns ab.');
-        if (!f.termine.length) return geschlossen('Gerade kein Liefertermin frei', 'In den nächsten Tagen liefern wir leider nicht zu ' + f.firma + '. Schau bald wieder vorbei oder ruf uns an.');
-        fabrik = f; startVorbereiten(); zeige('vStart');
+        if (!f) return geschlossen('Dieser Code gilt nicht mehr', 'Bitte nimm den QR-Code von eurem neuesten Flyer oder schreib uns auf WhatsApp.');
+        if (!f.aktiv) return geschlossen('Zurzeit keine Lieferung zu ' + f.firma, 'Im Moment liefern wir nicht zu euch. Schau bald wieder vorbei.');
+        if (!f.termine.length) return geschlossen('Gerade kein Liefertermin frei', 'In den nächsten Tagen liefern wir leider nicht zu ' + f.firma + '. Schau bald wieder vorbei oder schreib uns auf WhatsApp.');
+        fabrik = f; waLinks(); startVorbereiten(); zeige('vStart');
       });
     });
   }).catch(function () {
-    geschlossen('Gerade nicht erreichbar', 'Die Sammelbestellung konnte nicht geladen werden. Bitte versuch es gleich nochmal oder ruf uns an.');
+    geschlossen('Gerade nicht erreichbar', 'Die Sammelbestellung konnte nicht geladen werden. Bitte versuch es gleich nochmal oder schreib uns auf WhatsApp.');
   });
 })();
 </script>
