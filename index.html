@@ -146,6 +146,8 @@ header.kopf { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19;
 .knopf.voll:hover { background: var(--rot-tief); }
 .knopf.hell { background: #fff; color: var(--dunkel); }
 .knopf.hell:hover { background: #ECE6E0; }
+.knopf.fabrik { background: #F9C623; color: #2A1510; }
+.knopf.fabrik:hover { background: #E8B50F; }
 .knopf:active { transform: scale(.98); }
 .held-foto { margin: 0; position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3.4; box-shadow: 0 40px 80px #00000099; }
 .held-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -366,6 +368,7 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
         <div class="knoepfe">
           <a class="knopf voll" href="/bestellen/" data-liefer hidden>Jetzt liefern lassen</a>
           <a class="knopf voll" href="#speisekarte">Speisekarte ansehen</a>
+          <a class="knopf fabrik" href="/sammel/" data-fabriken hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V4h6v17z"/></svg>Lieferung für Fabriken</a>
           <a class="knopf hell" href="tel:+492306965404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>02306 96 54 04</a>
         </div>
       </div>
@@ -542,6 +545,14 @@ footer.fuss .klein { grid-column: 1 / -1; border-top: 1px solid #ffffff14; paddi
 <script>Effekt.fotoGross(document.getElementById("foto-gross")); Effekt.kopierKnoepfe(); Effekt.plusMenue(document.getElementById("plus"));</script>
 <script src="/kunden/js/config.js"></script>
 <script>
+/* Fabriken-Knopf nur zeigen, wenn mindestens eine Fabrik eingeschaltet ist */
+(function () {
+  if (!window.ARAS_SUPABASE_URL || !window.fetch) return;
+  fetch(window.ARAS_SUPABASE_URL + '/rest/v1/rpc/fabriken_liste', { method: 'POST', headers: { apikey: window.ARAS_SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{"p_laden":"aras-grill"}' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (l) { if (l && l.length) document.querySelectorAll('[data-fabriken]').forEach(function (a) { a.hidden = false; }); })
+    .catch(function () {});
+})();
 /* Lieferservice-Knopf nur zeigen, wenn der Lieferservice eingeschaltet ist */
 (function () {
   if (window.ARAS_LIEFERUNG_AUS || !window.ARAS_SUPABASE_URL || !window.fetch) return;

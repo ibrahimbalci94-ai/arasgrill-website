@@ -68,6 +68,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .anrufen b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em}
 .anrufen span{font-size:15px;opacity:.9}
 .hinweis{color:var(--leise);font-size:14px;text-align:center;margin-top:10px}
+.fabrik{display:flex;align-items:center;gap:14px;margin-top:18px;background:#F9C623;color:#2A1510;border-radius:20px;padding:16px 18px;text-decoration:none;transition:transform .12s}
+.fabrik[hidden]{display:none}
+.fabrik:active{transform:scale(.98)}
+.fabrik svg{width:32px;height:32px;flex:none}
+.fabrik b{display:block;font-size:18px;font-weight:800;line-height:1.2}
+.fabrik small{font-size:14px}
 .kacheln{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .kachel{background:var(--karte);border:1px solid var(--linie);border-radius:20px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:112px;transition:transform .12s}
 .kachel:active{transform:scale(.97)}
@@ -162,6 +168,8 @@ h2.titel::before{content:"";width:5px;height:20px;background:var(--rot);border-r
       <span><b>Anrufen &amp; vorbestellen</b><span>02306 96 54 04</span></span>
     </a>
     <p class="hinweis" id="hinweis">Ruf an, bestell vor, hol dein Essen frisch und heiß ab.</p>
+
+    <a class="fabrik" href="/sammel/" data-fabriken hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V4h6v17z"/></svg><span><b>Lieferung für Fabriken</b><small>Gemeinsam bestellen, zur Pause geliefert</small></span></a>
 
     <div class="kacheln">
       <a class="kachel" href="#karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><b>Speisekarte</b><small>Alle Gerichte &amp; Preise</small></a>
@@ -412,6 +420,17 @@ h2.titel::before{content:"";width:5px;height:20px;background:var(--rot);border-r
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
+})();
+</script>
+<script src="/kunden/js/config.js"></script>
+<script>
+/* Fabriken-Knopf nur zeigen, wenn mindestens eine Fabrik eingeschaltet ist */
+(function () {
+  if (!window.ARAS_SUPABASE_URL || !window.fetch) return;
+  fetch(window.ARAS_SUPABASE_URL + '/rest/v1/rpc/fabriken_liste', { method: 'POST', headers: { apikey: window.ARAS_SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{"p_laden":"aras-grill"}' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (l) { if (l && l.length) document.querySelectorAll('[data-fabriken]').forEach(function (a) { a.hidden = false; }); })
+    .catch(function () {});
 })();
 </script>
 </body>

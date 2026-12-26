@@ -34,7 +34,7 @@
     { href: '/', icon: 'start', titel: 'Startseite', text: 'Öffnungszeiten, Beliebtes' },
     { href: '/speisekarte/', icon: 'karte', titel: 'Speisekarte', text: 'Alle Gerichte mit Preisen' },
     { href: '/bestellen/', icon: 'liefern', titel: 'Lieferservice', text: 'Online bestellen, per WhatsApp', liefer: true },
-    { href: '/sammel/', icon: 'firma', titel: 'Sammelbestellung', text: 'Für Firmen und Kollegen', liefer: true },
+    { href: '/sammel/', icon: 'firma', titel: 'Lieferung für Fabriken', text: 'Gemeinsam bestellen, zur Pause geliefert', fabrik: true },
     { href: '/kunden/', icon: 'treue', titel: 'Treuekarte', text: 'Stempel sammeln, Döner gratis' },
     { href: '/kunden/karte/', icon: 'konto', titel: 'Mein Kundenkonto', text: 'Anmelden, Stempel ansehen' },
     { href: '/app/', icon: 'app', titel: 'App fürs Handy', text: 'Aras Grill auf den Startbildschirm' },
@@ -54,7 +54,7 @@
     return pfad(s.href) === hier;
   }
   function eintrag(s, klein) {
-    return '<li' + (s.liefer ? ' data-am-liefer style="display:none"' : '') + '><a href="' + s.href + '"' + (aktuell(s) ? ' aria-current="page"' : '') + '>' +
+    return '<li' + (s.liefer ? ' data-am-liefer style="display:none"' : s.fabrik ? ' data-am-fabrik style="display:none"' : '') + '><a href="' + s.href + '"' + (aktuell(s) ? ' aria-current="page"' : '') + '>' +
       '<span class="am-ic">' + svg(s.icon) + '</span>' +
       '<span class="am-txt"><b>' + s.titel + '</b>' + (!klein && s.text ? '<small>' + s.text + '</small>' : '') + '</span></a></li>';
   }
@@ -129,17 +129,21 @@
     });
   }
 
-  /* Lieferservice und Sammelbestellung nur zeigen, wenn der Lieferservice läuft. */
+  /* Lieferservice nur zeigen, wenn er läuft; Fabriken nur, wenn mindestens eine eingeschaltet ist. */
   function lieferPruefen() {
-    function frag() {
-      if (window.ARAS_LIEFERUNG_AUS || !window.ARAS_SUPABASE_URL || !window.ARAS_SUPABASE_KEY || !window.fetch) return;
-      fetch(window.ARAS_SUPABASE_URL + '/rest/v1/rpc/lieferservice_info', {
+    function rpc(name, dann) {
+      fetch(window.ARAS_SUPABASE_URL + '/rest/v1/rpc/' + name, {
         method: 'POST', headers: { apikey: window.ARAS_SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{"p_laden":"aras-grill"}'
-      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (i) {
-        if (!i || !i.aktiv) return;
-        var as = document.querySelectorAll('[data-am-liefer]');
-        for (var k = 0; k < as.length; k++) as[k].style.display = '';
-      }).catch(function () {});
+      }).then(function (r) { return r.ok ? r.json() : null; }).then(dann).catch(function () {});
+    }
+    function zeigen(welche) {
+      var as = document.querySelectorAll('[' + welche + ']');
+      for (var k = 0; k < as.length; k++) as[k].style.display = '';
+    }
+    function frag() {
+      if (!window.ARAS_SUPABASE_URL || !window.ARAS_SUPABASE_KEY || !window.fetch) return;
+      if (!window.ARAS_LIEFERUNG_AUS) rpc('lieferservice_info', function (i) { if (i && i.aktiv) zeigen('data-am-liefer'); });
+      rpc('fabriken_liste', function (l) { if (l && l.length) zeigen('data-am-fabrik'); });
     }
     if (window.ARAS_SUPABASE_URL) { frag(); return; }
     var s = document.createElement('script');
